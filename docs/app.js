@@ -300,6 +300,13 @@
       stoneKey: "M-651_stone",
       clayKey: "M-651_clay",
       wide: false,
+      // Measured directly off CISI Vol. 2 photographs [left%, top%, width%, height%]
+      clayBoxes: [
+        [67, 2, 22, 27], [56, 2, 11, 15], [41, 2, 15, 26], [26, 2, 15, 27], [17, 2, 10, 27], [7, 2, 11, 27],
+      ],
+      stoneBoxes: [
+        [10, 3, 22, 27], [32, 3, 10, 15], [42, 3, 16, 27], [58, 3, 15, 27], [73, 3, 10, 27], [83, 3, 13, 27],
+      ],
       signs: [
         { code: "820", root: "*kāl", gloss: "Quarter / Ward" },
         { code: "002", root: "*iru", gloss: "Two Shares" },
@@ -321,6 +328,12 @@
       stoneKey: "H-134_stone",
       clayKey: "H-134_clay",
       wide: true,
+      clayBoxes: [
+        [79, 14, 19, 51], [70, 14, 10, 25], [56, 24, 15, 29], [41, 14, 15, 51], [28, 14, 13, 51], [14, 14, 14, 51], [1, 14, 13, 51],
+      ],
+      stoneBoxes: [
+        [2, 14, 19, 51], [20, 14, 10, 25], [29, 24, 15, 29], [44, 14, 15, 51], [59, 14, 13, 51], [72, 14, 14, 51], [86, 14, 13, 51],
+      ],
       signs: [
         { code: "861", root: "*kāṇam", gloss: "Share / Levy" },
         { code: "002", root: "*iru", gloss: "Two (2)" },
@@ -343,6 +356,12 @@
       stoneKey: "H-408_stone",
       clayKey: "H-408_clay",
       wide: false,
+      clayBoxes: [
+        [75, 1, 16, 25], [62, 1, 13, 27], [52, 1, 10, 15], [38, 1, 14, 29], [20, 1, 18, 30], [6, 1, 14, 30],
+      ],
+      stoneBoxes: [
+        [11, 2, 15, 25], [26, 2, 11, 27], [37, 2, 10, 14], [47, 2, 14, 29], [61, 2, 18, 30], [79, 2, 14, 30],
+      ],
       signs: [
         { code: "503", root: "*mālai", gloss: "Garland / Bead-Strand" },
         { code: "702", root: "*iru-aḷa", gloss: "2-Cup Measure" },
@@ -364,6 +383,12 @@
       stoneKey: "L-45_stone",
       clayKey: "L-45_clay",
       wide: false,
+      clayBoxes: [
+        [77, 3, 18, 32], [62, 3, 14, 32], [49, 3, 13, 32], [33, 3, 16, 32], [20, 3, 13, 32], [6, 3, 14, 32],
+      ],
+      stoneBoxes: [
+        [6, 4, 18, 33], [24, 4, 14, 33], [38, 4, 13, 33], [51, 4, 16, 33], [67, 4, 13, 33], [80, 4, 14, 33],
+      ],
       signs: [
         { code: "634", root: "*kaḷam", gloss: "Granary Depot" },
         { code: "741", root: "*orukuṭi", gloss: "Single-House" },
@@ -437,20 +462,14 @@
     $("#sealDirLabel").textContent = stamped ? "← Hover any glyph below" : "Click to stamp into clay";
     $("#sealCredit").textContent = photoMeta ? `Photo source: ${photoMeta.credit}` : "";
 
-    // Build translucent overlay slots over the text band (R->L in clay, L->R in mirrored stone)
-    const n = p.signs.length;
+    // Position each overlay box directly over its exact pixel-measured carved sign
     if (band) {
-      band.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
-      band.style.height = p.wide ? "76%" : "30%";
-      band.style.top = p.wide ? "10%" : "3%";
-      const order = stamped
-        ? p.signs.map((s, i) => ({ s, origIdx: i })).reverse()
-        : p.signs.map((s, i) => ({ s, origIdx: i }));
-      band.innerHTML = order
-        .map(
-          ({ s, origIdx }) =>
-            `<div class="seal-overlay-slot" data-sign-idx="${origIdx}">${glyphSvg(s.code, "md")}</div>`
-        )
+      const boxes = stamped ? p.clayBoxes : p.stoneBoxes;
+      band.innerHTML = p.signs
+        .map((s, origIdx) => {
+          const [l, t, w, h] = boxes[origIdx] || [0, 0, 15, 25];
+          return `<div class="seal-overlay-slot" data-sign-idx="${origIdx}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">${glyphSvg(s.code, "md")}</div>`;
+        })
         .join("");
     }
 

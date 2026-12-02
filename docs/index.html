@@ -26,7 +26,7 @@
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="IVC Research Home">
     <span id="brandGlyph" style="display:inline-flex;color:var(--patina)"></span>
-    <span>IVC · Indus Script</span>
+    <span>IVC<span class="brand-sub"> · Indus Script</span></span>
   </a>
   <nav class="nav-links" aria-label="Chapters">
     <a href="#puzzle">1. Real Seals</a>
@@ -241,7 +241,9 @@
         <input type="range" id="paritySlider" min="0" max="9" value="9" step="1" aria-label="Decipherment milestone slider" />
         <span class="pill ok" id="parityBadge">272 signs · 96.44% unseen</span>
       </div>
-      <canvas id="parityCanvas" width="1080" height="290"></canvas>
+      <div class="race-canvas-wrap">
+        <canvas id="parityCanvas" width="1080" height="290"></canvas>
+      </div>
       <div class="card" style="margin-top:1rem;background:var(--bg-2)">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem">
           <span class="mono" style="font-size:0.75rem;color:var(--patina)">LIVE UNSEEN HOLDOUT SEAL · Harappa Seal Mahadevan 1942 (strictly held-out, never in Lipi training)</span>
