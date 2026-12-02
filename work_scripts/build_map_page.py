@@ -1568,6 +1568,15 @@ def build_html(exp: dict[str, Any], extra: dict[str, Any]) -> str:
     data_js = safe_json_for_script(exp)
     extra_js = safe_json_for_script(extra)
     upd_js = json.dumps(updated_str, ensure_ascii=False)
+    glyphs_dict: dict[str, str] = {}
+    gjs_path = ROOT / "docs" / "glyphs.js"
+    if gjs_path.is_file():
+        raw_g = gjs_path.read_text(encoding="utf-8")
+        eq = raw_g.find("{")
+        end = raw_g.rfind("}")
+        if eq >= 0 and end > eq:
+            glyphs_dict = json.loads(raw_g[eq : end + 1])
+    glyphs_js = safe_json_for_script(glyphs_dict)
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -2116,10 +2125,17 @@ const N={dag_js};
 /*END-TREE*/
 const DATA={data_js};
 const EXTRA={extra_js};
+const GLYPHS={glyphs_js};
 
 const $=id=>document.getElementById(id);
 const NS="http://www.w3.org/2000/svg";
 function esc(s){{return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}}
+function gSvg(code,px=22){{
+  const c=String(code||"").trim().replace(/\\?+$/,"");
+  const d=GLYPHS[c]||GLYPHS[c.replace(/[a-zA-Z]+$/,"")];
+  if(!d)return `<span class="mono">${{esc(code)}}</span>`;
+  return `<svg width="${{px}}" height="${{px}}" viewBox="0 0 100 100" style="display:inline-block;vertical-align:middle;fill:currentColor" role="img" aria-label="Sign ${{esc(c)}}"><title>Sign ${{esc(c)}}</title><path d="${{d}}"/></svg>`;
+}}
 function fmtP(p){{
   if(p==null||Number.isNaN(Number(p)))return "—";
   const v=Number(p);
@@ -2272,7 +2288,7 @@ tabBtns.forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
     const s=dh.signs[idx];
     Array.from(bar.children).forEach((el,i)=>el.classList.toggle("active",i===idx));
     const badgeCls=s.status==="LOCKED"?"ok":(s.status.includes("CAVEAT")?"warn":"info");
-    det.innerHTML=`<div class="insc-head"><strong>Position #${{s.pos}} — Lipi <span class="mono">${{esc(s.sign)}}</span> (${{esc(s.m77)}})</strong><span class="pill ${{badgeCls}}">${{esc(s.status)}}</span></div>`
+    det.innerHTML=`<div class="insc-head"><strong>${{gSvg(s.sign,26)}} Position #${{s.pos}} — Lipi <span class="mono">${{esc(s.sign)}}</span> (${{esc(s.m77)}})</strong><span class="pill ${{badgeCls}}">${{esc(s.status)}}</span></div>`
       +`<p style="margin:6px 0 3px"><strong>Reading:</strong> <span class="proto-txt">${{esc(s.reading)}}</span></p>`
       +`<p style="margin:0;color:var(--tx2)">${{esc(s.gloss)}}</p>`;
   }}
@@ -2281,7 +2297,7 @@ tabBtns.forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
     b.type="button";
     const stCls=s.status==="LOCKED"?"st-ok":(s.status.includes("CAVEAT")?"st-warn":"st-open");
     b.className="dhol-tile "+stCls;
-    b.innerHTML=`<div class="pos">#${{s.pos}}</div><div class="code">${{esc(s.sign)}}</div><div class="rd">${{esc(s.reading.split(" ")[0])}}</div>`;
+    b.innerHTML=`<div class="pos">#${{s.pos}}</div><div style="margin:2px 0">${{gSvg(s.sign,28)}}</div><div class="rd">${{esc(s.reading.split(" ")[0])}}</div>`;
     b.addEventListener("click",()=>showPos(idx));
     bar.appendChild(b);
   }});
@@ -2293,8 +2309,8 @@ tabBtns.forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
   $("k8Spotlights").innerHTML=`
     <div class="card">
       <div class="insc-head"><h3 style="margin:0">Gonur Depe 4155.1 (BMAC Turkmenistan)</h3><span class="pill ok">8 / 8 = 100% Decoded</span></div>
-      <p class="hint">Unlocked in Key #8A by 285 *cūṭu ("crest/bundle"); links Central Asia BMAC directly to the Harappan textile guild.</p>
-      <div class="insc-signs">${{(gonur.signs||[]).map(x=>`<span class="sign-chip">${{esc(x)}}</span>`).join("")}}</div>
+      <p class="hint">Unlocked in Key #8A by ${{gSvg("285",18)}} *cūṭu ("crest/bundle"); links Central Asia BMAC directly to the Harappan textile guild.</p>
+      <div class="insc-signs">${{(gonur.signs||[]).map(x=>`<span class="sign-chip" title="ICIT ${{esc(x)}}">${{gSvg(x,22)}} <span style="font-size:10px;opacity:0.7">${{esc(x)}}</span></span>`).join("")}}</div>
       <p class="proto-txt" style="margin:8px 0 4px">${{esc(gonur.proto)}}</p>
       <p class="eng-txt" style="margin:0">${{esc(gonur.eng)}}</p>
     </div>
@@ -2532,7 +2548,7 @@ let setReaderSearch=null;
             <span class="pill">${{esc(r.obj||"object")}}</span>
           </div>
         </div>
-        <div class="insc-signs">${{(r.signs||[]).map(s=>`<span class="sign-chip">${{esc(s)}}</span>`).join("")}}</div>
+        <div class="insc-signs">${{(r.signs||[]).map(s=>`<span class="sign-chip" title="ICIT ${{esc(s)}}">${{gSvg(s,22)}} <span style="font-size:10px;opacity:0.7">${{esc(s)}}</span></span>`).join("")}}</div>
         <div class="proto-txt">${{esc(r.proto)}}</div>
         <div class="eng-txt">${{esc(r.eng)}}</div>
         <div style="display:flex;flex-wrap:wrap;gap:4px">${{(r.tags||[]).slice(0,4).map(t=>`<span class="pill">${{esc(t)}}</span>`).join("")}}</div>
@@ -2564,7 +2580,7 @@ let setReaderSearch=null;
           </div>
         </div>
         ${{(r.faces||[]).map((f,i)=>`<div class="face-box">
-          <div style="font-size:11px;color:var(--tx3)">Face ${{i+1}} · <span class="mono">${{esc(f.signs)}}</span> · <strong>${{esc(f.cls)}}</strong></div>
+          <div style="font-size:11px;color:var(--tx3)">Face ${{i+1}} · ${{String(f.signs||"").split("-").filter(Boolean).map(s=>gSvg(s,20)).join(" ")}} · <strong>${{esc(f.cls)}}</strong></div>
           <div class="proto-txt">${{esc(f.proto)}}</div>
           <div class="eng-txt">${{esc(f.eng)}}</div>
         </div>`).join("")}}
@@ -2618,7 +2634,7 @@ let setReaderSearch=null;
     }}
     empty.hidden=true;
     body.innerHTML=list.map(g=>`<tr class="glos-row" data-sign="${{esc(g.id)}}">
-      <td class="mono"><strong>${{esc(g.id)}}</strong></td>
+      <td class="mono" style="white-space:nowrap">${{gSvg(g.id,24)}} <strong style="margin-left:4px">${{esc(g.id)}}</strong></td>
       <td class="mono">${{esc(g.m77||"—")}}</td>
       <td class="proto-txt">${{esc(g.sound)}}</td>
       <td>${{esc(g.gloss)}}</td>

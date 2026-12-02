@@ -1,29 +1,34 @@
 # The Indus Valley Script — Decipherment Pipeline & Open Audit
 
-> **Interactive Visual Guide (Zero Prior Knowledge Needed):** **[cuuper22.github.io/ivc](https://cuuper22.github.io/ivc/)**
-> **20-Page Manuscript:** [`paper/manuscript.pdf`](paper/manuscript.pdf) · **129-Node Proof DAG:** [`docs/explorer.html`](https://cuuper22.github.io/ivc/explorer.html) · **1-Page Referee Cheat Sheet:** [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md)
+> **Interactive Visual Guide (Real Artifacts & Actual Indus Glyphs):** **[cuuper22.github.io/ivc](https://cuuper22.github.io/ivc/)**
+> **20-Page Manuscript:** [`paper/manuscript.pdf`](paper/manuscript.pdf) · **129-Node Proof DAG:** [`docs/explorer.html`](https://cuuper22.github.io/ivc/explorer.html) · **1-Page Referee Audit Map:** [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md)
 
 For a century, the 4,000-year-old seals of the Indus Valley Civilization (Mohenjo-daro, Harappa, Dholavira, Lothal; c. 2600–1900 BCE) remained undeciphered: texts average ~4–5 signs and no bilingual monument survives. This repository implements an end-to-end, fully reproducible computational decipherment locking **272 signs** (**266** strict phonetic/metrology/allograph + 6 structural-only) in **Proto-Dravidian**, achieving **93.29%** combined intact token coverage (**3,301/4,163 = 79.29%** intact faces 100%-decoded) and **96.44%** on strictly unseen holdout seals (**504/563 = 89.52%** unseen intact faces 100%-decoded), with **6-wave pairwise-disjoint PhonSt Fisher P = 2.13 × 10⁻¹⁰** and **PhonEx Fisher P = 2.74 × 10⁻⁸** across **115** disjoint signs.
 
 ---
 
-## 1. One Real Seal Decoded Sign-by-Sign (30-Second Intuition)
+## 1. Read a Real 4,200-Year-Old Harappan Seal Right Now
 
-Most Indus seals were carved in mirror image on tiny 2–3 cm soapstone stamps. Pressed into wet clay on cargo bales, they read **right-to-left** in rigid head-final grammar (`Modifier → House → Role`). Here is an 8-sign seal excavated 1,000 km northwest of the Indus at **Gonur Depe** (Turkmenistan, `Lipi-4155.1`):
+No catalogue numbers to memorize — look directly at **Harappa Bar Seal `H-134`** (CISI Vol. 1¹) and read its seven carved signs **right-to-left** straight off the stone:
 
-| # | Sign | Drawn Object | Spoken Rebus (Proto-Dravidian) | Meaning in Docket |
-|---:|:---:|---|---|---|
-| 1 | `285` | Crown / Crest | `*cūṭu` | Crest-Bundle (Elite Title) |
-| 2 | `002` | Two Strokes | `*iru` | Two / Double |
-| 3 | `235` | Roofed Fish | `*oḷi-mīṉ` | Bright-Star |
-| 4 | `220` | Fish | `*mīṉ` (fish = star) | Star-Clan |
-| 5 | `125` | Bow-Bearer | `*vil-āḷ` | Merchant / Agent |
-| 6 | `590` | Tied Sack | `*mūṭai` | Cargo Bale |
-| 7 | `390` | Comb / Loom | `*tai` | Weaving / Textile |
-| 8 | `740` | Handled Jar | `*kuṭi` (jar `*kuṭam` = house `*kuṭi`) | House / Lineage |
+<p align="center">
+  <img src="docs/assets/photos/H-134_clay.jpg" width="460" alt="Excavated Harappa bar seal H-134 (CISI Vol. 1)" />
+  <br/>
+  <sub><em>Actual excavated Harappa seal H-134 (CISI Vol. 1: Joshi &amp; Parpola 1987). Read the seven carved glyphs from <strong>right to left</strong> below.</em></sub>
+</p>
 
-> **Reading:** *“Of the Crest-Bundle Two-Bright-Star Star-Clan Merchant Bale-Weaving House.”*
-> Want to stamp 3D seals yourself, play with Harappan 12-cup math, and watch the 5,000-shuffle 7-language race live? Open **[cuuper22.github.io/ivc](https://cuuper22.github.io/ivc/)**.
+| Order (R→L) | Actual Indus Glyph | Drawn Object | Spoken Sound (Proto-Dravidian) | Meaning in Docket |
+|:---:|:---:|---|---|---|
+| **1** | <img src="docs/assets/glyphs/861.svg" width="32" height="32" alt="diamond-share glyph"/> | Lozenge / Diamond | `*kāṇam` | Tax-Share / Levy |
+| **2** | <img src="docs/assets/glyphs/002.svg" width="32" height="32" alt="two strokes glyph"/> | Two Strokes | `*iru` | Two (`2`) |
+| **3** | <img src="docs/assets/glyphs/003.svg" width="32" height="32" alt="three strokes glyph"/> | Three Strokes | `*mū` | Three (`3`) |
+| **4** | <img src="docs/assets/glyphs/220.svg" width="32" height="32" alt="fish star glyph"/> | Fish | `*mīṉ` *(fish = star)* | Star (`*mummīṉ` = Three-Star / Orion) |
+| **5** | <img src="docs/assets/glyphs/590.svg" width="32" height="32" alt="tied sack bale glyph"/> | Tied Sack | `*mūṭai` | Cargo Bale |
+| **6** | <img src="docs/assets/glyphs/405.svg" width="32" height="32" alt="weaving comb glyph"/> | Weaving Comb | `*tai` | Weaving / Cloth |
+| **7** | <img src="docs/assets/glyphs/740.svg" width="32" height="32" alt="handled jar house glyph"/> | Handled Jar | `*kuṭi` *(jar `*kuṭam` = house `*kuṭi`)* | House / Lineage |
+
+> **Reading:** *“2 kāṇam-shares — Of the Three-Star (Orion / `*mummīṉ`) Bale-Weaving House.”*
+> Want to flip real carved stone seals into wet clay, flip 2-sided Harappan ration tablets, and click every sign on the 3-meter Dholavira monument? Open **[cuuper22.github.io/ivc](https://cuuper22.github.io/ivc/)**.
 
 ---
 
@@ -40,12 +45,27 @@ Every metric below is generated deterministically from [`work_scripts/`](work_sc
 | **Strict Vowel-Length Control** | Retaining short vs. long vowels (`a≠ā`, `i≠ī`, etc.): **PhonEx_VL 31/115** (Fisher **P = 1.86 × 10⁻⁵**, Bonf-7 **P = 1.30 × 10⁻⁴**); **PhonSt_VL 58/115** (Fisher **P = 4.84 × 10⁻⁹**) | **6/6** leave-one-wave-out jackknife drops still pass Bonf-7 (max P = 0.0195) |
 | **Old Tamil / Sangam Continuity** | **50** attested pure-Dravidian Sangam/Chola compounds on Lipi (**52** combined; **32** non-numeral; IA loan DEDR 201 excluded) | **P = 0.00020** (5,000 shuffles); **0** Prakrit loans; OIA & Ur III rivals null |
 | **Multi-Face Double-Entry Tablets** | **423/592 (71.45%)** wholly intact multi-face objects 100%-decoded | **82.34%** (**303/368**, **P = 0.00020**) pair WHO/OFFICE front ↔ MEASURE/RATION back |
-| **Physical Archaeology & Monument** | Elite seals **46.5% larger** than Subordinate (**778.4 vs. 531.2 mm²**, **P = 0.00020**); **16/29** non-circular Wave-5/6 locks; **Dholavira North Gate** (`144.1`) **8/10** strict phonetic (**9/10** w/ corpus `645?`, 10/10 glossed w/ portal `611`) | Zero-circularity audit removes tautological `824a/b` labels & distinguishes Key #3A `923` discovery bilingual from independent copper locks (`P = 1.02 × 10⁻³⁰`, `341` stag `P = 0.0040`, `407` plant `P = 0.0120`) |
+| **Physical Archaeology & Monument** | Elite seals **46.5% larger** than Subordinate (**778.4 vs. 531.2 mm²**, **P = 0.00020**); **16/29** non-circular Wave-5/6 locks; **Dholavira North Gate** (`144.1`) **8/10** strict phonetic (**9/10** w/ corpus <img src="docs/assets/glyphs/645.svg" width="20" height="20" align="absmiddle" alt="passage-tax glyph"/>, 10/10 glossed w/ portal <img src="docs/assets/glyphs/611.svg" width="20" height="20" align="absmiddle" alt="gate-portal glyph"/>) | Zero-circularity audit removes tautological <img src="docs/assets/glyphs/824.svg" width="20" height="20" align="absmiddle" alt="split sign 824"/> labels & separates Key #3A <img src="docs/assets/glyphs/923.svg" width="20" height="20" align="absmiddle" alt="tusk glyph"/> discovery bilingual from independent copper locks (`P = 1.02 × 10⁻³⁰`, stag <img src="docs/assets/glyphs/341.svg" width="20" height="20" align="absmiddle" alt="stag glyph"/> `P = 0.0040`, plant-vessel <img src="docs/assets/glyphs/407.svg" width="20" height="20" align="absmiddle" alt="plant-vessel glyph"/> `P = 0.0120`) |
 | **Negative Controls** | **95** transparently logged honest nulls (Meluhha acrophony, Prakrit loans, OIA/Sumerian rivals, failed Wave-6 candidates) | [`work_data/key8c/honest_null_registry_v3.csv`](work_data/key8c/honest_null_registry_v3.csv) |
 
 ---
 
-## 3. How the Proof Works (5 Independent Locks)
+## 3. Real Excavated Artifacts Behind the Physical Locks
+
+| Carved Stone ↔ Clay Impression (`M-651`, CISI 2¹) | Two-Sided Ration Token (`H-248`, CISI 1¹) | Engraved Copper Bilingual (`M-527`, CISI 1¹) |
+|:---:|:---:|:---:|
+| <img src="docs/assets/photos/M-651_stone.jpg" width="130" alt="M-651 stone"/> <img src="docs/assets/photos/M-651_clay.jpg" width="130" alt="M-651 clay"/> | <img src="docs/assets/photos/H-248_A.jpg" width="130" alt="H-248 front"/> <img src="docs/assets/photos/H-248_B.jpg" width="130" alt="H-248 back 3 cups"/> | <img src="docs/assets/photos/M-527_A.jpg" width="130" alt="M-527 text"/> <img src="docs/assets/photos/M-527_B.jpg" width="130" alt="M-527 elephant"/> |
+| Mirror stone flips into right-to-left clay reading: <img src="docs/assets/glyphs/820.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/002.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/240.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/220.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/717.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/740.svg" width="20" height="20" align="absmiddle"/> (*2 quarter-shares · Rayed-Star Foundational House*) | Front names the Bound-Guild Star-Clan House; back reads <img src="docs/assets/glyphs/033.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/700.svg" width="20" height="20" align="absmiddle"/> (**3 aḷa-cups = 27.6 L**) | Text carries <img src="docs/assets/glyphs/923.svg" width="20" height="20" align="absmiddle"/> (*`*maruppu`* tusk/ivory) opposite an engraved elephant (Key #3A discovery bilingual) |
+
+<p align="center">
+  <img src="docs/assets/photos/dholavira_drawing.jpg" width="700" alt="Dholavira North Gate 10-sign signboard survey drawing (Bisht 2015 ASI)" /><br/>
+  <img src="docs/assets/photos/dholavira_insitu.jpg" width="420" alt="Dholavira North Gate 3-meter gypsum signboard in situ (Bisht 2015 ASI)" /><br/>
+  <sub><em>The 3-meter Dholavira North Gate signboard (Bisht 2015 ASI²):</em> <img src="docs/assets/glyphs/820.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/611.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/388.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/820.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/850.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/645.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/031.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/820.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/820.svg" width="20" height="20" align="absmiddle"/> <img src="docs/assets/glyphs/798.svg" width="20" height="20" align="absmiddle"/></sub>
+</p>
+
+---
+
+## 4. How the Proof Works (5 Independent Locks)
 
 ```mermaid
 flowchart LR
@@ -61,7 +81,7 @@ flowchart LR
 
 ---
 
-## 4. Verify Everything in 3 Commands (No Network Needed)
+## 5. Verify Everything in 3 Commands (No Network Needed)
 
 ```bash
 # 1. Install lightweight scientific Python dependencies (Python 3.10+ & Node 20+)
@@ -78,16 +98,16 @@ For a 1-page table mapping every claim in the paper to its exact Python script, 
 
 ---
 
-## 5. Clean Repository Layout
+## 6. Clean Repository Layout
 
-Everything in the top-level directory is strictly part of the active Key #1–#8 decipherment pipeline. All prior exploratory runs, dead ends, legacy drafts, and the earlier September 2026 site are preserved intact inside [`archive/`](archive/README.md).
+Everything at root belongs strictly to the active Key #1–#8 decipherment pipeline. Prior exploratory runs, dead ends, legacy drafts, and the earlier September 2026 site are preserved cleanly inside [`archive/`](archive/README.md).
 
 ```text
 ivc/
-├── README.md               # You are here — visual overview & quickstart
+├── README.md               # You are here — visual front door with real artifacts & glyphs
 ├── REVIEWER_GUIDE.md       # 1-page claim → script → JSON → command audit map
 ├── paper/                  # 20-page LaTeX manuscript, bibliography, PDF & Figures 1–5
-├── docs/                   # Animated Visual Guide & Audit Lab (GitHub Pages root)
+├── docs/                   # Animated Visual Guide, 273 vector SVGs, 38 CISI/ASI photos & Audit Lab (GitHub Pages)
 ├── map_page/               # Interactive 129-node Proof DAG Explorer
 ├── work_scripts/           # 36 portable production scripts (Key #1–#8 + audit + site build)
 ├── work_data/              # Deterministic JSON/CSV outputs backing every number in the paper
@@ -100,8 +120,9 @@ ivc/
 
 ---
 
-## Citation
+## Credits & Citation
 
-If you use the corpus, lexicon, or verification pipeline, please cite [`CITATION.cff`](CITATION.cff) or:
-
-> Cúper (Yousef) Anas (2026). *A Computational Decipherment of the Indus Valley Script: 272 Proto-Dravidian Sign Readings Verified by Disjoint Multi-Language Rebus Benchmarks, Unseen Holdout Parity, and Exogenous Archaeological Locks.* Open Repository: `https://github.com/Cuuper22/ivc`.
+- **¹ Seal & Tablet Photographs:** *Corpus of Indus Seals and Inscriptions* (CISI) Vol. 1 (J. P. Joshi & A. Parpola 1987, ASI / Suomalainen Tiedeakatemia), Vol. 2 (S. G. M. Shah & A. Parpola 1991), and Vol. 3 (A. Parpola, B. M. Pande & P. Koskikallio 2010).
+- **² Dholavira North Gate Signboard:** R. S. Bisht (2015), *Excavations at Dholavira (1989–90 to 2004–2005)*, Archaeological Survey of India.
+- **Indus Vector Glyphs:** Standardized outlines extracted from the open ICIT/Wells sign-list font (`indus-font.woff2`), cross-referenced against B. K. Wells (2015) and I. Mahadevan (1977).
+- **Citation:** See [`CITATION.cff`](CITATION.cff) — Cúper (Yousef) Anas (2026), *A Computational Decipherment of the Indus Valley Script*.

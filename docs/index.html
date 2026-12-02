@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>The Indus Script Deciphered · Visual Guide &amp; Audit Lab — IVC Research</title>
-<meta name="description" content="How a 4,000-year-old script with no Rosetta Stone was decoded to 93.29% combined (96.44% unseen holdout) across 272 signs — interactive visual guide, live 7-language shuffle race, and full technical audit lab." />
+<meta name="description" content="How a 4,000-year-old script with no Rosetta Stone was decoded to 93.29% combined (96.44% unseen holdout) across 272 signs — interactive real-artifact visual guide, actual Indus glyphs, live 7-language shuffle race, and full audit lab." />
 <meta name="color-scheme" content="dark" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="The Indus Script Deciphered · Visual Guide &amp; Audit Lab" />
-<meta property="og:description" content="From 100 years undeciphered to 272 locked signs (96.44% unseen holdout) and P = 2.13e-10 across 6 disjoint waves. Built for both curious newcomers and skeptical reviewers." />
+<meta property="og:description" content="Explore real excavated Harappan seals, two-sided ration tablets, the 3-meter Dholavira signboard, and all 272 decoded Indus signs as actual vector glyphs." />
 <meta property="og:url" content="https://cuuper22.github.io/ivc/" />
 <meta property="og:image" content="https://cuuper22.github.io/ivc/og.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,14 +25,11 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="IVC Research Home">
-    <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x="1.5" y="1.5" width="29" height="29" rx="6" stroke="var(--line-2)"/>
-      <path d="M8 22V10M8 10l4 6 4-6v12M24 10v12M20 10h8" stroke="var(--patina)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <span id="brandGlyph" style="display:inline-flex;color:var(--patina)"></span>
     <span>IVC · Indus Script</span>
   </a>
   <nav class="nav-links" aria-label="Chapters">
-    <a href="#puzzle">1. Puzzle</a>
+    <a href="#puzzle">1. Real Seals</a>
     <a href="#grammar">2. Grammar</a>
     <a href="#proof">3. 7-Language Race</a>
     <a href="#holdout">4. Unseen Test</a>
@@ -40,7 +37,7 @@
     <a href="#lab">6. Read &amp; Audit</a>
   </nav>
   <div class="nav-right">
-    <button type="button" class="btn btn-sm btn-toggle" id="expertToggle" aria-pressed="false" title="Toggle inline statistical formulas and disk artifact paths">Expert Stats: OFF</button>
+    <button type="button" class="btn btn-sm btn-toggle" id="expertToggle" aria-pressed="false" title="Toggle inline statistical formulas, catalogue IDs, and disk artifact paths">Expert Stats: OFF</button>
     <a class="btn btn-sm btn-primary" href="./manuscript.pdf" target="_blank" rel="noopener">Paper PDF</a>
     <a class="btn btn-sm" href="https://github.com/Cuuper22/ivc" target="_blank" rel="noopener">GitHub</a>
   </div>
@@ -52,13 +49,13 @@
 <section class="hero section" id="hero">
   <div class="wrap hero-inner">
     <span class="kicker reveal">Indus Valley Civilization · c. 2600–1900 BCE · Open Reproducible Pipeline</span>
-    <h1 class="reveal">A 4,000-year-old script with no Rosetta Stone.<br/><span class="patina">Here is how it cracked — step by step.</span></h1>
+    <h1 class="reveal">A 4,000-year-old script with no Rosetta Stone.<br/><span class="patina">See the real artifacts &amp; glyphs — cracked step by step.</span></h1>
     <p class="lead reveal">
-      For a century, the carved seals of Mohenjo-daro and Harappa defied translation because every text averages just five signs and no bilingual monument survives. By separating <em>pure pattern grammar</em>, <em>head-to-head 7-language rebus tests</em>, <em>strictly held-out unseen seals</em>, and <em>physical archaeology</em>, this pipeline locks <strong>272 signs</strong> and reads <strong>93.29%</strong> of intact tokens (<strong>96.44%</strong> on unseen seals never used to build the key).
+      For a century, the carved seals of Mohenjo-daro, Harappa, Lothal, and Dholavira defied translation because every text averages just five signs and no bilingual monument survives. By separating <em>pure pattern grammar</em>, <em>head-to-head 7-language rebus tests</em>, <em>strictly held-out unseen seals</em>, and <em>physical archaeology</em>, this pipeline locks <strong>272 signs</strong> and reads <strong>93.29%</strong> of intact tokens (<strong>96.44%</strong> on unseen seals never used to build the key). Every sign below is shown as its <strong>actual Indus glyph</strong> alongside <strong>real excavation photographs</strong>.
     </p>
     <div class="hero-actions reveal">
-      <a class="btn btn-primary" href="#puzzle">Start the 5-Minute Visual Walkthrough ↓</a>
-      <a class="btn btn-clay" href="#lab">Read 360 Real Inscriptions</a>
+      <a class="btn btn-primary" href="#puzzle">Stamp Real 4,200-Year-Old Seals ↓</a>
+      <a class="btn btn-clay" href="#lab">Read 360 Decoded Inscriptions</a>
       <a class="btn" href="./explorer.html">Open 129-Node Proof DAG</a>
       <a class="btn" href="./manuscript.pdf" target="_blank" rel="noopener">Download Manuscript (20p PDF)</a>
     </div>
@@ -66,14 +63,14 @@
   </div>
 </section>
 
-<!-- ===================== ACT 1: THE PUZZLE & 3D STAMP ===================== -->
+<!-- ===================== ACT 1: REAL EXCAVATED SEAL 3D STAMPER ===================== -->
 <section class="section" id="puzzle">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="kicker">Chapter 01 · Zero-Knowledge Intuition</span>
-      <h2>What are we even looking at? Stamp a Harappan seal.</h2>
+      <span class="kicker">Chapter 01 · Real Excavated Seals, Zero Jargon</span>
+      <h2>Stamp a real 4,200-year-old Harappan seal into wet clay.</h2>
       <p class="lead">
-        Most Indus inscriptions are carved in mirror image on tiny 2–3 cm white soapstone (steatite) stamps. When a merchant pressed the seal into wet clay on a cargo bale, the text flipped right-side-up and read <strong>right-to-left</strong>. Try stamping three real 4,200-year-old seals below to see how raw sign codes become a readable administrative docket.
+        Indus merchants carved tiny 2–3 cm white soapstone (steatite) stamps in mirror image. Pressing the stone into wet clay flipped both the animal and the script right-side-up to read <strong>right-to-left</strong>. Pick any of four real excavated seals below to flip between its <strong>carved stone photograph</strong> and its <strong>embossed clay impression</strong> — hover or click any decoded glyph to highlight where it sits on the real artifact.
       </p>
     </div>
 
@@ -81,21 +78,31 @@
       <div class="mode-tabs" id="stampPresets"></div>
       <div class="stamper-stage">
         <div class="seal-perspective">
-          <div class="seal-stone" id="sealStone">
-            <div class="seal-face-inner">
-              <div class="seal-badge"><span id="sealModeLabel">CARVED STONE (MIRROR L→R)</span><span id="sealIdLabel">H-134</span></div>
-              <div class="seal-glyphs" id="sealGlyphs"></div>
-              <div class="seal-badge"><span id="sealSiteLabel">Harappa · 723 mm²</span><span id="sealDirLabel">Click button to press</span></div>
+          <div class="seal-photo-card" id="sealPhotoCard" title="Click to stamp into clay / flip back to stone">
+            <div class="seal-photo-bar top">
+              <span id="sealModeLabel">CARVED STONE (MIRROR L→R)</span>
+              <span id="sealIdLabel">M-651</span>
+            </div>
+            <div class="seal-photo-media" id="sealPhotoMedia">
+              <img id="sealImg" src="./assets/photos/M-651_stone.jpg" alt="Excavated Indus Valley steatite seal" />
+              <div class="seal-overlay-band" id="sealOverlayBand"></div>
+            </div>
+            <div class="seal-photo-bar">
+              <span id="sealSiteLabel">Mohenjo-daro · 1,568 mm²</span>
+              <span id="sealDirLabel">Click to stamp into clay</span>
             </div>
           </div>
-          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center">
-            <button type="button" class="btn btn-primary" id="stampBtn">Stamp Seal into Clay</button>
-            <button type="button" class="btn btn-sm" id="resetStampBtn">Flip Back to Stone</button>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center">
+            <button type="button" class="btn btn-primary btn-sm" id="stampBtn">Stamp into Clay</button>
+            <button type="button" class="btn btn-sm" id="resetStampBtn">Carved Stone</button>
+            <button type="button" class="btn btn-sm" id="xrayBtn" aria-pressed="false">X-Ray Glyphs: OFF</button>
+            <button type="button" class="btn btn-sm" id="zoomSealBtn">🔍 Zoom</button>
           </div>
+          <p class="photo-credit" id="sealCredit"></p>
         </div>
         <div>
-          <span class="pill ok" id="stampStatus">Ready to stamp</span>
-          <h3 id="stampTitle" style="margin-top:0.65rem">Harappa Square Seal H-134</h3>
+          <span class="pill ok" id="stampStatus">Real CISI Artifact · Press to stamp</span>
+          <h3 id="stampTitle" style="margin-top:0.65rem">Mohenjo-daro Unicorn Seal M-651</h3>
           <p id="stampExplain" style="margin-top:0.45rem;color:var(--ink-soft)"></p>
           <div class="decode-strip" id="decodeStrip"></div>
           <p id="stampTranslation" style="margin-top:0.95rem;font-size:1.08rem;color:var(--ink)"></p>
@@ -115,7 +122,7 @@
       <span class="kicker">Chapter 02 · Before Guessing a Single Sound</span>
       <h2>First, crack the grammar &amp; math — with zero language assumptions.</h2>
       <p class="lead">
-        Like Michael Ventris cracking Linear B, you never start by guessing words. First you ask: <em>where does each sign sit, and what physical numbers do the strokes count?</em> Two sound-free discoveries narrow the language family before a single dictionary is opened.
+        Like Michael Ventris cracking Linear B, you never start by guessing words. First you ask: <em>where does each glyph sit, and what physical numbers do the strokes count?</em> Two sound-free discoveries narrow the language family before a single dictionary is opened.
       </p>
     </div>
 
@@ -125,7 +132,7 @@
         <span class="pill ok">Sound-Free Discovery A · Head-Final Syntax</span>
         <h3 style="margin-top:0.55rem">Every seal sorts into 3 rigid slots</h3>
         <p style="margin-top:0.35rem;font-size:0.95rem">
-          Pick a real inscription and watch its signs sort by position alone: <strong>Modifiers come before Houses, and Houses come before Titles</strong> (93.5% in Lipi, 98.4% on unseen seals) — the exact word-order fingerprint of a head-final SOV language.
+          Pick a real inscription and watch its actual glyphs sort by position alone: <strong>Modifiers always sit before the House glyph</strong> <span data-glyph="740"></span>, and <strong>Houses sit before Closing Roles</strong> (93.5% in training, 98.4% on unseen seals) — the exact word-order fingerprint of a head-final SOV language.
         </p>
         <div class="mode-tabs" id="slotPresets" style="margin-top:0.75rem"></div>
         <div class="slot-lanes">
@@ -134,7 +141,7 @@
           <div class="slot-lane ending"><h4>3. Closing Role</h4><div class="slot-chips" id="laneEnding"></div></div>
         </div>
         <div class="tech-box">
-          <strong>Measured:</strong> Modifier-before-Head order holds 331/354 (93.5%, P=0.0040) Lipi and 61/62 (98.4%, P=0.0050) unseen; postposition <code>060</code> vs numeral <code>002</code> splits place/time vs share headers 112:6 vs 1:267 (OR=4,984, P=8.80×10⁻⁸⁹; unseen 16:0 vs 0:29, P=1.55×10⁻¹²).
+          <strong>Measured:</strong> Modifier-before-Head order holds 331/354 (93.5%, P=0.0040) Lipi and 61/62 (98.4%, P=0.0050) unseen; postposition <span data-glyph="060"></span> vs numeral <span data-glyph="002"></span> splits place/time vs share headers 112:6 vs 1:267 (OR=4,984, P=8.80×10⁻⁸⁹; unseen 16:0 vs 0:29, P=1.55×10⁻¹²).
         </div>
       </div>
 
@@ -143,21 +150,22 @@
         <span class="pill warn">Sound-Free Discovery B · Base-12 Vessel Math</span>
         <h3 style="margin-top:0.55rem">Why Harappan scribes never wrote "5 cups"</h3>
         <p style="margin-top:0.35rem;font-size:0.95rem">
-          On 438 cup-measure tablets, scribes wrote 1, 2, 3, 4, or 6 strokes — and <strong>zero fives</strong> (437/438 = 99.77%). Click any cup count below to fill a 110.9-litre Harappan <em>kalam</em> storage vessel:
+          On 438 cup-measure tablets marked with the U-cup glyph <span data-glyph="700"></span>, scribes wrote 1, 2, 3, 4, or 6 strokes — and <strong>zero fives</strong> (437/438 = 99.77%). Click any glyph pair below to fill a 110.9-litre Harappan <em>kalam</em> storage vessel:
         </p>
         <div class="cup-grid" id="cupButtons">
-          <button type="button" class="cup-btn" data-cups="1">1 cup</button>
-          <button type="button" class="cup-btn" data-cups="2">2 cups</button>
-          <button type="button" class="cup-btn active" data-cups="3">3 cups</button>
-          <button type="button" class="cup-btn" data-cups="4">4 cups</button>
-          <button type="button" class="cup-btn forbidden" data-cups="5">5 cups ✕</button>
-          <button type="button" class="cup-btn" data-cups="6">6 cups</button>
+          <button type="button" class="cup-btn" data-cups="1" data-cup-code="001">1 cup</button>
+          <button type="button" class="cup-btn" data-cups="2" data-cup-code="002">2 cups</button>
+          <button type="button" class="cup-btn active" data-cups="3" data-cup-code="003">3 cups</button>
+          <button type="button" class="cup-btn" data-cups="4" data-cup-code="004">4 cups</button>
+          <button type="button" class="cup-btn forbidden" data-cups="5" data-cup-code="005">5 cups ✕</button>
+          <button type="button" class="cup-btn" data-cups="6" data-cup-code="006">6 cups</button>
         </div>
         <div class="vessel-bar-wrap"><div class="vessel-fill" id="vesselFill"></div></div>
         <div class="vessel-ticks"><span>0 L</span><span>27.7 L (¼ kalam)</span><span>55.5 L (½ kalam)</span><span>110.9 L (12 cups)</span></div>
         <p id="cupReadout" class="mono" style="margin-top:0.8rem;font-size:0.8rem;color:var(--patina)"></p>
+        <div class="metro-photos" id="metroPhotos"></div>
         <div class="tech-box">
-          <strong>Measured:</strong> 1 cup (<code>700</code>) ≈ 9.24 L calibrated on measured Harappan pots (3-stroke = 27.30 L, 6-stroke = 55.56 L). Divisors of 12 match the Old Tamil/Chola <code>(8, 4, 3)</code> volumetric ladder (z=+5.30, P=0.00040) while beating Ur III Sumerian &amp; Vedic-Arthaśāstra (P=0.256–0.773).
+          <strong>Measured:</strong> 1 cup (<span data-glyph="700"></span>) ≈ 9.24 L calibrated on measured Harappan pots (3-stroke = 27.30 L, 6-stroke = 55.56 L). Divisors of 12 match the Old Tamil/Chola <code>(8, 4, 3)</code> volumetric ladder (z=+5.30, P=0.00040) while beating Ur III Sumerian &amp; Vedic-Arthaśāstra (P=0.256–0.773).
         </div>
       </div>
     </div>
@@ -171,7 +179,7 @@
       <span class="kicker">Chapter 03 · The Linguistic Breakthrough</span>
       <h2>The Rebus Test: 7 Ancient Languages, 115 Disjoint Signs, 5,000 Shuffles.</h2>
       <p class="lead">
-        How do early scripts write abstract words like <em>"star"</em>, <em>"house"</em>, or <em>"chief"</em>? By drawing a concrete object that <strong>sounds identical</strong> in the spoken language (a <em>rebus</em> — like drawing a <strong>bee + leaf</strong> for <em>"belief"</em> in English). That pun only works in the true language. Click any card below to flip between what is <strong>drawn</strong> and what slot it <strong>actually plays</strong> in Harappan grammar:
+        How do early scripts write abstract words like <em>"star"</em>, <em>"house"</em>, or <em>"chief"</em>? By drawing a concrete object that <strong>sounds identical</strong> in the spoken language (a <em>rebus</em> — like drawing a <strong>bee + leaf</strong> for <em>"belief"</em> in English). That pun only works in the true language. Click any actual Indus glyph below to flip between what is <strong>drawn</strong> and what slot it <strong>actually plays</strong> in Harappan grammar:
       </p>
     </div>
 
@@ -186,7 +194,7 @@
         <button type="button" class="btn btn-primary btn-sm" id="replayRaceBtn">↻ Replay 5,000-Shuffle Race</button>
       </div>
       <p style="font-size:0.93rem;margin-bottom:0.9rem;color:var(--muted)">
-        Every language uses <strong>one headword per etymon</strong> and uniform <strong>form+meaning derivational clustering</strong> (guaranteeing &gt;0 eligible homophone pairs in all 14 lexicons). Grey bell curves show what happens when you randomly shuffle a dictionary 5,000 times; solid bars show the real observed hits across <strong>115 strictly pairwise-disjoint signs</strong> (0% overlap across all 15 wave pairs).
+        Every language uses <strong>one headword per etymon</strong> and uniform <strong>form+meaning derivational clustering</strong> (guaranteeing &gt;0 eligible homophone pairs in all 14 lexicons). Shaded bell curves show 5,000 random dictionary shuffles; solid bars show the real observed hits across <strong>115 strictly pairwise-disjoint signs</strong> (0% overlap across all 15 wave pairs).
       </p>
       <div class="mode-tabs" id="raceModeTabs">
         <button type="button" class="tab-btn active" data-mode="phon_stem">PhonSt · Stem (72/115)</button>
@@ -213,7 +221,7 @@
       <span class="kicker">Chapter 04 · Anti-Overfitting Proof</span>
       <h2>No Cheating: It works even better on seals it never saw.</h2>
       <p class="lead">
-        Anyone can memorize patterns on a training set. So we locked away <strong>563 cleanly crosswalked Mahadevan inscriptions</strong> that have no partner in the training catalogue. Scrub the timeline below from 33 signs up to 272 signs — the unseen holdout stays <strong>above</strong> the training curve at every single milestone (<strong>22/22 clean tiers</strong>).
+        Anyone can memorize patterns on a training set. So we locked away <strong>563 cleanly crosswalked Mahadevan inscriptions</strong> that have no partner in the training catalogue. Scrub the timeline below from 33 signs up to 272 signs — watch a real unseen 10-sign Harappan seal (<code>Mahadevan 1942</code>) unlock glyph by glyph while the unseen curve stays <strong>above</strong> training at every single milestone (<strong>22/22 clean tiers</strong>).
       </p>
     </div>
 
@@ -226,8 +234,8 @@
       <canvas id="parityCanvas" width="1080" height="290"></canvas>
       <div class="card" style="margin-top:1rem;background:var(--bg-2)">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem">
-          <span class="mono" style="font-size:0.75rem;color:var(--patina)">LIVE UNSEEN HOLDOUT SEAL PREVIEW · Mahadevan 8-Sign Copper Tablet (never in training)</span>
-          <span class="mono" style="font-size:0.75rem;color:var(--gold)" id="unseenDecodedCount">8 / 8 signs decoded</span>
+          <span class="mono" style="font-size:0.75rem;color:var(--patina)">LIVE UNSEEN HOLDOUT SEAL · Harappa Seal Mahadevan 1942 (strictly held-out, never in Lipi training)</span>
+          <span class="mono" style="font-size:0.75rem;color:var(--gold)" id="unseenDecodedCount">10 / 10 signs decoded</span>
         </div>
         <div class="decode-strip" id="unseenSealStrip"></div>
       </div>
@@ -238,87 +246,91 @@
   </div>
 </section>
 
-<!-- ===================== ACT 5: PHYSICAL WORLD, DHOLAVIRA, SANGAM ===================== -->
+<!-- ===================== ACT 5: PHYSICAL WORLD, REAL ARTIFACTS, DHOLAVIRA ===================== -->
 <section class="section" id="world">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="kicker">Chapter 05 · Exogenous Validation</span>
+      <span class="kicker">Chapter 05 · Exogenous Validation on Real Artifacts</span>
       <h2>When stone sizes, two-sided tablets, monuments, and Old Tamil all agree.</h2>
       <p class="lead">
-        A real decipherment predicts facts about the physical world that never entered the linguistic model: bigger stones for higher ranks, double-entry bookkeeping across opposite faces of one tablet, a 3-meter city gate signboard, and 50 attested Old Tamil compounds 1,500 years later.
+        A real decipherment predicts physical facts that never entered the linguistic model: physically larger carved stones for higher decoded ranks, double-entry accounting across opposite faces of one real tablet, a 3-meter gypsum city-gate signboard, and 50 attested Old Tamil compounds 1,500 years later. Every photograph below is the <strong>actual excavated artifact</strong>.
       </p>
     </div>
 
     <div class="grid-2 reveal" style="margin-bottom:1.25rem">
-      <!-- Seal Size Scale -->
+      <!-- Real-Photo Proportional Seal Size Scale -->
       <div class="card">
-        <span class="pill ok">Physical Lock 1 · Carved Stone Area</span>
+        <span class="pill ok">Physical Lock 1 · Real Carved Stone Area</span>
         <h3 style="margin-top:0.5rem">Higher decoded rank = physically bigger stone</h3>
         <p style="font-size:0.92rem;margin-top:0.35rem;color:var(--muted)">
-          Controlling for text length and city across 1,070 measured square seals, decoded <strong>Elite</strong> titles sit on seals <strong>46.5% larger</strong> than <strong>Subordinate</strong> roles (778.4 vs 531.2 mm², P = 0.00020). Drawn proportionally to actual carved area:
+          Controlling for text length and city across 1,070 measured square seals, decoded <strong>Elite</strong> titles sit on seals <strong>46.5% larger</strong> than <strong>Subordinate</strong> roles (778.4 vs 531.2 mm², P = 0.00020). Below are <strong>four real excavated unicorn seals</strong> scaled proportionally to their exact physical millimeter size — click any seal to zoom &amp; read it:
         </p>
         <div class="seal-scale-row" id="sealScaleRow"></div>
-        <p id="sealScaleInfo" class="mono" style="margin-top:0.7rem;font-size:0.76rem;color:var(--patina)">Hover or click any seal square to inspect its role &amp; exact P-value.</p>
+        <p id="sealScaleInfo" class="mono" style="margin-top:0.7rem;font-size:0.76rem;color:var(--patina)">Hover or click any real seal above to inspect its decoded reading &amp; CISI credit.</p>
       </div>
 
-      <!-- 3D Multi-Face Tablet Flipper -->
+      <!-- 3D Multi-Face Real Tablet Flipper -->
       <div class="card">
         <span class="pill ok">Physical Lock 2 · Double-Entry Accounting</span>
-        <h3 style="margin-top:0.5rem">Flip a 2-sided Harappan ration tablet</h3>
+        <h3 style="margin-top:0.5rem">Flip a real 2-sided Harappan ration tablet</h3>
         <p style="font-size:0.92rem;margin-top:0.35rem;color:var(--muted)">
-          Across <strong>592 wholly intact multi-face objects</strong> (every face intact; 423/592 = 71.45% 100%-decoded), <strong>82.34%</strong> (303/368, P = 0.00020) put the <strong>WHO / OFFICE</strong> on one side and the <strong>MEASURE / RATION</strong> on the back:
+          Across <strong>592 wholly intact multi-face objects</strong> (423/592 = 71.45% 100%-decoded), <strong>82.34%</strong> (303/368, P = 0.00020) put the <strong>WHO / OFFICE</strong> on Face A and the <strong>MEASURE / RATION</strong> on Face B. Click to flip the actual excavated front &amp; back photographs:
         </p>
         <div class="mode-tabs" id="tabletSelector" style="margin-top:0.65rem"></div>
-        <div class="tablet-flip-wrap" id="tabletFlipWrap" title="Click to flip tablet">
+        <div class="tablet-flip-wrap" id="tabletFlipWrap" title="Click to flip real tablet front ↔ back">
           <div class="tablet-card" id="tabletCard">
             <div class="tablet-face front" id="tabletFront"></div>
             <div class="tablet-face back" id="tabletBack"></div>
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap">
-          <button type="button" class="btn btn-sm btn-clay" id="flipTabletBtn">⇅ Flip Tablet Front ↔ Back</button>
-          <span class="mono" style="font-size:0.73rem;color:var(--muted)">Rank predicts contract class: χ² = 61.83, P = 0.0014</span>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-clay" id="flipTabletBtn">⇅ Flip Front ↔ Back</button>
+            <button type="button" class="btn btn-sm" id="zoomTabletBtn">🔍 Zoom Photo</button>
+          </div>
+          <span class="mono" style="font-size:0.72rem;color:var(--muted)">Rank predicts contract: χ² = 61.83, P = 0.0014</span>
         </div>
       </div>
     </div>
 
-    <!-- Dholavira Signboard -->
+    <!-- Dholavira Signboard (Real Excavation Photo + Interactive 10-Hotspot Plate) -->
     <div class="card reveal" style="margin-bottom:1.25rem">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.7rem;margin-bottom:0.7rem">
         <div>
-          <span class="pill ok">Physical Lock 3 · Monumental Architecture</span>
-          <h3 style="margin-top:0.4rem">The 3-Meter Dholavira North Gate Signboard (Lipi 144.1)</h3>
+          <span class="pill ok">Physical Lock 3 · Monumental Architecture (Bisht 2015 ASI)</span>
+          <h3 style="margin-top:0.4rem">The 3-Meter Dholavira North Gate Signboard</h3>
         </div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
           <span class="pill ok">8/10 Strict Phonetic</span>
-          <span class="pill warn">9/10 w/ Corpus 645?</span>
-          <span class="pill">10/10 Glossed w/ Portal 611</span>
+          <span class="pill warn">9/10 w/ Corpus Cross-Tally</span>
+          <span class="pill">10/10 Glossed w/ Gate-Portal</span>
         </div>
       </div>
       <p style="font-size:0.93rem;color:var(--muted);margin-bottom:0.85rem">
-        Ten giant white gypsum-inlay signs (37 cm tall) fallen face-down from Dholavira's North Gate lintel. Click any tile in Harappan right-to-left upright order (#1 → #10) to inspect its phonetic lock, Lothal L-116 parallel, and transparent caveats:
+        Ten giant white gypsum-inlay signs (37 cm tall) fallen face-down from Dholavira's North Gate lintel. <strong>Click directly on any sign on the Bisht (2015) signboard plate</strong> (or any vector tile below) to highlight it on the monument and compare it with the real Lothal gate-parallel photograph:
       </p>
+      <div class="dhol-visual-grid" id="dholPhotoStage"></div>
       <div class="dhol-strip" id="dholStrip"></div>
       <div class="card" style="margin-top:0.85rem;background:var(--bg-2)" id="dholDetailBox"></div>
     </div>
 
-    <!-- Sangam & Blind Archaeology -->
+    <!-- Sangam & Blind Archaeology (with Real Copper & W-Stand Photos) -->
     <div class="grid-2 reveal">
       <div class="card">
         <span class="pill ok">Historical Lock 4 · 1,500-Year Sangam Continuity</span>
         <h3 style="margin-top:0.5rem">50 Attested Old Tamil Compounds · 0 Prakrit Loans</h3>
         <p style="font-size:0.91rem;color:var(--muted);margin:0.35rem 0 0.9rem">
-          Without tuning to Tamil literature (and strictly excluding IA loan DEDR 201), decoded Harappan bigrams spell <strong>50 attested pure-Dravidian Sangam/Chola compounds</strong> (P = 0.00020) and <strong>32 non-numeral lexical compounds</strong> (vs null OIA &amp; Ur III). Gold ticks mark 5,000-shuffle chance means:
+          Without tuning to Tamil literature (and strictly excluding naturalized Sanskrit loan DEDR 201), decoded Harappan glyph pairs spell <strong>50 attested pure-Dravidian Sangam/Chola compounds</strong> (P = 0.00020) and <strong>32 non-numeral lexical compounds</strong> (vs null OIA &amp; Ur III). Gold ticks mark 5,000-shuffle chance means:
         </p>
         <div class="bar-list" id="sangamBars"></div>
       </div>
 
       <div class="card">
-        <span class="pill ok">Physical Lock 5 · Blind Archaeology &amp; External Bridges</span>
-        <h3 style="margin-top:0.5rem">16/29 Non-Circular Wave-5/6 Locks · 600-Year Flatness</h3>
-        <div id="externalHighlights" style="display:grid;gap:0.65rem;margin-top:0.85rem"></div>
+        <span class="pill ok">Physical Lock 5 · Real Copper Tablets &amp; W-Stand Unicorn Seals</span>
+        <h3 style="margin-top:0.5rem">16/29 Non-Circular Locks · Click any Copper Tablet to Flip</h3>
+        <div id="externalHighlights" style="display:grid;gap:0.7rem;margin-top:0.85rem"></div>
         <div class="tech-box">
-          <strong>Zero-Circularity Audit Disclosure:</strong> Three tautological <code>824a/b</code> artifact-class checks were removed from blind archaeology (19/32 → 16/29). Sign <code>923 *maruppu</code> (11/11 Lipi elephants) is transparently classified as a Key #3A discovery bilingual rather than independent validation (all 6 M77 positives are partnered; sole unpartnered M77 elephant <code>3349</code> is damaged, P=1.0). Strictly independent copper locks carry the bridge: picture-face exclusivity (P=1.02×10⁻³⁰), <code>341</code> stag (P=0.0040), <code>407</code> plant-vessel (P=0.0120), and out-of-copper <code>176↔384</code> swap (P=0.0070).
+          <strong>Zero-Circularity Audit Disclosure:</strong> Three tautological artifact-class checks on split sign <span data-glyph="824"></span> were removed from blind archaeology (19/32 → 16/29). The ivory/tusk sign <span data-glyph="923"></span> (11/11 Lipi elephants) is transparently classified as a Key #3A discovery bilingual rather than independent validation (all 6 M77 positives are partnered; sole unpartnered M77 elephant is damaged, P=1.0). Strictly independent copper locks carry the bridge: picture-face exclusivity (P=1.02×10⁻³⁰), horned stag <span data-glyph="341"></span> (P=0.0040), plant-vessel <span data-glyph="407"></span> (P=0.0120), and out-of-copper <span data-glyph="176"></span>↔<span data-glyph="384"></span> swap (P=0.0070).
         </div>
       </div>
     </div>
@@ -329,17 +341,17 @@
 <section class="section" id="lab">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="kicker">Chapter 06 · Interactive Audit Lab</span>
-      <h2>Don't take our word for it. Search every inscription, sign, and honest null.</h2>
+      <span class="kicker">Chapter 06 · Interactive Glyph &amp; Artifact Audit Lab</span>
+      <h2>Don't take our word for it. Inspect every glyph, seal, and honest null.</h2>
       <p class="lead">
-        Every table below is generated live from <code>work_data/key8c/</code>. Search 360 100%-decoded inscriptions, inspect all 272 signs, audit the 50 Sangam compounds and 16/29 archaeological locks, or inspect all <strong>95 transparently logged honest nulls</strong>.
+        Every table below is generated live from <code>work_data/key8c/</code> with <strong>actual vector Indus glyphs</strong> in every single row. Click any glyph to inspect its root &amp; etymology, click 📸 badges to open real CISI excavation photographs, or audit all <strong>95 transparently logged honest nulls</strong>.
       </p>
     </div>
 
     <div class="card reveal">
       <div class="mode-tabs" id="labTabs">
         <button type="button" class="tab-btn active" data-tab="inscriptions">360 Decoded Inscriptions</button>
-        <button type="button" class="tab-btn" data-tab="glossary">272-Sign Glossary</button>
+        <button type="button" class="tab-btn" data-tab="glossary">272-Sign Visual Glossary</button>
         <button type="button" class="tab-btn" data-tab="sangam">50 Sangam &amp; 16/29 Arch Locks</button>
         <button type="button" class="tab-btn" data-tab="nulls">95 Honest Nulls Registry</button>
       </div>
@@ -347,23 +359,24 @@
       <!-- Tab 1: Inscriptions -->
       <div class="lab-pane" id="pane-inscriptions">
         <div class="search-bar">
-          <input type="search" id="inscSearch" placeholder="Search site, sign code (e.g. 740, 220, 285), Proto-Dravidian, or English..." />
+          <input type="search" id="inscSearch" placeholder="Search site, meaning (e.g. star, house, weaving, kalam), Proto-Dravidian, or ref (H-408, M-651)..." />
           <select id="inscFilter">
             <option value="all">All 360 Inscriptions</option>
+            <option value="photo">With Real CISI Photo 📸</option>
             <option value="unseen">Unseen Mahadevan Holdout Only</option>
             <option value="long">Long Inscriptions (len ≥ 6)</option>
             <option value="overseas">Overseas / BMAC / Gulf / Mesopotamia</option>
           </select>
           <span class="pill" id="inscCount">360 shown</span>
         </div>
-        <div id="signInspector" style="display:none;margin-bottom:0.8rem;padding:0.7rem 0.9rem;border-radius:9px;background:oklch(0.22 0.04 178 / 0.55);border:1px solid var(--patina);font-family:var(--font-mono);font-size:0.78rem"></div>
+        <div id="signInspector" style="display:none;margin-bottom:0.8rem;padding:0.75rem 0.95rem;border-radius:10px;background:oklch(0.22 0.04 178 / 0.55);border:1px solid var(--patina);font-family:var(--font-mono);font-size:0.78rem"></div>
         <div class="tbl-wrap" id="inscTableWrap"></div>
       </div>
 
       <!-- Tab 2: Glossary -->
       <div class="lab-pane" id="pane-glossary" hidden>
         <div class="search-bar">
-          <input type="search" id="glossSearch" placeholder="Filter 272 signs by code, root (*kuṭi, *mīṉ...), meaning, or domain..." />
+          <input type="search" id="glossSearch" placeholder="Filter all 272 signs by meaning, Proto-Dravidian (*kuṭi, *mīṉ...), domain, or catalogue ID..." />
           <span class="pill" id="glossCount">272 shown</span>
         </div>
         <div class="tbl-wrap" id="glossTableWrap"></div>
@@ -393,11 +406,19 @@
       </div>
     </div>
 
+    <!-- Scholarly Photo & Glyph Credits Footnote -->
+    <div class="credits-box reveal" id="credits">
+      <strong>Archaeological Photograph, Drawing &amp; Glyph Sources (Fair-Use Scholarly Attribution):</strong><br/>
+      ¹ <strong>Seal &amp; Tablet Photographs (H-, M-, L-, K- series):</strong> <em>Corpus of Indus Seals and Inscriptions</em> (CISI) Vol. 1: J. P. Joshi &amp; A. Parpola (1987, Archaeological Survey of India / Suomalainen Tiedeakatemia); Vol. 2: S. G. M. Shah &amp; A. Parpola (1991, Dept. of Archaeology Pakistan / Suomalainen Tiedeakatemia); Vol. 3: A. Parpola, B. M. Pande &amp; P. Koskikallio (2010, ASI / Suomalainen Tiedeakatemia).<br/>
+      ² <strong>Dholavira North Gate Signboard (in-situ photograph &amp; Fig. 8.4 drawing):</strong> R. S. Bisht (2015), <em>Excavations at Dholavira (1989–90 to 2004–2005)</em>, Archaeological Survey of India, New Delhi.<br/>
+      ³ <strong>Vector Indus Script Glyphs &amp; Sign Concordance:</strong> Standardized vector outlines extracted from the open ICIT/Wells sign-list font (<code>indus-font.woff2</code>), cross-referenced against B. K. Wells (2015), <em>The Archaeology and Epigraphy of Indus Writing</em> (ICIT) and I. Mahadevan (1977), <em>The Indus Script: Texts, Concordance and Tables</em> (ASI).
+    </div>
+
     <div class="card reveal" style="margin-top:1.25rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">
       <div>
         <h3>Want the complete 129-node proof dependency graph or raw Python pipeline?</h3>
         <p style="font-size:0.93rem;color:var(--muted);margin-top:0.25rem">
-          Everything reproduces from 35 portable scripts in <code>work_scripts/</code> and passes 60/60 E2E checks (<code>verify_key8_e2e.py</code>). Prior attempts and dead ends are preserved cleanly in <code>archive/</code>.
+          Everything reproduces from 36 portable scripts in <code>work_scripts/</code> and passes 60/60 E2E checks (<code>verify_key8_e2e.py</code>). Prior attempts and dead ends are preserved cleanly in <code>archive/</code>.
         </p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
@@ -411,14 +432,32 @@
 
 </main>
 
+<!-- ===================== MUSEUM PHOTO LIGHTBOX ===================== -->
+<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Excavated artifact viewer">
+  <div class="lightbox-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.8rem;margin-bottom:0.8rem">
+      <h3 id="lbTitle" style="font-size:1.15rem">Artifact Photograph</h3>
+      <button type="button" class="btn btn-sm" id="lbCloseBtn">✕ Close</button>
+    </div>
+    <div class="lightbox-media">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div id="lbControls" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem"></div>
+    <div id="lbGlyphs" class="decode-strip" style="margin-top:0.75rem"></div>
+    <p id="lbCaption" style="margin-top:0.75rem;font-size:0.95rem;color:var(--ink)"></p>
+    <p id="lbCredit" class="photo-credit"></p>
+  </div>
+</div>
+
 <footer>
   <div class="foot-inner">
     <span>IVC Computational Epigraphy · Cúper (Yousef) Anas · Key #1–#8D (Audit-Remediated Dec 2026)</span>
-    <span>Data auto-built from <code>work_data/key8c/</code> · Zero external APIs · <a href="https://github.com/Cuuper22/ivc/tree/main/archive" class="patina">Historical Archive</a></span>
+    <span>All 273 vector glyphs &amp; 38 excavation photos auto-built from <code>work_scripts/build_docs_site.py</code> · <a href="#credits" class="patina">Photo Credits</a> · <a href="https://github.com/Cuuper22/ivc/tree/main/archive" class="patina">Archive</a></span>
   </div>
 </footer>
 
 <script src="./gl.js"></script>
+<script src="./glyphs.js"></script>
 <script src="./data.js"></script>
 <script src="./app.js"></script>
 </body>
