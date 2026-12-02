@@ -409,7 +409,10 @@ def build_indo_aryan():
              "Turner CDIAL inherited OIA cognates (>=2 daughter languages) + Proto-Indo-Iranian")
 
     # Also build homonym-aware Monier-Williams if mw.xml exists
-    mw_path = os.path.join(ROOT, "evidence/tmp/002390x_3335_yajnadevam_repo_trace_20260531/repo/dev-tools/ashtadhyayi/assets/mw.xml")
+    _mw_rel = "evidence/tmp/002390x_3335_yajnadevam_repo_trace_20260531/repo/dev-tools/ashtadhyayi/assets/mw.xml"
+    mw_path = os.path.join(ROOT, "archive", "early_attempts", _mw_rel)
+    if not os.path.exists(mw_path):
+        mw_path = os.path.join(ROOT, _mw_rel)
     if os.path.exists(mw_path):
         SL = {'A': 'ā', 'I': 'ī', 'U': 'ū', 'f': 'ṛ', 'F': 'ṝ', 'x': 'ḷ', 'X': 'ḹ', 'E': 'ai', 'O': 'au',
               'K': 'kh', 'G': 'gh', 'N': 'ṅ', 'C': 'ch', 'J': 'jh', 'Y': 'ñ', 'w': 'ṭ', 'W': 'ṭh',

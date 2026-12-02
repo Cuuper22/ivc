@@ -23,15 +23,13 @@ from PIL import Image, ImageDraw, ImageFont
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMG_DIR = os.path.join(
-    ROOT,
-    "evidence/tmp/002390x_3335_yajnadevam_repo_trace_20260531/repo/public/seal_images",
-)
-MAP_PATH = os.path.join(
-    ROOT,
-    "evidence/tmp/002390x_3335_yajnadevam_repo_trace_20260531/repo/src/assets/data/seal_id_and_image_mapping.json",
-)
-RAW_LIPI_PATH = os.path.join(ROOT, "evidence/tmp/lipi_current_inscriptions_20260526.csv")
+def _ev_path(rel: str) -> str:
+    p = os.path.join(ROOT, "archive", "early_attempts", rel)
+    return p if os.path.exists(p) else os.path.join(ROOT, rel)
+
+IMG_DIR = _ev_path("evidence/tmp/002390x_3335_yajnadevam_repo_trace_20260531/repo/public/seal_images")
+MAP_PATH = _ev_path("evidence/tmp/002390x_3335_yajnadevam_repo_trace_20260531/repo/src/assets/data/seal_id_and_image_mapping.json")
+RAW_LIPI_PATH = _ev_path("evidence/tmp/lipi_current_inscriptions_20260526.csv")
 OBJ_LIPI_PATH = os.path.join(ROOT, "work_data/sem/objects_lipi.csv")
 SIGN_SHAPES_PATH = os.path.join(ROOT, "work_data/sign_shapes.csv")
 CROSSWALK_PATH = os.path.join(ROOT, "work_data/lipi_mahadevan_crosswalk.csv")
@@ -39,8 +37,8 @@ ANATOMY_PATH = os.path.join(ROOT, "work_data/key6a/anatomy_wave4.csv")
 LEXICON_PATH = os.path.join(ROOT, "work_data/key6a/master_lexicon_after_key6a.csv")
 MAH_PARSED_PATH = os.path.join(ROOT, "work_data/mahadevan_parsed.csv")
 MAH_GLYPH_DIR = os.path.join(ROOT, "work_data/mahadevan_glyphs")
-DHOL_PDF_PATH = os.path.join(ROOT, "evidence/tmp/source_route_hunt_20260530/Dholavira-Bisht2015.pdf")
-DHOL_TXT_PATH = os.path.join(ROOT, "evidence/tmp/source_route_hunt_20260530/Dholavira-Bisht2015.txt")
+DHOL_PDF_PATH = _ev_path("evidence/tmp/source_route_hunt_20260530/Dholavira-Bisht2015.pdf")
+DHOL_TXT_PATH = _ev_path("evidence/tmp/source_route_hunt_20260530/Dholavira-Bisht2015.txt")
 
 OUT_DIR = os.path.join(ROOT, "work_data/key7d")
 os.makedirs(OUT_DIR, exist_ok=True)

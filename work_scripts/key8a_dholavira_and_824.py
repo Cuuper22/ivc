@@ -35,13 +35,17 @@ REPORT_DIR = os.path.join(ROOT, "jobs", "out")
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(REPORT_DIR, exist_ok=True)
 
+def _ev_path(rel: str) -> str:
+    p = os.path.join(ROOT, "archive", "early_attempts", rel)
+    return p if os.path.exists(p) else os.path.join(ROOT, rel)
+
 CORPUS_PATH = os.path.join(ROOT, "work_data/reader_v3/corpus_soundfree_readings.csv")
-RAW_LIPI_PATH = os.path.join(ROOT, "evidence/tmp/lipi_current_inscriptions_20260526.csv")
+RAW_LIPI_PATH = _ev_path("evidence/tmp/lipi_current_inscriptions_20260526.csv")
 OBJ_LIPI_PATH = os.path.join(ROOT, "work_data/sem/objects_lipi.csv")
 CW_PAIRS_PATH = os.path.join(ROOT, "work_data/crosswalk_text_pairs.csv")
 CROSSWALK_PATH = os.path.join(ROOT, "work_data/lipi_mahadevan_crosswalk.csv")
 KEY7A_LEX_PATH = os.path.join(ROOT, "work_data/key7a/master_lexicon_after_key7a.csv")
-DHOL_TXT_PATH = os.path.join(ROOT, "evidence/tmp/source_route_hunt_20260530/Dholavira-Bisht2015.txt")
+DHOL_TXT_PATH = _ev_path("evidence/tmp/source_route_hunt_20260530/Dholavira-Bisht2015.txt")
 
 # Direct visual inspection notes for all 14 photographed 824 objects (5 in Key #7D + 9 in Key #8A)
 PHOTO_824_NOTES = {

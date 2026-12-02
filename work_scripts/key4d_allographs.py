@@ -327,10 +327,14 @@ def load_all_data():
             if s not in mah_m_detail:
                 mah_m[s] = r["mahadevan_m"].strip()
 
-    # 2g. research/data/sign_crosswalk/crosswalk_edges.csv
+    # 2g. archive/early_attempts/research/data/sign_crosswalk/crosswalk_edges.csv
     ce_lipi_to_p = defaultdict(list)
     ce_p_to_m = defaultdict(set)
-    with open(os.path.join(ROOT, "research/data/sign_crosswalk/crosswalk_edges.csv"), encoding="utf-8") as f:
+    _ce_rel = "research/data/sign_crosswalk/crosswalk_edges.csv"
+    _ce_path = os.path.join(ROOT, "archive", "early_attempts", _ce_rel)
+    if not os.path.exists(_ce_path):
+        _ce_path = os.path.join(ROOT, _ce_rel)
+    with open(_ce_path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             fsys, fid = r["from_sign_uid"].split(":", 1)
             tsys, tid = r["to_sign_uid"].split(":", 1)
