@@ -40,12 +40,22 @@ def nfc(s):
 
 STOP_WORDS = {
     'a', 'an', 'the', 'of', 'to', 'in', 'on', 'for', 'with', 'or', 'and', 'as', 'by',
-    'at', 'from', 'be', 'is', 'are', 'one', 'who', 'that', 'which', 'kind', 'sort'
+    'at', 'from', 'be', 'is', 'are', 'one', 'who', 'that', 'which', 'kind', 'sort',
+    'species', 'variety', 'type', 'class', 'some', 'such', 'same', 'very', 'also',
+    'see', 'used', 'into', 'onto', 'upon', 'over', 'under', 'about', 'like', 'state',
+    'form', 'variant', 'plural', 'singular', 'construct', 'alternative', 'spelling',
+    # German stop/lexicographical filler words (for Hinz-Koch Elamite)
+    'der', 'die', 'das', 'dem', 'den', 'des', 'ein', 'eine', 'einem', 'einen',
+    'einer', 'eines', 'und', 'oder', 'mit', 'von', 'aus', 'auf', 'bei', 'fur',
+    'fuer', 'als', 'wie', 'ist', 'sind', 'war', 'auch', 'nicht', 'noch', 'nach',
+    'uber', 'unter', 'durch', 'aber', 'nur', 'sein', 'seine', 'sich', 'sie',
+    'wir', 'ihr', 'dass', 'wohl', 'vielleicht', 'unsicher', 'unbekannt',
+    'bedeutung', 'vgl', 'siehe', 'etwa', 'sonst', 'meist', 'wohl',
 }
 
 def content_words(g):
     ws = re.findall(r'[a-z]{3,}', norm_gloss(g))
-    return {w for w in ws[:8] if w not in STOP_WORDS}
+    return {w for w in ws[:10] if w not in STOP_WORDS}
 
 def norm_gloss(g):
     g = unicodedata.normalize('NFD', str(g).lower())
@@ -65,6 +75,64 @@ class UnionFind:
         ra, rb = self.find(a), self.find(b)
         if ra != rb:
             self.p[rb] = ra
+
+FORM_REF_RE = re.compile(
+    r'\b(?:form|variant|plural|singular|construct\s+state|inflection|spelling)\s+of\s+([a-z]{2,20})\b'
+)
+
+def cluster_by_form_and_meaning(rows, stem_fn, prefix):
+    """Build etymological/derivational clusters that merge morphological derivatives
+    (shared stem key AND shared gloss content word, or explicit 'form of <hw>' link)
+    while keeping genuine unrelated homonyms (0 semantic overlap) in DISTINCT clusters.
+    Input rows: list of (eid, _cid, hw, gl). Output: list of (eid, new_cid, hw, gl).
+    """
+    uf = UnionFind()
+    eid_cws = collections.defaultdict(set)
+    eid_stems = collections.defaultdict(set)
+    eid_norms = collections.defaultdict(set)
+    eid_refs = collections.defaultdict(set)
+
+    for eid, _, hw, gl in rows:
+        eid = str(eid)
+        uf.find(eid)
+        st = stem_fn(hw)
+        if st:
+            eid_stems[eid].add(st)
+        nf = norm(hw)
+        if nf:
+            eid_norms[eid].add(nf)
+        eid_cws[eid] |= content_words(gl)
+        for m in FORM_REF_RE.finditer(norm_gloss(gl)):
+            eid_refs[eid].add(m.group(1))
+
+    # Bucket eids by morphological stem key, then union ONLY within the same stem bucket
+    # when two eids share a gloss content word or an explicit morphological 'form of' link.
+    by_stem = collections.defaultdict(list)
+    for eid, sts in eid_stems.items():
+        for st in sts:
+            by_stem[st].append(eid)
+
+    for st, eids in by_stem.items():
+        if len(eids) < 2:
+            continue
+        by_cw = collections.defaultdict(list)
+        by_nf = collections.defaultdict(list)
+        for eid in eids:
+            for w in eid_cws[eid]:
+                by_cw[w].append(eid)
+            for nf in eid_norms[eid]:
+                by_nf[nf].append(eid)
+        for grp in by_cw.values():
+            if len(grp) >= 2:
+                anchor = grp[0]
+                for other in grp[1:]:
+                    uf.union(anchor, other)
+        for eid in eids:
+            for ref_w in eid_refs[eid]:
+                for target_eid in by_nf.get(ref_w, ()):
+                    uf.union(eid, target_eid)
+
+    return [(eid, f"{prefix}_{uf.find(str(eid))}", hw, gl) for eid, _, hw, gl in rows]
 
 sizes = []
 
@@ -88,11 +156,14 @@ def save_lex(name, family, tier, rows, note=""):
         for r in kept:
             f.write("\t".join(r) + "\n")
     by_nf = collections.defaultdict(set)
+    by_nf_cids = collections.defaultdict(set)
     by_sk = collections.defaultdict(set)
     for r in kept:
         by_nf[r[3]].add(r[0])
+        by_nf_cids[r[3]].add(r[1])
         by_sk[r[4]].add(r[0])
     homo_strict = sum(1 for v in by_nf.values() if len(v) > 1)
+    homo_strict_elig = sum(1 for v in by_nf_cids.values() if len(v) > 1)
     homo_med = sum(1 for v in by_sk.values() if len(v) > 1)
     n_eids = len({r[0] for r in kept})
     n_cids = len({r[1] for r in kept})
@@ -104,11 +175,12 @@ def save_lex(name, family, tier, rows, note=""):
         "entries": n_eids,
         "deriv_clusters": n_cids,
         "strict_shared_forms": homo_strict,
+        "strict_elig_forms": homo_strict_elig,
         "medium_shared_skels": homo_med,
         "note": note,
     })
     print(f"[typo_00] {name:26s} ({family:10s} | {tier:8s}): {len(kept):6d} rows, {n_eids:6d} etyma, "
-          f"{n_cids:6d} clusters, strict_homo={homo_strict:5d}, med_homo={homo_med:5d}")
+          f"{n_cids:6d} clusters, strict_homo={homo_strict:5d} (elig={homo_strict_elig:5d}), med_homo={homo_med:5d}")
     return kept
 
 
@@ -322,16 +394,17 @@ def build_indo_aryan():
     all_rows = [(eid, uf.find(bn), hw, gl) for eid, bn, hw, gl, _ in turner_all]
     cog_rows = [(eid, uf.find(bn), hw, gl) for eid, bn, hw, gl, nd in turner_all if nd >= 2]
 
-    # Add Proto-Indo-Iranian Wiktionary reconstructions
-    pii_rows = []
+    # Add Proto-Indo-Iranian Wiktionary reconstructions (form+meaning clustered, never sound-only)
+    pii_raw = []
     for idx_l, line in enumerate(open(os.path.join(M1, "lex", "proto_indoiranian_wiktionary.tsv"), encoding="utf-8")):
         p = line.rstrip("\n").split("\t")
         if len(p) >= 5:
-            pii_rows.append((f"PII_{p[0]}", f"PII_{p[3][:3]}", p[1], p[4]))
-            cog_rows.append((f"PII_{p[0]}", f"PII_{p[3][:3]}", p[1], p[4]))
+            pii_raw.append((f"PII_{p[0]}", f"PII_{p[0]}", p[1], p[4]))
+    pii_rows = cluster_by_form_and_meaning(pii_raw, lambda hw: skel(norm(hw))[:3], "PIIC")
+    cog_rows.extend(pii_rows)
 
     save_lex("oia_turner", "Indo-Aryan", "daughter", all_rows, "Turner CDIAL homonym-aware with cross-ref clusters")
-    save_lex("proto_indoiranian", "Indo-Aryan", "daughter", pii_rows, "Proto-Indo-Iranian reconstructions")
+    save_lex("proto_indoiranian", "Indo-Aryan", "daughter", pii_rows, "Proto-Indo-Iranian reconstructions (form+meaning clusters)")
     save_lex("oia_cognates", "Indo-Aryan", "cognate", cog_rows,
              "Turner CDIAL inherited OIA cognates (>=2 daughter languages) + Proto-Indo-Iranian")
 
@@ -367,8 +440,9 @@ def build_indo_aryan():
                 e = ent.setdefault(eid, [hw, []])
                 if len(e[1]) < 4:
                     e[1].append(b)
-        mw_rows = [(eid, skel(norm(hw))[:3] or eid, hw, '; '.join(g)) for eid, (hw, g) in ent.items()]
-        save_lex("sanskrit_mw", "Indo-Aryan", "daughter", mw_rows, "Monier-Williams Sanskrit with <hom> numbers")
+        mw_raw = [(eid, eid, hw, '; '.join(g)) for eid, (hw, g) in ent.items()]
+        mw_rows = cluster_by_form_and_meaning(mw_raw, lambda hw: skel(norm(hw))[:3], "MWC")
+        save_lex("sanskrit_mw", "Indo-Aryan", "daughter", mw_rows, "Monier-Williams Sanskrit with <hom> + form+meaning clusters")
 
     return ia_loan_forms, ia_loan_skels
 
@@ -379,7 +453,8 @@ def build_indo_aryan():
 # ==============================================================================
 def split_printed_homonyms(tsv_path, prefix):
     """Keep separate printed paragraphs with the same headword as separate entries
-    ONLY when their glosses share zero content words (genuine homonyms, not OCR repeats)."""
+    ONLY when their glosses share zero content words (genuine homonyms, not OCR repeats).
+    Assigns form+meaning derivational clusters so unrelated homonyms remain distinct."""
     by_hw = collections.defaultdict(list)
     with open(tsv_path, encoding="utf-8") as f:
         for line in f:
@@ -414,9 +489,8 @@ def split_printed_homonyms(tsv_path, prefix):
         for hom_i, (_, c_gls) in enumerate(clusters):
             idx += 1
             eid = f"{prefix}_{idx}"
-            cid = f"{prefix}_sk_{skel(norm(hw))[:3]}"
-            out.append((eid, cid, hw, '; '.join(c_gls[:4])))
-    return out
+            out.append((eid, eid, hw, '; '.join(c_gls[:4])))
+    return cluster_by_form_and_meaning(out, lambda hw: skel(norm(hw))[:3], f"{prefix}C")
 
 def parse_kharia():
     """Parse Kharia-English (Druart, second half of kharia_dict.txt) + English-Kharia (first half),
@@ -458,7 +532,7 @@ def parse_kharia():
                 gl = re.sub(r'\bcfr\b.*', '', gl, flags=re.I).strip(' ,;:')
                 if len(gl) >= 3 and re.search(r'[a-z]{3,}', gl.lower()):
                     idx += 1
-                    rows.append((f"KH_{idx}", f"KH_{skel(norm(hw))[:3]}", hw.lower(), gl.lower()[:160]))
+                    rows.append((f"KH_{idx}", f"KH_{idx}", hw.lower(), gl.lower()[:160]))
 
     # 2. Also extract inline "word = english" or "pos. kharia_word" across both halves of kharia_dict.txt
     eng_pages = re.split(r'\(\s*\d+\s*\)', eng_kh)
@@ -482,7 +556,7 @@ def parse_kharia():
                     kh_w = m.group(1).lower().strip(".,")
                     if len(norm(kh_w)) >= 2:
                         idx += 1
-                        rows.append((f"KHE_{idx}", f"KH_{skel(norm(kh_w))[:3]}", kh_w, e_gl))
+                        rows.append((f"KHE_{idx}", f"KHE_{idx}", kh_w, e_gl))
 
     # 3. Also salvage high-confidence clean entries from Hoffmann's Encyclopaedia Mundarica (encmund_v*.txt)
     for fn in sorted(glob.glob(os.path.join(LX, "raw", "encmund_v*.txt"))):
@@ -493,8 +567,8 @@ def parse_kharia():
                 hw_e, gl_e = m.group(1), m.group(2)
                 if len(norm(hw_e)) >= 2 and re.match(r'^(?:to\s+[a-z]+|[a-z]+)$', gl_e):
                     idx += 1
-                    rows.append((f"EM_{idx}", f"EM_{skel(norm(hw_e))[:3]}", hw_e, gl_e))
-    return rows
+                    rows.append((f"EM_{idx}", f"EM_{idx}", hw_e, gl_e))
+    return cluster_by_form_and_meaning(rows, lambda hw: skel(norm(hw))[:3], "KHC")
 
 def build_munda(ia_loan_forms, ia_loan_skels):
     # 1. Homonym-aware North Munda & South Munda dictionaries
@@ -504,7 +578,7 @@ def build_munda(ia_loan_forms, ia_loan_skels):
     khar = parse_kharia()
 
     # Santali Wiktionary (kaikki_santali.jsonl)
-    swik = []
+    swik_raw = []
     for i, line in enumerate(open(os.path.join(LX, "raw", "kaikki_santali.jsonl"), encoding="utf-8")):
         d = json.loads(line)
         roms = [f['form'] for f in d.get('forms', []) if 'romanization' in f.get('tags', [])]
@@ -514,12 +588,14 @@ def build_munda(ia_loan_forms, ia_loan_skels):
         et = d.get('etymology_number', 0)
         gls = [s['glosses'][0].lower() for s in d.get('senses', [])[:3] if s.get('glosses') and not s['glosses'][0].lower().startswith('romanization')]
         if gls:
-            swik.append((f"SW_{d.get('word','')}#{et}", f"SW_{skel(norm(hw))[:3]}", hw, '; '.join(gls)))
+            eid = f"SW_{d.get('word','')}#{et}"
+            swik_raw.append((eid, eid, hw, '; '.join(gls)))
+    swik = cluster_by_form_and_meaning(swik_raw, lambda hw: skel(norm(hw))[:3], "SWC")
 
-    save_lex("santali_campbell", "Munda", "daughter", camp, "Campbell Santali with printed homonyms separated")
-    save_lex("santali_bodding5", "Munda", "daughter", bodd, "Bodding Santali vol 5 with printed homonyms separated")
-    save_lex("santali_wiktionary", "Munda", "daughter", swik, "Wiktionary Santali")
-    save_lex("mundari_bhadra", "Munda", "daughter", mund, "Bhadra Mundari with printed homonyms separated")
+    save_lex("santali_campbell", "Munda", "daughter", camp, "Campbell Santali with printed homonyms separated + form+meaning clusters")
+    save_lex("santali_bodding5", "Munda", "daughter", bodd, "Bodding Santali vol 5 with printed homonyms separated + form+meaning clusters")
+    save_lex("santali_wiktionary", "Munda", "daughter", swik, "Wiktionary Santali (form+meaning clusters)")
+    save_lex("mundari_bhadra", "Munda", "daughter", mund, "Bhadra Mundari with printed homonyms separated + form+meaning clusters")
     save_lex("kharia_druart", "Munda", "daughter", khar, "Druart/Floor Kharia (South Munda), Hindi/Sadani loans stripped")
 
     # 2. Parse Zenodo 127 Proto-Munda Cognates (Gold-standard PMunda reconstructions + daughter reflexes)
@@ -609,7 +685,7 @@ def build_munda(ia_loan_forms, ia_loan_skels):
     for eid, (hw, gl) in kept_munda_eids.items():
         cog_groups[uf_m.find(eid)].append((hw, gl))
 
-    pm_cog_rows = list(pm_rows)
+    pm_cog_raw = list(pm_rows)
     for root_id, items in cog_groups.items():
         # Pick up to 2 distinct normalized forms and join unique glosses
         seen_nf = set()
@@ -618,15 +694,15 @@ def build_munda(ia_loan_forms, ia_loan_skels):
             if gl not in gls and len(gls) < 3:
                 gls.append(gl)
         joined_gl = '; '.join(gls)
-        sk_cid = f"MC_{skel(norm(items[0][0]))[:2]}"
         for hw, _ in items:
             nf = norm(hw)
             if nf not in seen_nf and len(seen_nf) < 2:
                 seen_nf.add(nf)
-                pm_cog_rows.append((f"MC_{root_id}", sk_cid, hw, joined_gl))
+                pm_cog_raw.append((f"MC_{root_id}", f"MC_{root_id}", hw, joined_gl))
 
+    pm_cog_rows = cluster_by_form_and_meaning(pm_cog_raw, lambda hw: skel(norm(hw))[:3], "PMC")
     save_lex("pmunda_cognates", "Munda", "cognate", pm_cog_rows,
-             "Zenodo 127 Proto-Munda + cross-Munda (Santali/Mundari/Kharia) cognates, IA loans stripped")
+             "Zenodo 127 Proto-Munda + cross-Munda (Santali/Mundari/Kharia) cognates, IA loans stripped, form+meaning clusters")
 
 
 # ==============================================================================
@@ -635,22 +711,25 @@ def build_munda(ia_loan_forms, ia_loan_skels):
 def build_elamite():
     # Separate printed homonyms in Hinz-Koch + extract bare roots stripped of class suffixes (-k, -r, -p, -me)
     hk_rows = split_printed_homonyms(os.path.join(LX, "tsv", "elamite_hinzkoch.tsv"), "EL")
-    root_rows = []
+    root_raw = []
     for eid, _, hw, gl in hk_rows:
-        # First syllable / stem cluster for derivational C3
         syls = [s for s in hw.split('-') if s]
-        stem_cid = f"ELC_{norm(syls[0])}" if syls else eid
-        root_rows.append((eid, stem_cid, hw, gl))
+        root_raw.append((eid, eid, hw, gl))
         # Also strip final nominal class markers (-ik/-k, -ir/-r, -ip/-p, -me) under SAME eid so root matches!
         if len(syls) >= 2 and syls[-1] in ('ik', 'k', 'ir', 'r', 'ip', 'p', 'me', 'um'):
             bare = '-'.join(syls[:-1])
             if len(norm(bare)) >= 2:
-                root_rows.append((eid, stem_cid, bare, gl))
-    save_lex("elamite_hinzkoch", "Elamite", "daughter", hk_rows, "Hinz-Koch Elamite with printed homonyms separated")
-    save_lex("elamite_roots", "Elamite", "cognate", root_rows, "Elamite lexical roots (class suffixes stripped, stem clusters)")
+                root_raw.append((eid, eid, bare, gl))
+    root_rows = cluster_by_form_and_meaning(
+        root_raw,
+        lambda hw: norm([s for s in hw.split('-') if s][0]) if [s for s in hw.split('-') if s] else skel(norm(hw))[:3],
+        "ELC",
+    )
+    save_lex("elamite_hinzkoch", "Elamite", "daughter", hk_rows, "Hinz-Koch Elamite with printed homonyms separated + form+meaning clusters")
+    save_lex("elamite_roots", "Elamite", "cognate", root_rows, "Elamite lexical roots (class suffixes stripped, form+meaning clusters)")
 
 def build_sumerian():
-    # Halloran Sumerian with sign-index homonyms separated + compound clustering
+    # Halloran Sumerian with sign-index homonyms separated + form+meaning compound clustering
     L = open(os.path.join(LX, "raw", "sumerian_201604.txt"), encoding="utf-8", errors="ignore").read().split("\n")[205:]
     POS = r"(?:n|v|adj|adv|prep|conj|pron|num|part)"
     raw = []
@@ -686,19 +765,21 @@ def build_sumerian():
     for eid, h, h_raw, g in raw:
         by.setdefault((eid, h), [h_raw, []])[1].append(g)
 
-    hal_rows = []
-    sum_simplex = []
+    hal_raw = []
+    sum_simplex_raw = []
+    first_morph = {}
     for (eid, h), (h_raw, gs) in by.items():
         parts = [re.sub(r'[^a-zšĝḫ]', '', x) for x in h_raw.split('-') if re.sub(r'[^a-zšĝḫ]', '', x)]
-        cid = f"SUM_{norm(parts[0])}" if parts else eid
+        if parts:
+            first_morph[h] = norm(parts[0])
         gl = '; '.join(gs[:4])
-        hal_rows.append((eid, cid, h, gl))
+        hal_raw.append((eid, eid, h, gl))
         # Simplex or 2-morpheme non-lu2/nig2 core roots
         if len(parts) <= 2 and (not parts or parts[0] not in ('lu', 'nig', 'nam')):
-            sum_simplex.append((eid, cid, h, gl))
+            sum_simplex_raw.append((eid, eid, h, gl))
 
     # Wiktionary Sumerian
-    sw_rows = []
+    sw_raw = []
     for line in open(os.path.join(LX, "raw", "kaikki_sumerian.jsonl"), encoding="utf-8"):
         d = json.loads(line)
         roms = [f['form'] for f in d.get('forms', []) if 'romanization' in f.get('tags', [])]
@@ -711,30 +792,41 @@ def build_sumerian():
         if gls and len(norm(hw)) >= 2:
             eid = f"SUW_{d.get('word','')}#{et}"
             parts = [re.sub(r'[^a-zšĝḫ]', '', x) for x in hw_raw.split('-') if re.sub(r'[^a-zšĝḫ]', '', x)]
-            cid = f"SUM_{norm(parts[0])}" if parts else eid
-            sw_rows.append((eid, cid, hw, '; '.join(gls)))
+            if parts and hw not in first_morph:
+                first_morph[hw] = norm(parts[0])
+            sw_raw.append((eid, eid, hw, '; '.join(gls)))
 
-    save_lex("sumerian_halloran", "Sumerian", "daughter", hal_rows, "Halloran Sumerian with sign-index homonyms")
-    save_lex("sumerian_wiktionary", "Sumerian", "daughter", sw_rows, "Wiktionary Sumerian")
-    save_lex("sumerian_roots", "Sumerian", "cognate", sum_simplex + sw_rows,
-             "Sumerian core simplex roots + Wiktionary with compound-family clusters")
+    sum_stem_fn = lambda hw: first_morph.get(hw, norm(hw))
+    hal_rows = cluster_by_form_and_meaning(hal_raw, sum_stem_fn, "SHC")
+    sw_rows = cluster_by_form_and_meaning(sw_raw, sum_stem_fn, "SUWC")
+    roots_rows = cluster_by_form_and_meaning(sum_simplex_raw + sw_raw, sum_stem_fn, "SUMC")
+
+    save_lex("sumerian_halloran", "Sumerian", "daughter", hal_rows, "Halloran Sumerian with sign-index homonyms + form+meaning clusters")
+    save_lex("sumerian_wiktionary", "Sumerian", "daughter", sw_rows, "Wiktionary Sumerian (form+meaning clusters)")
+    save_lex("sumerian_roots", "Sumerian", "cognate", roots_rows,
+             "Sumerian core simplex roots + Wiktionary with form+meaning compound clusters")
 
 def build_akkadian():
-    # Akkadian Wiktionary + triconsonantal root clustering (stripping Semitic m-/t-/š- prefixes for cluster_id)
-    akk_rows = []
+    # Akkadian Wiktionary + Semitic triconsonantal root clustering (form+meaning so unrelated homonyms stay distinct!)
+    akk_raw = []
     with open(os.path.join(M1, "lex", "akkadian_wiktionary.tsv"), encoding="utf-8") as f:
         for line in f:
             p = line.rstrip("\n").split("\t")
             if len(p) < 5:
                 continue
             eid, hw, nf, sk, gl = p[0], p[1], p[2], p[3], p[4]
-            # Strip Akkadian mimation (-m) in a root variant and compute 3-consonant root cluster
-            sk_nomim = sk[:-1] if (len(sk) >= 3 and nf.endswith(('um', 'am', 'im'))) else sk
-            root_sk = sk_nomim[1:] if (len(sk_nomim) >= 4 and sk_nomim[0] in ('m', 't', 's')) else sk_nomim
-            cid = f"AKK_{root_sk[:3]}"
-            akk_rows.append((f"AK_{eid}", cid, hw, gl))
-    save_lex("akkadian_wiktionary", "Akkadian", "daughter", akk_rows, "Akkadian Wiktionary")
-    save_lex("akkadian_roots", "Akkadian", "cognate", akk_rows, "Akkadian with Semitic triconsonantal root clusters")
+            akk_raw.append((f"AK_{eid}", f"AK_{eid}", hw, gl))
+
+    def akk_root_stem(hw):
+        nf = norm(hw)
+        sk = skel(nf)
+        sk_nomim = sk[:-1] if (len(sk) >= 3 and nf.endswith(('um', 'am', 'im'))) else sk
+        root_sk = sk_nomim[1:] if (len(sk_nomim) >= 4 and sk_nomim[0] in ('m', 't', 's')) else sk_nomim
+        return root_sk[:3]
+
+    akk_rows = cluster_by_form_and_meaning(akk_raw, akk_root_stem, "AKKC")
+    save_lex("akkadian_wiktionary", "Akkadian", "daughter", akk_rows, "Akkadian Wiktionary (form+meaning Semitic root clusters)")
+    save_lex("akkadian_roots", "Akkadian", "cognate", akk_rows, "Akkadian with form+meaning Semitic triconsonantal root clusters")
 
 def build_burushaski():
     lor = split_printed_homonyms(os.path.join(LX, "tsv", "burushaski_werchikwar_yasin.tsv"), "BY")
@@ -747,14 +839,11 @@ def build_burushaski():
         for m in re.finditer(r'\b\d+\s+([a-zA-Z\s/]{2,20}?)\s+([a-zA-Zšṣṭḍṇṛćčṅɣ\-]{2,15})\b', txt):
             gl_s, hw_s = m.group(1).strip().lower(), m.group(2).strip().lower()
             if gl_s in ('man', 'woman', 'fish', 'tree', 'bird', 'dog', 'sun', 'moon', 'star', 'water', 'stone', 'house', 'hand', 'eye', 'head', 'two', 'one'):
-                swad.append((f"BSW_{len(swad)}", f"BUR_{skel(norm(hw_s))[:2]}", hw_s, gl_s))
-    save_lex("burushaski_lorimer", "Burushaski", "daughter", lor, "Lorimer Yasin Burushaski with printed homonyms separated")
-    # Merge cognate forms across Yasin + Hunza + Swadesh
-    pooled = []
-    for eid, _, hw, gl in (lor + bar + swad):
-        cid = f"BUR_{skel(norm(hw))[:2]}"
-        pooled.append((eid, cid, hw, gl))
-    save_lex("burushaski_all", "Burushaski", "cognate", pooled, "Pooled Yasin + Hunza + Starling Burushaski")
+                swad.append((f"BSW_{len(swad)}", f"BSW_{len(swad)}", hw_s, gl_s))
+    save_lex("burushaski_lorimer", "Burushaski", "daughter", lor, "Lorimer Yasin Burushaski with printed homonyms separated + form+meaning clusters")
+    # Merge cognate forms across Yasin + Hunza + Swadesh ONLY when sharing skeleton AND meaning!
+    pooled = cluster_by_form_and_meaning(lor + bar + swad, lambda hw: skel(norm(hw))[:3], "BURC")
+    save_lex("burushaski_all", "Burushaski", "cognate", pooled, "Pooled Yasin + Hunza + Starling Burushaski (form+meaning clusters)")
 
 
 def main():
@@ -766,15 +855,16 @@ def main():
     build_akkadian()
     build_burushaski()
 
-    # Also copy remaining Wiktionary Dravidian tables with cluster_id = skel[:3] for completeness
+    # Also copy remaining Wiktionary Dravidian tables with form+meaning clusters
     for wn in ("tamil_wiktionary", "telugu_wiktionary", "kannada_wiktionary"):
-        wrows = []
+        wraw = []
         with open(os.path.join(M1, "lex", f"{wn}.tsv"), encoding="utf-8") as f:
             for line in f:
                 p = line.rstrip("\n").split("\t")
                 if len(p) >= 5:
-                    wrows.append((f"{wn[:2]}_{p[0]}", f"{wn[:2]}_{p[3][:3]}", p[1], p[4]))
-        save_lex(wn, "Dravidian", "daughter", wrows, f"{wn} table")
+                    wraw.append((f"{wn[:2]}_{p[0]}", f"{wn[:2]}_{p[0]}", p[1], p[4]))
+        wrows = cluster_by_form_and_meaning(wraw, lambda hw: skel(norm(hw))[:3], f"{wn[:2]}C")
+        save_lex(wn, "Dravidian", "daughter", wrows, f"{wn} table (form+meaning clusters)")
 
     out_csv = os.path.join(OUT_DIR, "cognate_lex_sizes.csv")
     with open(out_csv, "w", newline="", encoding="utf-8") as f:

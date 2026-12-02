@@ -7,10 +7,10 @@
     "key8a_strict_phonetic": 266,
     "key8a_full": 272
   },
-  "headline_attested_compounds": 52,
-  "multiface_100_272": 434,
-  "multiface_100_266_strict": 426,
-  "intact_multiface_raw": 606,
+  "headline_attested_compounds": 50,
+  "multiface_100_272": 423,
+  "multiface_100_266_strict": 415,
+  "intact_multiface_raw": 592,
   "test_8b1_sangam": {
     "n_permutations": 5000,
     "rng_seed": 20261181,
@@ -31,14 +31,16 @@
       "tier1_quarantined_prakrit_loans": 30,
       "tier1_mw_rival_ia": 107,
       "tier1_halloran_rival_sumerian": 86,
-      "tier2_expanded_pure_dravidian": 220,
+      "tier2_expanded_pure_dravidian": 212,
       "tier2_mw_rival_ia": 140,
       "tier2_halloran_rival_sumerian": 114,
       "tier4_uncurated_strict_phoneme_dict": 14206,
+      "tier4_uncurated_strict_phoneme_source": "DEDR Tamil + Tamil Wiktionary",
+      "tier4_uncurated_dedr_only_dict": 7659,
       "tier4_uncurated_cplace_dict": 13695
     },
-    "headline_attested_compounds": 52,
-    "headline_attested_compounds_comb": 54,
+    "headline_attested_compounds": 50,
+    "headline_attested_compounds_comb": 52,
     "prakrit_loan_control": {
       "words": 0,
       "pairs": 0,
@@ -750,15 +752,15 @@
           "p": 0.0002
         },
         "dedr_draw_words": {
-          "mean": 1.6138,
-          "std": 1.7107,
-          "z": 25.9465,
+          "mean": 1.6096,
+          "std": 1.7066,
+          "z": 26.0106,
           "p": 0.0002
         },
         "dedr_draw_lipi_mass": {
-          "mean": 31.5574,
-          "std": 61.9156,
-          "z": 17.7571,
+          "mean": 31.5102,
+          "std": 61.8166,
+          "z": 17.7863,
           "p": 0.0002
         }
       },
@@ -805,15 +807,15 @@
           "p": 0.0042
         },
         "dedr_draw_words": {
-          "mean": 0.4124,
-          "std": 0.7233,
-          "z": 11.872,
+          "mean": 0.4068,
+          "std": 0.7202,
+          "z": 11.9325,
           "p": 0.0002
         },
         "dedr_draw_lipi_mass": {
-          "mean": 4.466,
-          "std": 8.7265,
-          "z": 17.8232,
+          "mean": 4.3326,
+          "std": 8.5555,
+          "z": 18.1949,
           "p": 0.0002
         }
       },
@@ -867,13 +869,11 @@
       "key8a_272_full_lipi_ge2": {
         "cut": "t2_272_full_lipi_ge2",
         "n_bigrams_tested": 1004,
-        "obs_words": 52,
-        "obs_pairs": 90,
-        "obs_lipi_mass": 1202,
-        "obs_new_mass": 186,
+        "obs_words": 50,
+        "obs_pairs": 87,
+        "obs_lipi_mass": 1178,
+        "obs_new_mass": 180,
         "obs_word_list": [
-          "aracukuṭi",
-          "aracuvēḷ",
           "aṟumīṉ",
           "aṭikkuṭi",
           "irukalam",
@@ -890,7 +890,7 @@
           "kaṭṭukkuṭi",
           "kaṭṭumūṭai",
           "koṭikkaṭṭu",
-          "kuṭikkuṭai",
+          "kuṭimaccu",
           "kuṭiyaṟai",
           "kuṭiyāḷ",
           "kāluḷ",
@@ -926,52 +926,50 @@
           "īraṭi"
         ],
         "perm_words": {
-          "mean": 18.6862,
-          "std": 4.8327,
-          "z": 6.8934,
+          "mean": 18.3098,
+          "std": 4.7397,
+          "z": 6.6861,
           "p": 0.0002
         },
         "perm_pairs": {
-          "mean": 26.8388,
-          "std": 7.8299,
-          "z": 8.0667,
+          "mean": 26.3648,
+          "std": 7.7241,
+          "z": 7.8502,
           "p": 0.0002
         },
         "perm_lipi_mass": {
-          "mean": 240.0336,
-          "std": 138.5189,
-          "z": 6.9447,
+          "mean": 236.4662,
+          "std": 137.4791,
+          "z": 6.8486,
           "p": 0.0002
         },
         "perm_new_mass": {
-          "mean": 33.7702,
-          "std": 19.0763,
-          "z": 7.9801,
+          "mean": 33.2392,
+          "std": 18.9104,
+          "z": 7.7608,
           "p": 0.0002
         },
         "dedr_draw_words": {
-          "mean": 1.7226,
-          "std": 1.8082,
-          "z": 27.8056,
+          "mean": 1.717,
+          "std": 1.8027,
+          "z": 26.7844,
           "p": 0.0002
         },
         "dedr_draw_lipi_mass": {
-          "mean": 32.3752,
-          "std": 62.5134,
-          "z": 18.71,
+          "mean": 32.2714,
+          "std": 62.301,
+          "z": 18.3902,
           "p": 0.0002
         }
       },
       "key8a_272_full_comb_ge2": {
         "cut": "t2_272_full_comb_ge2",
         "n_bigrams_tested": 1230,
-        "obs_words": 54,
-        "obs_pairs": 97,
-        "obs_lipi_mass": 1207,
-        "obs_new_mass": 198,
+        "obs_words": 52,
+        "obs_pairs": 94,
+        "obs_lipi_mass": 1183,
+        "obs_new_mass": 192,
         "obs_word_list": [
-          "aracukuṭi",
-          "aracuvēḷ",
           "aṟumīṉ",
           "aṭikkuṭi",
           "irukalam",
@@ -988,7 +986,7 @@
           "kaṭṭukkuṭi",
           "kaṭṭumūṭai",
           "koṭikkaṭṭu",
-          "kuṭikkuṭai",
+          "kuṭimaccu",
           "kuṭiyaṟai",
           "kuṭiyiṟai",
           "kuṭiyāḷ",
@@ -1026,54 +1024,52 @@
           "īraṭi"
         ],
         "perm_words": {
-          "mean": 21.5074,
-          "std": 5.2477,
-          "z": 6.1918,
+          "mean": 21.0086,
+          "std": 5.1212,
+          "z": 6.0516,
           "p": 0.0002
         },
         "perm_pairs": {
-          "mean": 31.442,
-          "std": 8.6234,
-          "z": 7.6024,
+          "mean": 30.8226,
+          "std": 8.4764,
+          "z": 7.4533,
           "p": 0.0002
         },
         "perm_lipi_mass": {
-          "mean": 246.7184,
-          "std": 140.325,
-          "z": 6.8433,
+          "mean": 242.8884,
+          "std": 139.2774,
+          "z": 6.7499,
           "p": 0.0004
         },
         "perm_new_mass": {
-          "mean": 40.8894,
-          "std": 19.6113,
-          "z": 8.0112,
+          "mean": 40.0722,
+          "std": 19.394,
+          "z": 7.8338,
           "p": 0.0004
         },
         "dedr_draw_words": {
-          "mean": 1.866,
-          "std": 1.865,
-          "z": 27.9534,
+          "mean": 1.8596,
+          "std": 1.8569,
+          "z": 27.0018,
           "p": 0.0002
         },
         "dedr_draw_lipi_mass": {
-          "mean": 31.7488,
-          "std": 62.0137,
-          "z": 18.9515,
+          "mean": 31.7142,
+          "std": 62.002,
+          "z": 18.5685,
           "p": 0.0002
         }
       },
       "key8a_272_w56_ge1_lipi_ge2": {
         "cut": "t2_272_w56_ge1_lipi_ge2",
         "n_bigrams_tested": 176,
-        "obs_words": 16,
-        "obs_pairs": 31,
-        "obs_lipi_mass": 231,
-        "obs_new_mass": 27,
+        "obs_words": 14,
+        "obs_pairs": 28,
+        "obs_lipi_mass": 207,
+        "obs_new_mass": 21,
         "obs_word_list": [
-          "aracukuṭi",
-          "aracuvēḷ",
           "iṟaimūṭai",
-          "kuṭikkuṭai",
+          "kuṭimaccu",
           "kuṭiyaṟai",
           "kūṭṭukkaṭṭu",
           "kūṭṭukkuṭi",
@@ -1088,39 +1084,39 @@
           "toṭṭikkuṭi"
         ],
         "perm_words": {
-          "mean": 5.8636,
-          "std": 2.028,
-          "z": 4.9983,
+          "mean": 5.4088,
+          "std": 1.9669,
+          "z": 4.3678,
           "p": 0.0002
         },
         "perm_pairs": {
-          "mean": 7.9464,
-          "std": 3.3869,
-          "z": 6.8067,
+          "mean": 7.367,
+          "std": 3.3235,
+          "z": 6.2083,
           "p": 0.0002
         },
         "perm_lipi_mass": {
-          "mean": 47.1132,
-          "std": 27.7191,
-          "z": 6.6339,
+          "mean": 42.84,
+          "std": 26.9084,
+          "z": 6.1007,
           "p": 0.0002
         },
         "perm_new_mass": {
-          "mean": 6.4628,
-          "std": 4.1518,
-          "z": 4.9465,
-          "p": 0.0002
+          "mean": 5.8224,
+          "std": 4.0118,
+          "z": 3.7832,
+          "p": 0.0022
         },
         "dedr_draw_words": {
-          "mean": 0.7084,
-          "std": 0.9291,
-          "z": 16.4593,
+          "mean": 0.6886,
+          "std": 0.9179,
+          "z": 14.5015,
           "p": 0.0002
         },
         "dedr_draw_lipi_mass": {
-          "mean": 6.399,
-          "std": 10.2653,
-          "z": 21.8796,
+          "mean": 6.1942,
+          "std": 10.1026,
+          "z": 19.8766,
           "p": 0.0002
         }
       },
@@ -1136,54 +1132,52 @@
           "paḷḷiyāḷ"
         ],
         "perm_words": {
-          "mean": 0.0918,
-          "std": 0.3076,
-          "z": 6.2044,
-          "p": 0.0054
+          "mean": 0.0832,
+          "std": 0.2903,
+          "z": 6.602,
+          "p": 0.0042
         },
         "perm_pairs": {
-          "mean": 0.1038,
-          "std": 0.3626,
-          "z": 7.9881,
-          "p": 0.002
+          "mean": 0.0938,
+          "std": 0.3403,
+          "z": 8.5394,
+          "p": 0.001
         },
         "perm_lipi_mass": {
-          "mean": 0.4784,
-          "std": 1.8099,
-          "z": 9.6809,
+          "mean": 0.4276,
+          "std": 1.687,
+          "z": 10.4161,
           "p": 0.0002
         },
         "perm_new_mass": {
-          "mean": 0.0374,
-          "std": 0.245,
-          "z": 8.0114,
-          "p": 0.0122
+          "mean": 0.0334,
+          "std": 0.2313,
+          "z": 8.5027,
+          "p": 0.0108
         },
         "dedr_draw_words": {
-          "mean": 0.0024,
-          "std": 0.0489,
-          "z": 40.8208,
+          "mean": 0.0022,
+          "std": 0.0469,
+          "z": 42.6359,
           "p": 0.0002
         },
         "dedr_draw_lipi_mass": {
-          "mean": 0.0204,
-          "std": 0.4238,
-          "z": 42.4232,
+          "mean": 0.0186,
+          "std": 0.4043,
+          "z": 44.4715,
           "p": 0.0002
         }
       },
       "key8a_272_w56_ge1_comb_ge2": {
         "cut": "t2_272_w56_ge1_comb_ge2",
         "n_bigrams_tested": 216,
-        "obs_words": 16,
-        "obs_pairs": 33,
-        "obs_lipi_mass": 233,
-        "obs_new_mass": 29,
+        "obs_words": 14,
+        "obs_pairs": 30,
+        "obs_lipi_mass": 209,
+        "obs_new_mass": 23,
         "obs_word_list": [
-          "aracukuṭi",
-          "aracuvēḷ",
           "iṟaimūṭai",
-          "kuṭikkuṭai",
+          "kuṭimaccu",
           "kuṭiyaṟai",
           "kūṭṭukkaṭṭu",
           "kūṭṭukkuṭi",
@@ -1198,39 +1192,39 @@
           "toṭṭikkuṭi"
         ],
         "perm_words": {
-          "mean": 6.496,
-          "std": 2.0937,
-          "z": 4.5393,
-          "p": 0.0002
+          "mean": 5.9892,
+          "std": 2.0183,
+          "z": 3.9691,
+          "p": 0.0006
         },
         "perm_pairs": {
-          "mean": 9.0814,
-          "std": 3.6271,
-          "z": 6.5943,
+          "mean": 8.4082,
+          "std": 3.5485,
+          "z": 6.0848,
           "p": 0.0002
         },
         "perm_lipi_mass": {
-          "mean": 48.1316,
-          "std": 26.847,
-          "z": 6.886,
+          "mean": 43.5874,
+          "std": 26.1528,
+          "z": 6.3249,
           "p": 0.0002
         },
         "perm_new_mass": {
-          "mean": 7.6636,
-          "std": 4.1757,
-          "z": 5.1097,
-          "p": 0.0002
+          "mean": 6.885,
+          "std": 4.0257,
+          "z": 4.003,
+          "p": 0.0012
         },
         "dedr_draw_words": {
-          "mean": 0.8362,
-          "std": 0.9911,
-          "z": 15.2993,
+          "mean": 0.8128,
+          "std": 0.9802,
+          "z": 13.4539,
           "p": 0.0002
         },
         "dedr_draw_lipi_mass": {
-          "mean": 6.467,
-          "std": 10.1799,
-          "z": 22.2529,
+          "mean": 6.187,
+          "std": 9.9375,
+          "z": 20.4089,
           "p": 0.0002
         }
       },
@@ -1399,12 +1393,10 @@
         }
       },
       "unseen_new_full_272": {
-        "words": 45,
-        "pairs": 55,
-        "new_mass": 203,
+        "words": 43,
+        "pairs": 53,
+        "new_mass": 197,
         "word_list": [
-          "aracukuṭi",
-          "aracuvēḷ",
           "aṟumīṉ",
           "aṭikkuṭi",
           "irukalam",
@@ -1420,7 +1412,7 @@
           "kaṭṭukkuṭi",
           "kaṭṭumūṭai",
           "koṭikkaṭṭu",
-          "kuṭikkuṭai",
+          "kuṭimaccu",
           "kuṭiyaṟai",
           "kuṭiyiṟai",
           "kuṭiyāḷ",
@@ -1451,14 +1443,12 @@
         ]
       },
       "unseen_new_w56": {
-        "words": 13,
-        "pairs": 16,
-        "new_mass": 31,
+        "words": 11,
+        "pairs": 14,
+        "new_mass": 25,
         "word_list": [
-          "aracukuṭi",
-          "aracuvēḷ",
           "iṟaimūṭai",
-          "kuṭikkuṭai",
+          "kuṭimaccu",
           "kuṭiyaṟai",
           "kūṭṭukkuṭi",
           "muppaṟai",
@@ -1494,18 +1484,6 @@
           "dedr_id": "4018+1655",
           "gloss": "shrine/hamlet household, palace settlement",
           "source": "Chola inscriptions (SII); U. Madras Tamil Lexicon"
-        },
-        {
-          "compound": "aracukuṭi",
-          "origin": "Tier2_Wave56_Expanded",
-          "both_w56": false,
-          "non_numeral": true,
-          "lipi_mass": 22,
-          "new_mass": 5,
-          "pairs": "388-740(20/5), 382-740(2/0)",
-          "dedr_id": "201+1655",
-          "gloss": "royal household / crown-tenant family",
-          "source": "U. Madras Tamil Lexicon (aracu+kuṭi); Chola SII"
         },
         {
           "compound": "kūṭṭukkuṭi",
@@ -1544,16 +1522,16 @@
           "source": "Tirukkuṟaḷ; Sangam; Tamil Lexicon (muppāl)"
         },
         {
-          "compound": "kuṭikkuṭai",
+          "compound": "kuṭimaccu",
           "origin": "Tier2_Wave56_Expanded",
           "both_w56": false,
           "non_numeral": true,
           "lipi_mass": 9,
           "new_mass": 1,
           "pairs": "740-679(9/1)",
-          "dedr_id": "1655+1663",
-          "gloss": "shelter/canopy of the subjects/households",
-          "source": "Tirukkuṟaḷ 389; Sangam (kuṭi+kuṭai)"
+          "dedr_id": "1655+4631",
+          "gloss": "upper-storey house / terraced dwelling",
+          "source": "U. Madras Tamil Lexicon (maccu; DEDR 1655+4631)"
         },
         {
           "compound": "iṟaimūṭai",
@@ -1638,18 +1616,6 @@
           "dedr_id": "3485+1655",
           "gloss": "cattle-yard/enclosure household",
           "source": "U. Madras Tamil Lexicon; DEDR 3485+1655"
-        },
-        {
-          "compound": "aracuvēḷ",
-          "origin": "Tier2_Wave56_Expanded",
-          "both_w56": false,
-          "non_numeral": true,
-          "lipi_mass": 2,
-          "new_mass": 1,
-          "pairs": "382-520(2/1)",
-          "dedr_id": "201+5545",
-          "gloss": "royal chieftain / sovereign lord",
-          "source": "Sangam royal title compounds (aracu+vēḷ)"
         },
         {
           "compound": "taṇṭukkaṭam",
@@ -1803,13 +1769,11 @@
       "key8a_272_expanded": {
         "cut": "t3_drav_272_expanded_lexonly",
         "n_bigrams_tested": 630,
-        "obs_words": 34,
-        "obs_pairs": 56,
-        "obs_lipi_mass": 857,
-        "obs_new_mass": 133,
+        "obs_words": 32,
+        "obs_pairs": 53,
+        "obs_lipi_mass": 833,
+        "obs_new_mass": 127,
         "obs_word_list": [
-          "aracukuṭi",
-          "aracuvēḷ",
           "aṭikkuṭi",
           "iṟaikkuṭi",
           "iṟaimūṭai",
@@ -1818,7 +1782,7 @@
           "kaṭṭukkuṭi",
           "kaṭṭumūṭai",
           "koṭikkaṭṭu",
-          "kuṭikkuṭai",
+          "kuṭimaccu",
           "kuṭiyaṟai",
           "kuṭiyāḷ",
           "kāluḷ",
@@ -1844,52 +1808,50 @@
           "varikkāl"
         ],
         "perm_words": {
-          "mean": 7.0612,
-          "std": 3.4911,
-          "z": 7.7165,
+          "mean": 6.6646,
+          "std": 3.3618,
+          "z": 7.5363,
           "p": 0.0002
         },
         "perm_pairs": {
-          "mean": 8.7894,
-          "std": 4.8677,
-          "z": 9.6988,
+          "mean": 8.2946,
+          "std": 4.6934,
+          "z": 9.5252,
           "p": 0.0002
         },
         "perm_lipi_mass": {
-          "mean": 69.9846,
-          "std": 74.4651,
-          "z": 10.5689,
+          "mean": 65.9866,
+          "std": 72.1554,
+          "z": 10.63,
           "p": 0.0002
         },
         "perm_new_mass": {
-          "mean": 11.2916,
-          "std": 12.1902,
-          "z": 9.9841,
+          "mean": 10.6388,
+          "std": 11.7897,
+          "z": 9.8697,
           "p": 0.0002
         },
         "dedr_draw_words": {
-          "mean": 0.2396,
-          "std": 0.5406,
-          "z": 62.4497,
+          "mean": 0.2358,
+          "std": 0.5354,
+          "z": 59.3277,
           "p": 0.0002
         },
         "dedr_draw_lipi_mass": {
-          "mean": 2.4954,
-          "std": 12.0519,
-          "z": 70.9019,
+          "mean": 2.4736,
+          "std": 12.0366,
+          "z": 69.0,
           "p": 0.0002
         }
       },
       "key8a_272_expanded_comb": {
         "cut": "t3_drav_272_expanded_lexonly_comb",
         "n_bigrams_tested": 796,
-        "obs_words": 36,
-        "obs_pairs": 61,
-        "obs_lipi_mass": 860,
-        "obs_new_mass": 143,
+        "obs_words": 34,
+        "obs_pairs": 58,
+        "obs_lipi_mass": 836,
+        "obs_new_mass": 137,
         "obs_word_list": [
-          "aracukuṭi",
-          "aracuvēḷ",
           "aṭikkuṭi",
           "iṟaikkuṭi",
           "iṟaimūṭai",
@@ -1898,7 +1860,7 @@
           "kaṭṭukkuṭi",
           "kaṭṭumūṭai",
           "koṭikkaṭṭu",
-          "kuṭikkuṭai",
+          "kuṭimaccu",
           "kuṭiyaṟai",
           "kuṭiyiṟai",
           "kuṭiyāḷ",
@@ -1926,39 +1888,39 @@
           "varikkāl"
         ],
         "perm_words": {
-          "mean": 8.8116,
-          "std": 3.8927,
-          "z": 6.9845,
+          "mean": 8.3236,
+          "std": 3.7773,
+          "z": 6.7975,
           "p": 0.0002
         },
         "perm_pairs": {
-          "mean": 10.8374,
-          "std": 5.3903,
-          "z": 9.3061,
+          "mean": 10.2226,
+          "std": 5.224,
+          "z": 9.1457,
           "p": 0.0002
         },
         "perm_lipi_mass": {
-          "mean": 70.003,
-          "std": 70.4795,
-          "z": 11.2089,
+          "mean": 65.683,
+          "std": 67.8103,
+          "z": 11.3599,
           "p": 0.0002
         },
         "perm_new_mass": {
-          "mean": 14.1996,
-          "std": 12.759,
-          "z": 10.0948,
+          "mean": 13.3508,
+          "std": 12.3005,
+          "z": 10.0524,
           "p": 0.0002
         },
         "dedr_draw_words": {
-          "mean": 0.2852,
-          "std": 0.5803,
-          "z": 61.5472,
+          "mean": 0.2808,
+          "std": 0.5741,
+          "z": 58.7317,
           "p": 0.0002
         },
         "dedr_draw_lipi_mass": {
-          "mean": 2.4814,
-          "std": 11.5596,
-          "z": 74.1826,
+          "mean": 2.4364,
+          "std": 11.4498,
+          "z": 72.8018,
           "p": 0.0002
         }
       },
@@ -2043,8 +2005,9 @@
       }
     },
     "tier4_automated_dedr_tamil_dict": {
+      "source_description": "Combined uncurated DEDR Tamil + Tamil Wiktionary (14,206 keys), plus DEDR-only sensitivity (7,659 keys)",
       "key7a_227_exact_phoneme": {
-        "label": "t4_227_uncurated_exact_phoneme",
+        "label": "t4_227_uncurated_exact_phoneme_dedr_wikt",
         "keep_vowel_length": true,
         "dictionary_size": 14206,
         "n_bigrams_tested": 911,
@@ -2278,7 +2241,7 @@
         ]
       },
       "key8a_272_exact_phoneme": {
-        "label": "t4_272_uncurated_exact_phoneme",
+        "label": "t4_272_uncurated_exact_phoneme_dedr_wikt",
         "keep_vowel_length": true,
         "dictionary_size": 14206,
         "n_bigrams_tested": 1004,
@@ -2512,7 +2475,7 @@
         ]
       },
       "key8a_272_consonant_place": {
-        "label": "t4_272_uncurated_consonant_place",
+        "label": "t4_272_uncurated_consonant_place_dedr_wikt",
         "keep_vowel_length": false,
         "dictionary_size": 13695,
         "n_bigrams_tested": 1004,
@@ -2836,7 +2799,7 @@
         ]
       },
       "key8a_272_exact_phoneme_lexonly": {
-        "label": "t4_272_uncurated_exact_phoneme_lexonly",
+        "label": "t4_272_uncurated_exact_phoneme_lexonly_dedr_wikt",
         "keep_vowel_length": true,
         "dictionary_size": 14206,
         "n_bigrams_tested": 630,
@@ -2902,6 +2865,132 @@
             "matched_headword": "aḷavil",
             "source": "WIKT",
             "gloss": "as regards",
+            "lipi_mass": 2,
+            "new_mass": 0
+          }
+        ]
+      },
+      "key8a_272_exact_phoneme_dedr_only": {
+        "label": "t4_272_uncurated_exact_phoneme_dedr_only",
+        "keep_vowel_length": true,
+        "dictionary_size": 7659,
+        "n_bigrams_tested": 1004,
+        "obs_words": 6,
+        "obs_pairs": 10,
+        "obs_lipi_mass": 186,
+        "obs_new_mass": 27,
+        "perm_words": {
+          "mean": 2.8594,
+          "std": 1.5809,
+          "z": 1.9866,
+          "p": 0.05579
+        },
+        "perm_pairs": {
+          "mean": 3.6496,
+          "std": 2.3476,
+          "z": 2.7051,
+          "p": 0.0216
+        },
+        "perm_lipi_mass": {
+          "mean": 30.256,
+          "std": 49.4317,
+          "z": 3.1507,
+          "p": 0.0222
+        },
+        "perm_new_mass": {
+          "mean": 4.247,
+          "std": 7.2479,
+          "z": 3.1393,
+          "p": 0.015
+        },
+        "top_matches": [
+          {
+            "pair": "740-090",
+            "roots": "kuṭi+āḷ",
+            "matched_headword": "kuṭiy-āḷ",
+            "source": "DEDR:1655",
+            "gloss": "tenant",
+            "lipi_mass": 100,
+            "new_mass": 20
+          },
+          {
+            "pair": "003-390",
+            "roots": "mū+tai",
+            "matched_headword": "mutai",
+            "source": "DEDR:4954",
+            "gloss": "ground long under cultivation",
+            "lipi_mass": 29,
+            "new_mass": 1
+          },
+          {
+            "pair": "004-390",
+            "roots": "nāl+tai",
+            "matched_headword": "nantai",
+            "source": "DEDR:3067",
+            "gloss": "our father",
+            "lipi_mass": 23,
+            "new_mass": 2
+          },
+          {
+            "pair": "520-032",
+            "roots": "vēḷ+iru",
+            "matched_headword": "vēḷir",
+            "source": "DEDR:5544",
+            "gloss": "a class of ancient chiefs in the Tamil country, the Cāḷukyas, petty chiefs",
+            "lipi_mass": 10,
+            "new_mass": 1
+          },
+          {
+            "pair": "004-405",
+            "roots": "nāl+tai",
+            "matched_headword": "nantai",
+            "source": "DEDR:3067",
+            "gloss": "our father",
+            "lipi_mass": 7,
+            "new_mass": 3
+          },
+          {
+            "pair": "001-100",
+            "roots": "oru+talai",
+            "matched_headword": "oru-talai",
+            "source": "DEDR:1025",
+            "gloss": "onesidedness",
+            "lipi_mass": 5,
+            "new_mass": 0
+          },
+          {
+            "pair": "003-405",
+            "roots": "mū+tai",
+            "matched_headword": "mutai",
+            "source": "DEDR:4954",
+            "gloss": "ground long under cultivation",
+            "lipi_mass": 4,
+            "new_mass": 0
+          },
+          {
+            "pair": "034-390",
+            "roots": "nāl+tai",
+            "matched_headword": "nantai",
+            "source": "DEDR:3067",
+            "gloss": "our father",
+            "lipi_mass": 3,
+            "new_mass": 0
+          },
+          {
+            "pair": "323-690",
+            "roots": "paṭi+kaṭṭu",
+            "matched_headword": "paṭikkaṭṭu",
+            "source": "DEDR:3850",
+            "gloss": "flight of steps",
+            "lipi_mass": 3,
+            "new_mass": 0
+          },
+          {
+            "pair": "031-100",
+            "roots": "oru+talai",
+            "matched_headword": "oru-talai",
+            "source": "DEDR:1025",
+            "gloss": "onesidedness",
             "lipi_mass": 2,
             "new_mass": 0
           }
@@ -3779,51 +3868,6 @@
         "status": "CONFIRMED"
       },
       {
-        "hits_in_target": 10,
-        "total_in_target": 10,
-        "hits_outside": 0,
-        "total_outside": 22,
-        "pct_in_target": 100.0,
-        "pct_outside": 0.0,
-        "share_of_sign_in_target_pct": 100.0,
-        "odds_ratio": 945.0,
-        "null_mean_hits": 3.16,
-        "p_strat_5000": 0.0002,
-        "prediction": "824a vs 824b -> Seals vs Harappa Tablets (Exog. Split)",
-        "contrast": "824a_seals_vs_824b_tablets",
-        "status": "CONFIRMED"
-      },
-      {
-        "hits_in_target": 10,
-        "total_in_target": 2776,
-        "hits_outside": 0,
-        "total_outside": 2587,
-        "pct_in_target": 0.36,
-        "pct_outside": 0.0,
-        "share_of_sign_in_target_pct": 100.0,
-        "odds_ratio": 19.641,
-        "null_mean_hits": 6.9,
-        "p_strat_5000": 0.0162,
-        "prediction": "824a *kāṇam -> Seals (all-dedup)",
-        "contrast": "seals_vs_rest (site-strat, all)",
-        "status": "CONFIRMED"
-      },
-      {
-        "hits_in_target": 22,
-        "total_in_target": 1161,
-        "hits_outside": 0,
-        "total_outside": 4202,
-        "pct_in_target": 1.89,
-        "pct_outside": 0.0,
-        "share_of_sign_in_target_pct": 100.0,
-        "odds_ratio": 165.961,
-        "null_mean_hits": 10.79,
-        "p_strat_5000": 0.0002,
-        "prediction": "824b *nāl-kāṇam -> Harappa Tablets (all-dedup)",
-        "contrast": "tablets_vs_rest (site-strat, all)",
-        "status": "CONFIRMED"
-      },
-      {
         "hits_in_target": 14,
         "total_in_target": 130,
         "hits_outside": 10,
@@ -3832,7 +3876,7 @@
         "pct_outside": 0.32,
         "share_of_sign_in_target_pct": 58.3,
         "odds_ratio": 38.126,
-        "null_mean_hits": 1.66,
+        "null_mean_hits": 1.67,
         "p_strat_5000": 0.0002,
         "prediction": "095 *āḷ-[BATON] -> Copper Tablets (MD Citadel)",
         "contrast": "copper_tablets_vs_rest (site-strat)",
@@ -3847,8 +3891,8 @@
         "pct_outside": 1.52,
         "share_of_sign_in_target_pct": 59.6,
         "odds_ratio": 1.256,
-        "null_mean_hits": 33.12,
-        "p_strat_5000": 0.45771,
+        "null_mean_hits": 33.0,
+        "p_strat_5000": 0.43531,
         "prediction": "388/382 *aracu/*āku -> Seals (Royal Pipal)",
         "contrast": "seals_vs_rest (site-strat)",
         "status": "HONEST_NULL"
@@ -3863,7 +3907,7 @@
         "share_of_sign_in_target_pct": 25.0,
         "odds_ratio": 4.698,
         "null_mean_hits": 1.32,
-        "p_strat_5000": 0.0052,
+        "p_strat_5000": 0.0036,
         "prediction": "906 *kaṇṭāḷam -> Tags & Sealings (Pack-Bale)",
         "contrast": "tags_vs_rest (site-strat, all)",
         "status": "CONFIRMED"
@@ -3877,8 +3921,8 @@
         "pct_outside": 0.16,
         "share_of_sign_in_target_pct": 50.0,
         "odds_ratio": 14.234,
-        "null_mean_hits": 3.55,
-        "p_strat_5000": 0.003,
+        "null_mean_hits": 3.52,
+        "p_strat_5000": 0.0026,
         "prediction": "880 *kāṇam-*kāl -> Tags & Sealings (Package Header)",
         "contrast": "tags_vs_rest (site-strat, all)",
         "status": "CONFIRMED"
@@ -3907,7 +3951,7 @@
         "pct_outside": 0.13,
         "share_of_sign_in_target_pct": 50.0,
         "odds_ratio": 25.119,
-        "null_mean_hits": 0.61,
+        "null_mean_hits": 0.6,
         "p_strat_5000": 0.001,
         "prediction": "905 *iru-tiṅkaḷ -> Copper Tablets (MD)",
         "contrast": "copper_tablets_vs_rest (site-strat)",
@@ -3922,8 +3966,8 @@
         "pct_outside": 0.15,
         "share_of_sign_in_target_pct": 27.3,
         "odds_ratio": 46.299,
-        "null_mean_hits": 0.11,
-        "p_strat_5000": 0.0004,
+        "null_mean_hits": 0.12,
+        "p_strat_5000": 0.0002,
         "prediction": "924 *vari-tiṅkaḷ -> Foreign/Overland Trade",
         "contrast": "Foreign_vs_rest (obj-kind-strat, all)",
         "status": "CONFIRMED"
@@ -3937,8 +3981,8 @@
         "pct_outside": 0.0,
         "share_of_sign_in_target_pct": 100.0,
         "odds_ratio": 14.22,
-        "null_mean_hits": 2.83,
-        "p_strat_5000": 0.11818,
+        "null_mean_hits": 2.85,
+        "p_strat_5000": 0.11678,
         "prediction": "501 *pāy -> Harappa Site (Photo Allograph)",
         "contrast": "Harappa_vs_rest (obj-kind-strat)",
         "status": "HONEST_NULL"
@@ -3956,8 +4000,8 @@
         "late_hits": 355,
         "late_pct": 67.75,
         "trend_r": -0.0193,
-        "p_area_5000": 0.43491,
-        "p_area_kind_5000": 0.35133,
+        "p_area_5000": 0.43231,
+        "p_area_kind_5000": 0.35633,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -3971,8 +4015,8 @@
         "late_hits": 209,
         "late_pct": 27.68,
         "trend_r": 0.0348,
-        "p_area_5000": 0.22755,
-        "p_area_kind_5000": 0.26355,
+        "p_area_5000": 0.24475,
+        "p_area_kind_5000": 0.25555,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -3986,8 +4030,8 @@
         "late_hits": 21,
         "late_pct": 2.78,
         "trend_r": 0.0402,
-        "p_area_5000": 0.12278,
-        "p_area_kind_5000": 0.14437,
+        "p_area_5000": 0.11738,
+        "p_area_kind_5000": 0.15437,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4001,7 +4045,7 @@
         "late_hits": 15,
         "late_pct": 1.99,
         "trend_r": 0.0341,
-        "p_area_5000": 0.15077,
+        "p_area_5000": 0.15837,
         "p_area_kind_5000": 0.11858,
         "interpretation": "STABLE_600YRS"
       },
@@ -4016,8 +4060,8 @@
         "late_hits": 17,
         "late_pct": 2.25,
         "trend_r": -0.013,
-        "p_area_5000": 0.56669,
-        "p_area_kind_5000": 0.5225,
+        "p_area_5000": 0.56389,
+        "p_area_kind_5000": 0.52709,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4031,8 +4075,8 @@
         "late_hits": 6,
         "late_pct": 0.79,
         "trend_r": 0.0065,
-        "p_area_5000": 0.94221,
-        "p_area_kind_5000": 0.94341,
+        "p_area_5000": 0.93601,
+        "p_area_kind_5000": 0.94421,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4046,8 +4090,8 @@
         "late_hits": 8,
         "late_pct": 1.06,
         "trend_r": -0.0052,
-        "p_area_5000": 0.87003,
-        "p_area_kind_5000": 0.88562,
+        "p_area_5000": 0.87822,
+        "p_area_kind_5000": 0.88322,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4076,8 +4120,8 @@
         "late_hits": 4,
         "late_pct": 0.53,
         "trend_r": 0.0267,
-        "p_area_5000": 0.10318,
-        "p_area_kind_5000": 0.10258,
+        "p_area_5000": 0.10498,
+        "p_area_kind_5000": 0.09038,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4091,8 +4135,8 @@
         "late_hits": 0,
         "late_pct": 0.0,
         "trend_r": -0.0363,
-        "p_area_5000": 0.29154,
-        "p_area_kind_5000": 0.21656,
+        "p_area_5000": 0.27954,
+        "p_area_kind_5000": 0.21856,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4106,8 +4150,8 @@
         "late_hits": 11,
         "late_pct": 1.46,
         "trend_r": 0.0284,
-        "p_area_5000": 0.37273,
-        "p_area_kind_5000": 0.38292,
+        "p_area_5000": 0.38272,
+        "p_area_kind_5000": 0.36613,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4121,8 +4165,8 @@
         "late_hits": 5,
         "late_pct": 0.66,
         "trend_r": 0.0139,
-        "p_area_5000": 0.78884,
-        "p_area_kind_5000": 0.65847,
+        "p_area_5000": 0.77584,
+        "p_area_kind_5000": 0.64667,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4166,8 +4210,8 @@
         "late_hits": 4,
         "late_pct": 0.53,
         "trend_r": 0.0238,
-        "p_area_5000": 0.33893,
-        "p_area_kind_5000": 0.39332,
+        "p_area_5000": 0.34933,
+        "p_area_kind_5000": 0.38812,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4181,8 +4225,8 @@
         "late_hits": 5,
         "late_pct": 0.66,
         "trend_r": 0.0411,
-        "p_area_5000": 0.09438,
-        "p_area_kind_5000": 0.15217,
+        "p_area_5000": 0.09198,
+        "p_area_kind_5000": 0.13617,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4196,8 +4240,8 @@
         "late_hits": 16,
         "late_pct": 2.12,
         "trend_r": 0.0063,
-        "p_area_5000": 0.78524,
-        "p_area_kind_5000": 0.78444,
+        "p_area_5000": 0.78944,
+        "p_area_kind_5000": 0.79344,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4211,8 +4255,8 @@
         "late_hits": 7,
         "late_pct": 0.93,
         "trend_r": -0.0215,
-        "p_area_5000": 0.24795,
-        "p_area_kind_5000": 0.25075,
+        "p_area_5000": 0.24355,
+        "p_area_kind_5000": 0.25015,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4226,8 +4270,8 @@
         "late_hits": 16,
         "late_pct": 2.12,
         "trend_r": 0.019,
-        "p_area_5000": 0.29514,
-        "p_area_kind_5000": 0.29354,
+        "p_area_5000": 0.31454,
+        "p_area_kind_5000": 0.31254,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4241,8 +4285,8 @@
         "late_hits": 7,
         "late_pct": 0.93,
         "trend_r": -0.0326,
-        "p_area_5000": 0.08438,
-        "p_area_kind_5000": 0.08638,
+        "p_area_5000": 0.09298,
+        "p_area_kind_5000": 0.08698,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4271,8 +4315,8 @@
         "late_hits": 7,
         "late_pct": 0.93,
         "trend_r": 0.0459,
-        "p_area_5000": 0.13217,
-        "p_area_kind_5000": 0.14337,
+        "p_area_5000": 0.13097,
+        "p_area_kind_5000": 0.15297,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4286,8 +4330,8 @@
         "late_hits": 2,
         "late_pct": 0.26,
         "trend_r": 0.037,
-        "p_area_5000": 0.96341,
-        "p_area_kind_5000": 0.96361,
+        "p_area_5000": 0.96421,
+        "p_area_kind_5000": 0.96681,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4301,8 +4345,8 @@
         "late_hits": 2,
         "late_pct": 0.26,
         "trend_r": -0.007,
-        "p_area_5000": 0.77265,
-        "p_area_kind_5000": 0.77524,
+        "p_area_5000": 0.78044,
+        "p_area_kind_5000": 0.77744,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4316,8 +4360,8 @@
         "late_hits": 5,
         "late_pct": 0.66,
         "trend_r": 0.0081,
-        "p_area_5000": 0.87782,
-        "p_area_kind_5000": 0.84563,
+        "p_area_5000": 0.87483,
+        "p_area_kind_5000": 0.84843,
         "interpretation": "STABLE_600YRS"
       },
       {
@@ -4936,8 +4980,8 @@
         "pct_outside": 1.52,
         "share_of_sign_in_target_pct": 59.6,
         "odds_ratio": 1.256,
-        "null_mean_hits": 33.12,
-        "p_strat_5000": 0.45771,
+        "null_mean_hits": 33.0,
+        "p_strat_5000": 0.43531,
         "prediction": "388/382 *aracu/*āku -> Seals (Royal Pipal)",
         "contrast": "seals_vs_rest (site-strat)",
         "status": "HONEST_NULL"
@@ -4951,8 +4995,8 @@
         "pct_outside": 0.0,
         "share_of_sign_in_target_pct": 100.0,
         "odds_ratio": 14.22,
-        "null_mean_hits": 2.83,
-        "p_strat_5000": 0.11818,
+        "null_mean_hits": 2.85,
+        "p_strat_5000": 0.11678,
         "prediction": "501 *pāy -> Harappa Site (Photo Allograph)",
         "contrast": "Harappa_vs_rest (obj-kind-strat)",
         "status": "HONEST_NULL"
@@ -4965,55 +5009,54 @@
       "total_multiface_all_intact_and_frag": 921,
       "lipi_multiface_all": 824,
       "unseen_mah_multiface_all": 97,
-      "intact_multiface_raw": 606,
-      "intact_multiface_batch_dedup": 558,
-      "decoded_100pct_multiface_163_raw": 305,
-      "decoded_100pct_multiface_163_dedup": 269,
-      "decoded_100pct_multiface_227_raw": 378,
-      "decoded_100pct_multiface_227_dedup": 341,
-      "decoded_100pct_multiface_266_strict_raw": 426,
-      "decoded_100pct_multiface_266_strict_dedup": 387,
-      "decoded_100pct_multiface_272_raw": 434,
-      "decoded_100pct_multiface_272_dedup": 395,
-      "decoded_100pct_multiface_key8a_raw": 434,
-      "decoded_100pct_multiface_key8a_dedup": 395,
+      "intact_multiface_raw": 592,
+      "intact_multiface_batch_dedup": 544,
+      "decoded_100pct_multiface_163_raw": 296,
+      "decoded_100pct_multiface_163_dedup": 260,
+      "decoded_100pct_multiface_227_raw": 368,
+      "decoded_100pct_multiface_227_dedup": 331,
+      "decoded_100pct_multiface_266_strict_raw": 415,
+      "decoded_100pct_multiface_266_strict_dedup": 376,
+      "decoded_100pct_multiface_272_raw": 423,
+      "decoded_100pct_multiface_272_dedup": 384,
+      "decoded_100pct_multiface_key8a_raw": 423,
+      "decoded_100pct_multiface_key8a_dedup": 384,
       "progression": {
         "163_signs": {
-          "raw": 305,
-          "pct": 50.33,
-          "dedup": 269
+          "raw": 296,
+          "pct": 50.0,
+          "dedup": 260
         },
         "227_signs": {
-          "raw": 378,
-          "pct": 62.38,
-          "dedup": 341
+          "raw": 368,
+          "pct": 62.16,
+          "dedup": 331
         },
         "266_strict": {
-          "raw": 426,
-          "pct": 70.3,
-          "dedup": 387
+          "raw": 415,
+          "pct": 70.1,
+          "dedup": 376
         },
         "272_full": {
-          "raw": 434,
-          "pct": 71.62,
-          "dedup": 395
+          "raw": 423,
+          "pct": 71.45,
+          "dedup": 384
         }
       },
       "decoded_272_by_kind": {
-        "tablets": 369,
-        "seals": 38,
-        "pots": 3,
+        "tablets": 365,
+        "seals": 35,
+        "pots": 2,
         "copper tablets": 14,
         "other objects": 2,
-        "tags and sealings": 8
+        "tags and sealings": 5
       },
       "decoded_272_by_site": {
-        "Harappa": 361,
+        "Harappa": 358,
         "Farmana": 1,
         "Kalibangan": 5,
         "Lothal": 2,
-        "Mohenjo-daro": 59,
-        "Rupar": 1,
+        "Mohenjo-daro": 52,
         "Unknown": 1,
         "Rajanpur": 1,
         "Lakhanjo-daro": 1,
@@ -5025,42 +5068,42 @@
     "test_8b3a_complementarity": {
       "strict_who_meas_2face": {
         "label": "2-face WHO vs MEAS pool (batch-dedup, 272 signs)",
-        "n_objects": 375,
-        "obs_complementary": 306,
-        "obs_complementary_pct": 81.6,
-        "obs_both_who": 58,
+        "n_objects": 368,
+        "obs_complementary": 303,
+        "obs_complementary_pct": 82.34,
+        "obs_both_who": 54,
         "obs_both_meas": 11,
-        "null_repair_mean": 188.63,
+        "null_repair_mean": 187.24,
         "p_repair_5000": 0.0002,
-        "null_poolpair_mean": 180.56,
+        "null_poolpair_mean": 178.89,
         "p_poolpair_5000": 0.0002
       },
       "all_nonident_2face": {
         "label": "All non-identical 2-face objects (batch-dedup, 272 signs)",
-        "n_objects": 511,
-        "obs_complementary": 306,
-        "obs_complementary_pct": 59.88,
-        "obs_both_who": 58,
+        "n_objects": 503,
+        "obs_complementary": 303,
+        "obs_complementary_pct": 60.24,
+        "obs_both_who": 54,
         "obs_both_meas": 11,
-        "null_repair_mean": 181.85,
+        "null_repair_mean": 180.59,
         "p_repair_5000": 0.0002,
-        "null_poolpair_mean": 177.03,
+        "null_poolpair_mean": 175.24,
         "p_poolpair_5000": 0.0002
       },
       "ge2_face_nonident_with_both_who_and_meas": {
-        "k": 323,
-        "n": 534,
-        "pct": 60.49
+        "k": 319,
+        "n": 522,
+        "pct": 61.11
       }
     },
     "test_8b3b_comm_to_measure": {
-      "n_comm_unit": 351,
-      "chi2_unit": 100.33,
-      "null_chi2_unit_mean": 77.587,
-      "p_unit_5000": 0.04919,
+      "n_comm_unit": 347,
+      "chi2_unit": 105.583,
+      "null_chi2_unit_mean": 81.785,
+      "p_unit_5000": 0.05779,
       "comm_unit_table": {
         "Grain_Tax_ari_kampu_parai": {
-          "ala_cup_9.2L": 9,
+          "ala_cup_9.2L": 8,
           "kalam_111L": 0,
           "pati_1.16L": 0,
           "other_unit": 3,
@@ -5095,7 +5138,7 @@
           "kottai_665L": 1
         },
         "Other": {
-          "ala_cup_9.2L": 94,
+          "ala_cup_9.2L": 93,
           "kalam_111L": 1,
           "pati_1.16L": 5,
           "other_unit": 4,
@@ -5109,7 +5152,7 @@
           "kottai_665L": 0
         },
         "Porter_Guard_ka": {
-          "ala_cup_9.2L": 22,
+          "ala_cup_9.2L": 20,
           "kalam_111L": 7,
           "pati_1.16L": 0,
           "other_unit": 0,
@@ -5137,20 +5180,20 @@
           "kottai_665L": 0
         }
       },
-      "n_comm_cups": 311,
-      "chi2_cups": 68.067,
-      "null_chi2_cups_mean": 27.893,
-      "p_chi2_cups_5000": 0.006,
-      "kw_H_cups": 14.114,
-      "p_kw_cups_5000": 0.14837,
+      "n_comm_cups": 307,
+      "chi2_cups": 66.54,
+      "null_chi2_cups_mean": 27.38,
+      "p_chi2_cups_5000": 0.005,
+      "kw_H_cups": 13.383,
+      "p_kw_cups_5000": 0.17836,
       "comm_cups_summary": {
         "Grain_Tax_ari_kampu_parai": {
-          "n": 9,
-          "mean_cups": 2.89,
+          "n": 8,
+          "mean_cups": 2.88,
           "counts": {
             "1": 0,
             "2": 2,
-            "3": 6,
+            "3": 5,
             "4": 1
           }
         },
@@ -5195,12 +5238,12 @@
           }
         },
         "Other": {
-          "n": 92,
+          "n": 91,
           "mean_cups": 2.9,
           "counts": {
             "1": 1,
             "2": 33,
-            "3": 32,
+            "3": 31,
             "4": 26
           }
         },
@@ -5215,13 +5258,13 @@
           }
         },
         "Porter_Guard_ka": {
-          "n": 22,
-          "mean_cups": 3.27,
+          "n": 20,
+          "mean_cups": 3.25,
           "counts": {
             "1": 0,
             "2": 4,
-            "3": 8,
-            "4": 10
+            "3": 7,
+            "4": 9
           }
         },
         "Month_tinkal": {
@@ -5247,11 +5290,11 @@
       }
     },
     "test_8b3c_rank_to_contract_and_ration": {
-      "n_rank_cups": 269,
-      "kw_H_rank_cups": 3.154,
-      "p_kw_rank_cups_5000": 0.52929,
-      "elite_vs_junior_diff_cups": 0.118,
-      "p_elite_vs_junior_5000": 0.25095,
+      "n_rank_cups": 265,
+      "kw_H_rank_cups": 3.378,
+      "p_kw_rank_cups_5000": 0.4983,
+      "elite_vs_junior_diff_cups": 0.128,
+      "p_elite_vs_junior_5000": 0.22775,
       "rank_cups_summary": {
         "Manager_al": {
           "n": 9,
@@ -5264,13 +5307,13 @@
           }
         },
         "Junior_cikka": {
-          "n": 135,
-          "mean_cups": 2.96,
+          "n": 133,
+          "mean_cups": 2.95,
           "median_cups": 3.0,
           "dist": {
             "2": 41,
-            "4": 38,
-            "3": 55,
+            "4": 37,
+            "3": 54,
             "1": 1
           }
         },
@@ -5286,81 +5329,81 @@
           }
         },
         "Elite_vel_talai_ko_aracu": {
-          "n": 37,
+          "n": 36,
           "mean_cups": 3.08,
           "median_cups": 3.0,
           "dist": {
             "2": 11,
-            "3": 12,
+            "3": 11,
             "4": 14
           }
         },
         "Guard_Porter_ka": {
-          "n": 15,
-          "mean_cups": 3.27,
-          "median_cups": 3.0,
+          "n": 14,
+          "mean_cups": 3.29,
+          "median_cups": 3.5,
           "dist": {
-            "3": 5,
+            "3": 4,
             "4": 7,
             "2": 3
           }
         }
       },
-      "n_rank_partner_class": 435,
-      "chi2_rank_partner_class": 67.116,
-      "null_chi2_rp_mean": 34.255,
-      "p_rank_partner_class_5000": 0.0008,
+      "n_rank_partner_class": 427,
+      "chi2_rank_partner_class": 61.827,
+      "null_chi2_rp_mean": 32.226,
+      "p_rank_partner_class_5000": 0.0014,
       "rank_partner_table": {
         "Manager_al": {
           "MEASURE_RATION": 9,
-          "WHO_OFFICE_HOUSE": 7,
+          "WHO_OFFICE_HOUSE": 6,
           "COUNT_ONLY": 0,
           "OTHER_UNDEC": 0,
           "COMMODITY_TAX_SHARE": 4
         },
         "Junior_cikka": {
-          "MEASURE_RATION": 146,
+          "MEASURE_RATION": 145,
           "WHO_OFFICE_HOUSE": 7,
           "COUNT_ONLY": 1,
           "OTHER_UNDEC": 3,
           "COMMODITY_TAX_SHARE": 14
         },
         "Elite_vel_talai_ko_aracu": {
-          "MEASURE_RATION": 40,
-          "WHO_OFFICE_HOUSE": 16,
+          "MEASURE_RATION": 39,
+          "WHO_OFFICE_HOUSE": 15,
           "COUNT_ONLY": 2,
           "OTHER_UNDEC": 10,
           "COMMODITY_TAX_SHARE": 7
         },
         "House_kuti_palli": {
           "MEASURE_RATION": 82,
-          "WHO_OFFICE_HOUSE": 25,
+          "WHO_OFFICE_HOUSE": 23,
           "COUNT_ONLY": 2,
           "OTHER_UNDEC": 15,
           "COMMODITY_TAX_SHARE": 23
         },
         "Guard_Porter_ka": {
-          "MEASURE_RATION": 16,
+          "MEASURE_RATION": 15,
           "WHO_OFFICE_HOUSE": 1,
           "COUNT_ONLY": 0,
           "OTHER_UNDEC": 0,
-          "COMMODITY_TAX_SHARE": 5
+          "COMMODITY_TAX_SHARE": 4
         }
       }
     },
     "test_8b3d_numeral_arithmetic": {
       "batch_dedup": {
         "label": "Batch-dedup multi-face objects (272 signs)",
-        "n_objects": 142,
-        "obs_eq_f1_f2": 48,
-        "obs_eq_pct": 33.8,
-        "null_eq_mean": 39.99,
-        "p_eq_5000": 0.05139,
+        "n_objects": 139,
+        "obs_eq_f1_f2": 47,
+        "obs_eq_pct": 33.81,
+        "null_eq_mean": 39.62,
+        "p_eq_5000": 0.05719,
         "obs_prod12_f1_f2": 5,
-        "obs_prod12_pct": 3.52,
-        "null_prod12_mean": 12.49,
-        "p_prod12_5000": 0.999,
-        "obs_any_facepair_eq": 50,
+        "obs_prod12_pct": 3.6,
+        "null_prod12_mean": 12.5,
+        "p_prod12_5000": 0.9986,
+        "obs_any_facepair_eq": 49,
         "obs_any_facepair_prod12": 5,
         "examples_eq": [
           "176-740-400 || 176-740-400 || 033-700 || 033-700",
@@ -5386,16 +5429,16 @@
       },
       "raw_physical": {
         "label": "Raw physical multi-face objects (272 signs)",
-        "n_objects": 163,
-        "obs_eq_f1_f2": 49,
-        "obs_eq_pct": 30.06,
-        "null_eq_mean": 47.21,
-        "p_eq_5000": 0.39032,
+        "n_objects": 160,
+        "obs_eq_f1_f2": 48,
+        "obs_eq_pct": 30.0,
+        "null_eq_mean": 46.86,
+        "p_eq_5000": 0.43591,
         "obs_prod12_f1_f2": 24,
-        "obs_prod12_pct": 14.72,
-        "null_prod12_mean": 20.69,
-        "p_prod12_5000": 0.20796,
-        "obs_any_facepair_eq": 70,
+        "obs_prod12_pct": 15.0,
+        "null_prod12_mean": 20.71,
+        "p_prod12_5000": 0.20556,
+        "obs_any_facepair_eq": 69,
         "obs_any_facepair_prod12": 24,
         "examples_eq": [
           "176-740-400 || 176-740-400 || 033-700 || 033-700",
@@ -5890,7 +5933,7 @@
       }
     ]
   },
-  "honest_nulls_count": 45,
+  "honest_nulls_count": 46,
   "honest_nulls": [
     {
       "test_id": "K8B1_T1_W56_FROZEN170",
@@ -6176,35 +6219,42 @@
       "test_id": "K8B2B_OBJ_388_382_aracu_ku_Seals_Royal",
       "tested_hypothesis": "Stratified object/site enrichment: 388/382 *aracu/*āku -> Seals (Royal Pipal)",
       "observed": "34/57 (59.6%), OR=1.26x",
-      "p_value": 0.45771,
+      "p_value": 0.43531,
       "note": "HONEST_NULL (seals_vs_rest (site-strat), P >= 0.05)."
     },
     {
       "test_id": "K8B2B_OBJ_501_p_y_Harappa_Site_Photo_A",
       "tested_hypothesis": "Stratified object/site enrichment: 501 *pāy -> Harappa Site (Photo Allograph)",
       "observed": "4/4 (100.0%), OR=14.22x",
-      "p_value": 0.11818,
+      "p_value": 0.11678,
       "note": "HONEST_NULL (Harappa_vs_rest (obj-kind-strat), P >= 0.05)."
+    },
+    {
+      "test_id": "K8B3B_COMM_TO_UNIT",
+      "tested_hypothesis": "Multi-face Commodity/Office -> Measure Unit stratification (272 signs)",
+      "observed": "n=347, chi2=105.58",
+      "p_value": 0.05779,
+      "note": "HONEST_NULL within-(site, format) permutation."
     },
     {
       "test_id": "K8B3C_RANK_TO_CUPS_KW",
       "tested_hypothesis": "Multi-face Recipient Rank -> exact *ala cup count (KW H, 272 signs)",
-      "observed": "n=269, KW H=3.15",
-      "p_value": 0.52929,
-      "note": "HONEST_NULL (Elite vs Junior diff=+0.118 cups, P=0.25095)."
+      "observed": "n=265, KW H=3.38",
+      "p_value": 0.4983,
+      "note": "HONEST_NULL (Elite vs Junior diff=+0.128 cups, P=0.22775)."
     },
     {
       "test_id": "K8B3D_NUM_EQ_DEDUP",
       "tested_hypothesis": "Multi-face cross-face numeral equality n1==n2 (batch-dedup)",
-      "observed": "48/142 (33.8%)",
-      "p_value": 0.05139,
+      "observed": "47/139 (33.81%)",
+      "p_value": 0.05719,
       "note": "HONEST_NULL after batch deduplication."
     },
     {
       "test_id": "K8B3D_NUM_PROD12_DEDUP",
       "tested_hypothesis": "Multi-face cross-face numeral product n1*n2==12 (batch-dedup)",
-      "observed": "5/142 (3.52%)",
-      "p_value": 0.999,
+      "observed": "5/139 (3.6%)",
+      "p_value": 0.9986,
       "note": "HONEST_NULL after batch deduplication."
     }
   ]

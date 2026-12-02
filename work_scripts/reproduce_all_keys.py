@@ -445,6 +445,25 @@ def run_disjoint_6wave_and_robustness(
         pooled_115["families"][fam_label] = eval_pooled_115(L, is_de, dname, 20261130 + 115)
 
     # ------------------------------------------------------------------
+    # HOMOPHONE ELIGIBILITY AUDIT (POST-CLUSTER-EXCLUSION; ALL 14 LEXICONS)
+    # ------------------------------------------------------------------
+    lexicon_elig_audit: dict[str, Any] = {}
+    for fam_label, (L, _is_de, dname) in loaded_lex.items():
+        U_ex, _ = L.edges["phon_exact"]
+        U_st, _ = L.edges["phon_stem"]
+        ex_el = L.eligible_edge_counts["phon_exact"]
+        st_el = L.eligible_edge_counts["phon_stem"]
+        assert ex_el > 0 and st_el > 0, f"Zero eligible homophone pairs in {fam_label} ({dname})!"
+        lexicon_elig_audit[fam_label] = {
+            "dict": dname,
+            "n_etyma": int(L.E),
+            "phon_exact_total_pairs": int(len(U_ex)),
+            "phon_exact_eligible_pairs": int(ex_el),
+            "phon_stem_total_pairs": int(len(U_st)),
+            "phon_stem_eligible_pairs": int(st_el),
+        }
+
+    # ------------------------------------------------------------------
     # DAUGHTER-LEXICON SENSITIVITY AUDIT (POOLED 115 DISJOINT SIGNS)
     # ------------------------------------------------------------------
     log(f"Running LIVE Daughter-Lexicon Sensitivity Audit ({n_shuf} shuffles across 6 wider/daughter lexicons)...")
@@ -468,11 +487,133 @@ def run_disjoint_6wave_and_robustness(
         }
     for fam_label, dict_name, is_de, single_hw in DAUGHTER_EXTRA_SPECS:
         L = k4b.load_single_hw_lex(fam_label, dict_name, is_de=is_de, single_hw=single_hw)
+        U_ex, _ = L.edges["phon_exact"]
+        U_st, _ = L.edges["phon_stem"]
+        ex_el = L.eligible_edge_counts["phon_exact"]
+        st_el = L.eligible_edge_counts["phon_stem"]
+        assert ex_el > 0 and st_el > 0, f"Zero eligible homophone pairs in daughter {fam_label} ({dict_name})!"
+        lexicon_elig_audit[fam_label] = {
+            "dict": dict_name,
+            "n_etyma": int(L.E),
+            "phon_exact_total_pairs": int(len(U_ex)),
+            "phon_exact_eligible_pairs": int(ex_el),
+            "phon_stem_total_pairs": int(len(U_st)),
+            "phon_stem_eligible_pairs": int(st_el),
+        }
         res = eval_pooled_115(L, is_de, dict_name, 20261130 + 215)
         daughter_sens["lexicons"][fam_label] = {
             "tier": "daughter_wider",
             **res,
         }
+
+    # ------------------------------------------------------------------
+    # VOWEL-LENGTH-PRESERVED STRICT PHONEMIC SENSITIVITY (ALL 6 WAVES + POOLED + JACKKNIFE)
+    # ------------------------------------------------------------------
+    log(f"Running LIVE Vowel-Length-Preserved Sensitivity ({n_shuf} shuffles across all 6 disjoint waves + pooled 115)...")
+    loaded_lex_vl = {}
+    for fam_label, dict_name, is_de, single_hw in LEX_SPECS:
+        loaded_lex_vl[fam_label] = (
+            k4b.load_single_hw_lex(fam_label, dict_name, is_de=is_de, single_hw=single_hw, keep_vowel_len=True),
+            is_de,
+            dict_name,
+        )
+
+    def eval_w1_ultraclean(lex_dict: dict, seed_val: int) -> dict[str, Any]:
+        K = len(w1_ultraclean)
+        out = {}
+        for fam_label, (L, is_de, _dname) in lex_dict.items():
+            inA = np.zeros((K, L.E), dtype=bool)
+            inB = np.zeros((K, L.E), dtype=bool)
+            for idx, (_sgn, _desc, enA, deA, enB, deB) in enumerate(w1_ultraclean):
+                inA[idx] = L.match_regex_bool(re.compile(deA if is_de else enA, re.I))
+                inB[idx] = L.match_regex_bool(re.compile(deB if is_de else enB, re.I))
+            rng = np.random.default_rng(seed_val)
+            perms = [L.make_cluster_perm(rng) for _ in range(n_shuf)]
+            fam_res: dict[str, Any] = {"K": K, "n_etyma": int(L.E)}
+            for mode in ("phon_exact", "phon_stem"):
+                real_vec = k2.eval_edges_vectorized(L, mode, inA, inB, perm=None, excl_same_flag=True)
+                shuf_sums = np.zeros(n_shuf, dtype=np.int32)
+                for s_idx, perm in enumerate(perms):
+                    shuf_sums[s_idx] = int(
+                        k2.eval_edges_vectorized(L, mode, inA, inB, perm=perm, excl_same_flag=True).sum()
+                    )
+                obs = int(real_vec.sum())
+                mu, sd, z, p = k4b.p_and_z(obs, shuf_sums)
+                fam_res[mode] = {"obs": obs, "K": K, "null_mean": float(mu), "null_sd": float(sd), "z": float(z), "p": float(p)}
+            out[fam_label] = fam_res
+        return out
+
+    vl_waves = {
+        "W1_12": eval_w1_ultraclean(loaded_lex_vl, 20261201),
+        "w2_disjoint24": eval_specs(w2_disj_specs, seed_offset=1, lex_dict=loaded_lex_vl),
+        "w3_disjoint8": eval_specs(w3_disj8_specs, seed_offset=2, lex_dict=loaded_lex_vl),
+        "w4_disjoint19": eval_specs(w4_disj19_specs, seed_offset=4, lex_dict=loaded_lex_vl),
+        "w5_disjoint27": eval_specs(w5_disj27_specs, seed_offset=6, lex_dict=loaded_lex_vl),
+        "w6_disjoint25": eval_specs(w6_disj25_specs, seed_offset=7, lex_dict=loaded_lex_vl),
+    }
+    vl_pooled_115 = {
+        "n_shuf": n_shuf,
+        "seed": 20261130 + 115,
+        "k_signs": K_pooled,
+        "keep_vowel_len": True,
+        "families": {
+            fam_label: eval_pooled_115(L, is_de, dname, 20261130 + 115)
+            for fam_label, (L, is_de, dname) in loaded_lex_vl.items()
+        },
+    }
+    vl_wave_tags = ["W1_12", "w2_disjoint24", "w3_disjoint8", "w4_disjoint19", "w5_disjoint27", "w6_disjoint25"]
+    vl_meta: dict[str, Any] = {}
+    vl_jackknife: dict[str, Any] = {}
+    for mode in ("phon_exact", "phon_stem"):
+        mblock = {}
+        for fam_label, _, _, _ in LEX_SPECS:
+            ps = [vl_waves[t][fam_label][mode]["p"] for t in vl_wave_tags]
+            zs = [vl_waves[t][fam_label][mode]["z"] for t in vl_wave_tags]
+            obs_tot = sum(vl_waves[t][fam_label][mode]["obs"] for t in vl_wave_tags)
+            null_tot = sum(vl_waves[t][fam_label][mode]["null_mean"] for t in vl_wave_tags)
+            chi2, df, fp = fisher_combine(ps)
+            sz, sp = stouffer_from_z(zs)
+            mblock[fam_label] = {
+                "total_obs": int(obs_tot),
+                "total_K": K_pooled,
+                "total_null": round(null_tot, 3),
+                "fisher_chi2": round(chi2, 4),
+                "df": df,
+                "fisher_p": fp,
+                "fisher_p_bonf7": min(1.0, fp * 7.0),
+                "stouffer_z_empirical": round(sz, 4),
+                "stouffer_p_empirical": sp,
+                "per_wave": {t: vl_waves[t][fam_label][mode] for t in vl_wave_tags},
+            }
+        vl_meta[mode] = mblock
+        # 6-drop jackknife for Dravidian + best rival
+        drops_m = {}
+        for d_i, d_tag in enumerate(vl_wave_tags):
+            kept_t = [t for j, t in enumerate(vl_wave_tags) if j != d_i]
+            d_ps = [vl_waves[t]["Dravidian"][mode]["p"] for t in kept_t]
+            c2, ddf, dfp = fisher_combine(d_ps)
+            drops_m[f"drop_W{d_i + 1}"] = {
+                "fisher_chi2": round(c2, 4),
+                "df": ddf,
+                "dravidian_fisher_p": dfp,
+                "dravidian_bonf7_p": min(1.0, dfp * 7.0),
+            }
+        vl_jackknife[mode] = {
+            "max_dravidian_bonf7_p": max(v["dravidian_bonf7_p"] for v in drops_m.values()),
+            "all_6_drops_pass_bonf7": all(v["dravidian_bonf7_p"] < 0.05 for v in drops_m.values()),
+            "drops": drops_m,
+        }
+
+    vl_sensitivity = {
+        "keep_vowel_len": True,
+        "description": (
+            "Strict vowel-length-preserving PhonEx_VL / PhonSt_VL sensitivity across all 115 strictly "
+            "disjoint signs (6-wave Fisher chi2_12, 6-drop leave-one-wave-out jackknife, and pooled 115 mega-shuffle)."
+        ),
+        "meta_6wave_115": vl_meta,
+        "jackknife_6drops": vl_jackknife,
+        "pooled_115_mega_shuffle": vl_pooled_115,
+    }
 
     return {
         "n_shuf": n_shuf,
@@ -492,6 +633,8 @@ def run_disjoint_6wave_and_robustness(
         "w6_disjoint25": w6_disj25_res,
         "pooled_115_mega_shuffle": pooled_115,
         "daughter_lexicon_sensitivity": daughter_sens,
+        "lexicon_eligible_homophone_pairs": lexicon_elig_audit,
+        "vowel_length_preserved_sensitivity": vl_sensitivity,
     }
 
 
@@ -815,9 +958,11 @@ def compute_6wave_meta_stats(n_shuf: int) -> dict[str, Any]:
         "drops": jackknife_drops,
     }
 
-    # Separate pooled_115 and daughter_sens as top-level blocks in combined_6wave_meta_stats.json
+    # Separate pooled_115, daughter_sens, eligibility audit, and VL sensitivity as top-level blocks
     pooled_115 = disj_sens.pop("pooled_115_mega_shuffle")
     daughter_sens = disj_sens.pop("daughter_lexicon_sensitivity")
+    lex_elig = disj_sens.pop("lexicon_eligible_homophone_pairs")
+    vl_sens = disj_sens.pop("vowel_length_preserved_sensitivity")
 
     return {
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -829,6 +974,8 @@ def compute_6wave_meta_stats(n_shuf: int) -> dict[str, Any]:
         "leave_one_wave_out_jackknife": leave_one_wave_out_jackknife,
         "pooled_115_mega_shuffle": pooled_115,
         "daughter_lexicon_sensitivity": daughter_sens,
+        "lexicon_eligible_homophone_pairs": lex_elig,
+        "vowel_length_preserved_sensitivity": vl_sens,
     }
 
 
@@ -2004,10 +2151,10 @@ def build_master_audit_and_nulls(meta_stats: dict[str, Any]) -> tuple[list[dict[
     s_t3_272 = t8b1["tier3_non_numeral_lexical_only"]["key8a_272_expanded"]
     s_t4_272 = t8b1["tier4_automated_dedr_tamil_dict"]["key8a_272_exact_phoneme"]
     add_row(
-        "Key #8B", "K8B1_Sangam_4Tier_52Compounds_0Prakrit",
-        "4-Tier zero-circularity Sangam/Chola epigraphic validation across 272 signs: 52 attested pure-Dravidian compounds (0 Prakrit loans), 34 lexical-only, & uncurated 14,206-word DEDR Tamil lock",
+        "Key #8B", "K8B1_Sangam_4Tier_PureDravidian_0Prakrit",
+        f"4-Tier zero-circularity Sangam/Chola epigraphic validation across 272 signs: {s_t2_272['obs_words']} attested pure-Dravidian compounds (DEDR 201 excluded; 0 Prakrit loans), {s_t3_272['obs_words']} lexical-only, & uncurated 14,206-word DEDR Tamil + Wiktionary lock",
         f"1,004 Lipi>=2 bigrams (272 signs; 5,000 shuf)",
-        f"Tier2 {s_t2_272['obs_words']} words ({s_t2_272['obs_lipi_mass']}L/{s_t2_272['obs_new_mass']}N, z=+{s_t2_272['perm_words']['z']:.2f}, P={s_t2_272['perm_words']['p']:.4f}, P_draw={s_t2_272['dedr_draw_words']['p']:.4f}); W5/6-new {s_t2_w56['obs_words']} words (P={s_t2_w56['perm_words']['p']:.4f}); Tier1 frozen {s_t1_272['obs_words']} (P={s_t1_272['perm_words']['p']:.4f}); Tier3 non-num {s_t3_272['obs_words']} (P={s_t3_272['perm_words']['p']:.4f}); Tier4 uncurated {s_t4_272['obs_words']} (P={s_t4_272['perm_words']['p']:.4f}); Prakrit=0/0",
+        f"Tier2 {s_t2_272['obs_words']} words ({s_t2_272['obs_lipi_mass']}L/{s_t2_272['obs_new_mass']}N, z=+{s_t2_272['perm_words']['z']:.2f}, P={s_t2_272['perm_words']['p']:.4f}, P_draw={s_t2_272['dedr_draw_words']['p']:.4f}); W5/6-new {s_t2_w56['obs_words']} words (P={s_t2_w56['perm_words']['p']:.4f}); Tier1 frozen {s_t1_272['obs_words']} (P={s_t1_272['perm_words']['p']:.4f}); Tier3 non-num {s_t3_272['obs_words']} (P={s_t3_272['perm_words']['p']:.4f}); Tier4 uncurated DEDR+Wikt {s_t4_272['obs_words']} (P={s_t4_272['perm_words']['p']:.4f}); Prakrit=0/0",
         s_t2_272["perm_words"]["p"],
         "work_scripts/key8b_sangam_227plus.py", "work_data/key8b/test8b1_sangam_227plus.json"
     )
@@ -2016,8 +2163,8 @@ def build_master_audit_and_nulls(meta_stats: dict[str, Any]) -> tuple[list[dict[
     e272 = t8b2["elite_vs_sub_272"]
     add_row(
         "Key #8B", "K8B2_Wave56_Blind_Archaeology_And_600Yr",
-        "Blind physical archaeology of Wave-5/6 locks (272 signs): 21/32 object/site locks confirmed, Elite (778.4 mm2) vs Sub (531.2 mm2) P=0.0002, & 24/24 families flat across 600 yrs",
-        f"n={t8b2['corpus_counts']['n_sq_seals']} sq seals; 32 stratified tests; n={t8b2['corpus_counts']['dated_dedup_n']} dated stones",
+        f"Blind physical archaeology of Wave-5/6 locks (272 signs): {w56_conf}/{w56_tot} non-circular object/site locks confirmed (circular 824a/b artifact-class tests excluded), Elite ({e272['elite_median_mm2']} mm2) vs Sub ({e272['sub_median_mm2']} mm2) P={e272['p_lensite_5000']}, & {t8b2['w56_strict_stable_count']}/{t8b2['w56_total_families']} families flat across 600 yrs",
+        f"n={t8b2['corpus_counts']['n_sq_seals']} sq seals; {w56_tot} non-circular stratified tests; n={t8b2['corpus_counts']['dated_dedup_n']} dated stones",
         f"Object/site {w56_conf}/{w56_tot} confirmed; Elite {e272['elite_median_mm2']} vs Sub {e272['sub_median_mm2']} mm2 (len+site P={e272['p_lensite_5000']}); 600-yr stability {t8b2['w56_strict_stable_count']}/{t8b2['w56_total_families']} families STABLE",
         e272["p_lensite_5000"],
         "work_scripts/key8b_blind_arch_and_multiface.py", "work_data/key8b/test8b2_wave56_archaeology.json"
@@ -2025,11 +2172,13 @@ def build_master_audit_and_nulls(meta_stats: dict[str, Any]) -> tuple[list[dict[
     mf_cc = t8b3["corpus_counts"]
     mf_wm = t8b3["test_8b3a_complementarity"]["strict_who_meas_2face"]
     mf_rk = t8b3["test_8b3c_rank_to_contract_and_ration"]
+    n_mf_tot = mf_cc["intact_multiface_raw"]
+    mf_pct_272 = mf_cc["progression"]["272_full"]["pct"]
     add_row(
-        "Key #8B", "K8B3_MultiFace_434of606_DoubleEntry",
-        "Whole-object multi-face accounting scaled to 272 signs: 434/606 (71.6%) intact multi-face objects 100%-decoded (426 strict), 81.6% WHO||MEAS complementarity (P=0.0002)",
-        f"606 intact multi-face objects ({mf_wm['n_objects']} dedup 2-face WHO/MEAS)",
-        f"Decoded {mf_cc['decoded_100pct_multiface_272_raw']}/606 raw ({mf_cc['decoded_100pct_multiface_272_dedup']} dedup; 266-strict={mf_cc['decoded_100pct_multiface_266_strict_raw']}); WHO||MEAS {mf_wm['obs_complementary']}/{mf_wm['n_objects']} ({mf_wm['obs_complementary_pct']}%, P={mf_wm['p_poolpair_5000']}); Rank->partner P={mf_rk['p_rank_partner_class_5000']}",
+        "Key #8B", "K8B3_MultiFace_WholeObject_DoubleEntry",
+        f"Whole-object multi-face accounting scaled to 272 signs (strictly requiring ALL known faces intact): {mf_cc['decoded_100pct_multiface_272_raw']}/{n_mf_tot} ({mf_pct_272:.2f}%) wholly intact multi-face objects 100%-decoded ({mf_cc['decoded_100pct_multiface_266_strict_raw']} strict), {mf_wm['obs_complementary_pct']}% WHO||MEAS complementarity (P={mf_wm['p_poolpair_5000']})",
+        f"{n_mf_tot} wholly intact multi-face objects ({mf_wm['n_objects']} dedup 2-face WHO/MEAS)",
+        f"Decoded {mf_cc['decoded_100pct_multiface_272_raw']}/{n_mf_tot} raw ({mf_cc['decoded_100pct_multiface_272_dedup']} dedup; 266-strict={mf_cc['decoded_100pct_multiface_266_strict_raw']}); WHO||MEAS {mf_wm['obs_complementary']}/{mf_wm['n_objects']} ({mf_wm['obs_complementary_pct']}%, P={mf_wm['p_poolpair_5000']}); Rank->partner P={mf_rk['p_rank_partner_class_5000']}",
         mf_wm["p_poolpair_5000"],
         "work_scripts/key8b_blind_arch_and_multiface.py", "work_data/key8b/test8b3_multiface_key8.json"
     )
@@ -2051,12 +2200,14 @@ def build_master_audit_and_nulls(meta_stats: dict[str, Any]) -> tuple[list[dict[
     # ==========================================================================
     k8d = load_json("work_data/key8d/key8d_summary.json")
     cb = k8d["copper_bilinguals"]
+    l2_cb = cb["test6b_bilingual_locks"]["lock2_923_elephant"]
+    dfp_cb = cb["test6b_bilingual_locks"]["dedup_family_permutation"]
     add_row(
-        "Key #8D", "K8D1_Copper_Bilinguals_923_341_176_384",
-        "Copper tablet bilinguals (95.2% token decoded): 923 *maruppu locks 11/11 elephants (P=3.81e-16), 341 *mā stag-tablet lock (P=0.0040), pic-sign exclusivity P=1.02e-30, 176<->384 frame swap P=0.0054",
+        "Key #8D", "K8D1_Copper_Bilinguals_341_407_176_384_923",
+        "Copper tablet bilinguals (95.2% token decoded): independent 341 *mā stag-tablet lock (P=0.0040), independent 407 *kōṭi plant-vessel lock (P=0.0120), pic-sign exclusivity P=1.02e-30, out-of-copper 176<->384 swap P=0.0070; plus discovery-stage Key3A 923<->Elephant bilingual (11/11 Lipi, 0 unpartnered M77 positives)",
         f"n={cb['whole_corpus_decoding']['n_lipi_ctabs']} Lipi + {cb['whole_corpus_decoding']['n_m77_ctabs']} M77 copper tablets",
-        f"923->Elephant Lipi {cb['test6b_bilingual_locks']['lock2_923_elephant']['lipi_elephants_carrying_923']} (P={cb['test6b_bilingual_locks']['lock2_923_elephant']['lipi_fisher_p_1sided']:.2e}), M77 {cb['test6b_bilingual_locks']['lock2_923_elephant']['m77_elephants_carrying_923']} (P={cb['test6b_bilingual_locks']['lock2_923_elephant']['m77_fisher_p_1sided']:.2e}); 341->503-615 P={cb['test6b_bilingual_locks']['lock1_341_stag']['fisher_341_on_503_615_among_picsign_ctab']['p_1sided']:.4f}; dedup 2-pair perm P={cb['test6b_bilingual_locks']['dedup_family_permutation']['obverse_only_two_pair_923_407']['p_perm']}",
-        f"{cb['test6b_bilingual_locks']['lock2_923_elephant']['lipi_fisher_p_1sided']:.2e}",
+        f"Independent: 341->503-615 P={cb['test6b_bilingual_locks']['lock1_341_stag']['fisher_341_on_503_615_among_picsign_ctab']['p_1sided']:.4f}, 407->PlantVessel P={dfp_cb['individual_family_fishers']['407_x_PLANT_VESSEL_PF']['p_1sided']:.5f}; Discovery-stage 923->Elephant Lipi {l2_cb['lipi_elephants_carrying_923']} (P={l2_cb['lipi_fisher_p_1sided']:.2e}), M77 all {l2_cb['m77_elephants_carrying_923']} (all 6 partnered=True; unpartnered 0/1 damaged 3349, P={l2_cb['m77_wholly_unpartnered_fisher_p_1sided']})",
+        f"{dfp_cb['individual_family_fishers']['407_x_PLANT_VESSEL_PF']['p_1sided']:.5f}",
         "work_scripts/key8d_external_bridges.py", "work_data/key8d/key8d_summary.json"
     )
     mel = k8d["meluhha_endemism"]

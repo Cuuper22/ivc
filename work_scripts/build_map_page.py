@@ -1415,9 +1415,9 @@ DAG_NODES: list[list[Any]] = [
     [
         "key8b_ext",
         "g",
-        "Key #8B:|52 Sangam",
-        "Key #8B: 52 Sangam compounds, 19/32 W5/6 archaeology & 434/606 multi-face",
-        "272-sign zero-circularity external validation (5,000 perms): (1) 4-tier Old Tamil Sangam/Tamil-Brahmi epigraphy unlocks 52 attested pure-Dravidian headword compounds (Lipi mass 1,202, unseen 186; z=+6.89, P=0.00020; 16 strictly novel Wave-5/6 compounds P=0.00020; 34 non-numeral P=0.00020; 11 uncurated automated DEDR P=0.0192) vs 0 hits on 30 quarantined Prakrit loans; (2) 19/32 Wave-5/6 blind archaeology locks confirm at P<0.05 (692 giant seals 976.5 mm2 P=0.0030; 585 *palli copper OR=13.20x; 890 *vil Kalibangan 44.05x; 824a/824b seals vs tablets OR=945x P=0.00020; Elite 778.4 vs Sub 531.2 mm2 P=0.00020; 24/24 W5/6 + 21/21 Key #5 roles flat over 600 yrs); (3) whole-object multi-face 100%-decoded records rise to 434/606 (426 strict; 81.6% WHO||MEAS complementarity P=0.00020; rank->contract chi2=67.12 P=0.00080).",
+        "Key #8B:|50 Sangam",
+        "Key #8B: 50 Sangam compounds, 16/29 W5/6 archaeology & 423/592 multi-face",
+        "272-sign zero-circularity external validation (5,000 perms): (1) 4-tier Old Tamil Sangam/Tamil-Brahmi epigraphy unlocks 50 attested pure-Dravidian headword compounds (Lipi mass 1,178, unseen 180; z=+6.69, P=0.00020; 14 strictly novel Wave-5/6 compounds P=0.00020; 32 non-numeral P=0.00020; 11 uncurated automated DEDR+Wiktionary Tamil P=0.0192, DEDR-only 6 words P_m=0.0222) vs 0 hits on 30 quarantined Prakrit loans (IA loan DEDR 201 excluded); (2) 16/29 strictly non-circular Wave-5/6 blind archaeology locks confirm at P<0.05 (3 circular 824a/b artifact-class tests removed; 692 giant seals 976.5 mm2 P=0.0030; 585 *palli copper OR=13.20x; 890 *vil Kalibangan 44.05x; Elite 778.4 vs Sub 531.2 mm2 P=0.00020; 24/24 W5/6 + 21/21 Key #5 roles flat over 600 yrs); (3) wholly intact multi-face 100%-decoded records rise to 423/592 (415 strict; 82.34% WHO||MEAS complementarity P=0.00020; rank->contract chi2=61.83 P=0.00140).",
         [
             "key8a_w6",
             "key7b_ext"
@@ -1428,7 +1428,7 @@ DAG_NODES: list[list[Any]] = [
         "g",
         "Key #8D:|4 Bridges",
         "Key #8D: Copper bilinguals, Meluhha, Pre-City & Megalithic bridges",
-        "Four buried external bridges (5,000 perms): (1) Copper tablets decode 95.2% tokens (131/164 intact faces 100%); 923 *maruppu locks to elephant obverse 11/11 (P=3.81e-16), 341 stag P=0.00395, 9 picture-face signs 92.3% copper-exclusive (P=1.02e-30); (2) Meluhha endemism reaches nominal P=0.0136-0.0158 on Drav-2Lang (3/5 S1, 4/9 S1+S2) while strict 2-branch remains honest null (P=0.634); (3) Pre-City Period 1-2 (n=38) decodes 83.64% tokens & 80.56% whole objects, DKG Early-1 88.16%; (4) 20/28 Megalithic graffiti signs (incl. Sulur 033-700 || 176-740-400) match locked Harappan signs (31.14% pot mass; freq-matched P=0.230 honest null); beast-to-text matrix confirms Unicorn W-stand 928.6 vs 580.8 mm2 (P=4.31e-32) and composite/goat fish-crest avoidance (1.49%, P=2.16e-6).",
+        "Four buried external bridges (5,000 perms): (1) Copper tablets decode 95.2% tokens (131/164 intact faces 100%); strictly independent locks: 341 stag P=0.00395, 407 plant-vessel P=0.01197, 9 picture-face signs 92.3% copper-exclusive (P=1.02e-30), out-of-copper 176/384 swap P=0.0070 (923 *maruppu 11/11 elephants disclosed as Key #3A discovery bilingual; 6 M77 positives partnered=True, unpartnered M77 0/1 damaged P=1.0); (2) Meluhha endemism reaches nominal P=0.0136-0.0158 on Drav-2Lang (3/5 S1, 4/9 S1+S2) while strict 2-branch remains honest null (P=0.634); (3) Pre-City Period 1-2 (n=38) decodes 83.64% tokens & 80.56% whole objects, DKG Early-1 88.16%; (4) 20/28 Megalithic graffiti signs (incl. Sulur 033-700 || 176-740-400) match locked Harappan signs (31.14% pot mass; freq-matched P=0.230 honest null); beast-to-text matrix confirms Unicorn W-stand 928.6 vs 580.8 mm2 (P=4.31e-32) and composite/goat fish-crest avoidance (1.49%, P=2.16e-6).",
         [
             "key7a_w5",
             "ivory",
@@ -1440,7 +1440,7 @@ DAG_NODES: list[list[Any]] = [
         "g",
         "Key #8C:|6-Wave Meta",
         "Key #8C: 6-Wave 115-sign P=2.13e-10, READINGS_KEY7 & full verification",
-        "Strictly pairwise-disjoint 6-wave 7-family meta-analysis (12+24+8+19+27+25 = 115 unique signs, 0% overlap across all 15 wave pairs, N=5,000 live shuffles): Proto-Dravidian PhonSt 72/115 Fisher chi2_12=70.95, P=2.13e-10 (Bonf-7 P=1.49e-9, Stouffer Z=+7.87; Raw P=3.23e-10, Z=+8.37) and PhonEx 45/115 Fisher chi2_12=59.54, P=2.74e-8 (Bonf-7 P=1.92e-7, Z=+7.55; Raw P=2.60e-8, Z=+7.95) vs Bonf-7 P=1.000 on ALL 6 rivals on PhonEx. Survives 6/6 leave-one-wave-out jackknife (max PhonSt P=5.03e-8, min Z=+6.52), pooled 115-sign mega-shuffle (PhonSt Z=+6.08, PhonEx Z=+5.53, P=0.00020), and daughter-lexicon controls (12k Santali P=0.321, 9.2k Turner OIA P=0.073). 32/32 scripts portable, 66/66 disk claims verified, 22/22 clean unseen parity tiers pass, 94 honest nulls logged, READINGS_KEY7.md & offline 5-tab Explorer built.",
+        "Strictly pairwise-disjoint 6-wave 7-family meta-analysis (12+24+8+19+27+25 = 115 unique signs, 0% overlap across all 15 wave pairs, N=5,000 live shuffles, fair form+meaning rival clustering with >0 eligible pairs in all 14 lexicons): Proto-Dravidian PhonSt 72/115 Fisher chi2_12=70.95, P=2.13e-10 (Bonf-7 P=1.49e-9, Stouffer Z=+7.87; Raw P=3.23e-10, Z=+8.37) and PhonEx 45/115 Fisher chi2_12=59.54, P=2.74e-8 (Bonf-7 P=1.92e-7, Z=+7.55; Raw P=2.60e-8, Z=+7.95) vs Bonf-7 P=1.000 on ALL 6 rivals on PhonEx (and strict vowel-length-preserved PhonEx_VL 31/115 P=1.62e-5 / PhonSt_VL 58/115 P=1.02e-9 both pass 6/6 jackknife drops). Survives 6/6 leave-one-wave-out jackknife (max PhonSt P=5.03e-8, min Z=+6.52), pooled 115-sign mega-shuffle (PhonSt Z=+6.08, PhonEx Z=+5.53, P=0.00020), and daughter-lexicon controls (11,996-word Santali Bonf-7 P=0.143, 9,254-word Turner OIA P=0.073). 32/32 scripts portable, 66/66 disk claims verified, 22/22 clean unseen parity tiers pass, 95 honest nulls logged, READINGS_KEY7.md & offline 5-tab Explorer built.",
         [
             "key8a_w6",
             "key8b_ext",
@@ -1555,7 +1555,7 @@ def build_html(exp: dict[str, Any], extra: dict[str, Any]) -> str:
         f"({meta['unseen_token_pct']:.2f}% unseen holdout) and {meta['faces_100_mapped']:,} / {meta['intact_faces']:,} "
         f"({100.0 * meta['faces_100_mapped'] / meta['intact_faces']:.2f}%) intact faces at 100% "
         f"({meta['unseen_100_mapped']:,} / 563 = {meta['unseen_100_pct']:.2f}% unseen; "
-        f"{meta['multiface_100_272']}/606 whole multi-face objects). "
+        f"{meta['multiface_100_272']}/{exp['multiface_stats']['intact_multiface_raw']} wholly intact multi-face objects). "
         f"6 strictly pairwise-disjoint waves ({sw['n_disjoint_signs']} unique signs, 0% overlap): "
         f"Proto-Dravidian PhonSt P={drav['fisher_p_st']:.2e}, PhonEx P={drav['fisher_p_ex']:.2e} "
         f"(6/6 jackknife pass), {meta['sangam_compounds']} attested Sangam compounds (0 Prakrit), "
@@ -1980,7 +1980,7 @@ tr.hi-row {{ background: var(--g-bg); font-weight: 600; }}
       </div>
       <div id="pn">
         <p id="pt">How to read the Key #8 Research DAG</p>
-        <p id="pb">The top row holds the raw groundwork (archive salvage, sign shapes, Lipi–Mahadevan crosswalk). Every node below rests on the findings linked above it, all the way down to Key #8A (272 locked signs, 96.44% unseen), Key #8B (52 Sangam compounds &amp; 434/606 multi-face), Key #8D (4 external bridges), and Key #8C (6-wave 115-sign Proto-Dravidian P = 2.13×10⁻¹⁰). Click any node to trace its proof chain.</p>
+        <p id="pb">The top row holds the raw groundwork (archive salvage, sign shapes, Lipi–Mahadevan crosswalk). Every node below rests on the findings linked above it, all the way down to Key #8A (272 locked signs, 96.44% unseen), Key #8B (50 Sangam compounds &amp; 423/592 wholly intact multi-face), Key #8D (4 external bridges), and Key #8C (6-wave 115-sign Proto-Dravidian P = 2.13×10⁻¹⁰). Click any node to trace its proof chain.</p>
         <p class="lk" id="pl"></p>
       </div>
       <div class="card">
@@ -2020,7 +2020,7 @@ tr.hi-row {{ background: var(--g-bg); font-weight: 600; }}
             <button type="button" class="btn-sm" id="modeEx">PhonEx (Exact)</button>
           </div>
         </div>
-        <p class="hint">15/15 pairwise wave intersections strictly empty (12 + 24 + 8 + 19 + 27 + 25 = 115 signs). N = 5,000 live cluster-preserving Single-Headword shuffles per wave.</p>
+        <p class="hint">15/15 pairwise wave intersections strictly empty (12 + 24 + 8 + 19 + 27 + 25 = 115 signs). N = 5,000 live cluster-preserving Single-Headword shuffles per wave (fair form+meaning clustering across all 14 lexicons).</p>
         <svg id="famChart" class="chart-svg" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg"></svg>
         <div class="tbl-wrap" id="famTableWrap" style="margin-top:8px"></div>
         <div class="grid-3" id="robustCards" style="margin-top:10px"></div>
@@ -2028,7 +2028,7 @@ tr.hi-row {{ background: var(--g-bg); font-weight: 600; }}
 
       <div class="card">
         <h2>14-Lexicon Daughter-Dictionary Sensitivity (Pooled 115 Signs · N = 5,000 Shuffles)</h2>
-        <p class="hint">Testing large daughter dictionaries (12,001-word Campbell Santali, 9,254-word Turner OIA, 5,095-word PDrav 2-Lang, 3,447-word DEDR Tamil) confirms Dravidian dominance is not an artifact of proto-lexicon size.</p>
+        <p class="hint">Testing large daughter dictionaries (11,996-word Campbell Santali, 9,254-word Turner OIA, 5,095-word PDrav 2-Lang, 3,447-word DEDR Tamil) confirms Dravidian dominance is not an artifact of proto-lexicon size.</p>
         <div class="tbl-wrap" id="daughterWrap"></div>
       </div>
 
@@ -2039,13 +2039,13 @@ tr.hi-row {{ background: var(--g-bg); font-weight: 600; }}
       </div>
 
       <div class="card">
-        <h2>4-Tier Old Tamil Sangam &amp; Tamil-Brahmi Epigraphy (52 Attested Compounds · 0 Prakrit)</h2>
+        <h2>4-Tier Old Tamil Sangam &amp; Tamil-Brahmi Epigraphy (50 Attested Compounds · 0 Prakrit)</h2>
         <div class="lg" id="sangamPills"></div>
         <div class="tbl-wrap" id="sangamWrap"></div>
       </div>
 
       <div class="card">
-        <h2>Blind Physical Archaeology (19/32 Wave-5/6 Locks) &amp; 600-Year Stability</h2>
+        <h2>Blind Physical Archaeology (16/29 Non-Circular Wave-5/6 Locks) &amp; 600-Year Stability</h2>
         <div class="grid-3" id="archSummary"></div>
         <h3>Confirmed Wave-5/6 Blind Object &amp; Site Locks (5,000 Stratified Permutations)</h3>
         <div class="tbl-wrap" id="archLocksWrap"></div>
@@ -2147,8 +2147,8 @@ $("themeToggle").addEventListener("click",()=>{{
     {{val:m.token_coverage_pct.toFixed(2)+"% / "+m.unseen_token_pct.toFixed(2)+"%",lbl:"Intact / Unseen Tokens",subv:"Strict 266: "+m.strict266_token_pct.toFixed(2)+"% / "+m.strict266_unseen_pct.toFixed(2)+"%"}},
     {{val:m.faces_100_mapped.toLocaleString()+" / "+m.intact_faces.toLocaleString(),lbl:"100%-Decoded Intact Faces",subv:"Unseen: "+m.unseen_100_mapped+" / 563 ("+m.unseen_100_pct.toFixed(2)+"%)"}},
     {{val:"P = "+fmtP(drav.fisher_p_st),lbl:"6-Wave 115-Sign PhonSt",subv:"PhonEx P = "+fmtP(drav.fisher_p_ex)+" · 6/6 jackknife"}},
-    {{val:m.sangam_compounds+" compounds",lbl:"Sangam / Brahmi Epigraphy",subv:"0 Prakrit · 16 new W5/6 · P=0.0002"}},
-    {{val:m.multiface_100_272+" / 606",lbl:"Whole Multi-Face Objects",subv:EXTRA.audit_summary.audit_rows+" verified claims · "+EXTRA.audit_summary.honest_nulls+" honest nulls"}}
+    {{val:m.sangam_compounds+" compounds",lbl:"Sangam / Brahmi Epigraphy",subv:"0 Prakrit · "+DATA.sangam_compounds.summary.w56_new_words+" new W5/6 · P=0.0002"}},
+    {{val:m.multiface_100_272+" / "+DATA.multiface_stats.intact_multiface_raw,lbl:"Wholly Intact Multi-Face",subv:EXTRA.audit_summary.audit_rows+" verified claims · "+EXTRA.audit_summary.honest_nulls+" honest nulls"}}
   ];
   $("kpiGrid").innerHTML=kpis.map(k=>`<div class="kpi"><div class="val">${{esc(k.val)}}</div><div class="lbl">${{esc(k.lbl)}}</div><div class="subv">${{esc(k.subv)}}</div></div>`).join("");
 }})();
@@ -2313,9 +2313,9 @@ tabBtns.forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
   const bridges=[
     {{
       t:"1. Copper Tablet Bilinguals",
-      badge:"P = "+fmtP(eb.copper_bilinguals.lock_923_elephant_p),
+      badge:"Excl. P = "+fmtP(eb.copper_bilinguals.picsign_exclusivity_p),
       bcls:"ok",
-      body:`${{eb.copper_bilinguals.n_lipi}} Lipi & ${{eb.copper_bilinguals.n_m77}} M77 tablets decode <strong>${{eb.copper_bilinguals.token_pct_227}}%</strong> tokens (131/164 intact faces 100%). <strong>923 *maruppu</strong> locks to elephant obverse <strong>${{eb.copper_bilinguals.lock_923_elephant_lipi}}</strong> (P=${{fmtP(eb.copper_bilinguals.lock_923_elephant_p)}}); 341 stag P=${{fmtP(eb.copper_bilinguals.lock_341_stag_p)}}; 9 picture-face signs 92.3% copper-exclusive (P=${{fmtP(eb.copper_bilinguals.picsign_exclusivity_p)}}); 176/384 swap P=${{fmtP(eb.copper_bilinguals.swap_176_384_out_p)}}.`
+      body:`${{eb.copper_bilinguals.n_lipi}} Lipi & ${{eb.copper_bilinguals.n_m77}} M77 tablets decode <strong>${{eb.copper_bilinguals.token_pct_227}}%</strong> tokens (131/164 intact faces 100%). Independent locks: 9 picture-face signs 92.3% copper-exclusive (P=${{fmtP(eb.copper_bilinguals.picsign_exclusivity_p)}}); 341 stag P=${{fmtP(eb.copper_bilinguals.lock_341_stag_p)}}; 407 plant-vessel P=0.0120; 176/384 out-of-copper swap P=${{fmtP(eb.copper_bilinguals.swap_176_384_out_p)}}. <em>(923 *maruppu ${{eb.copper_bilinguals.lock_923_elephant_lipi}} Lipi elephants is a Key #3A discovery bilingual; 6 M77 positives partnered.)</em>`
     }},
     {{
       t:"2. Meluhha Endemism",
@@ -2448,7 +2448,7 @@ tabBtns.forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
     <span class="pill ok">Tier-1 Frozen: ${{sg.tier1_frozen_words}} (P=${{fmtP(sg.tier1_frozen_p)}})</span>
     <span class="pill ok">Wave-5/6 New: ${{sg.w56_new_words}} (P=${{fmtP(sg.w56_new_p)}})</span>
     <span class="pill ok">Non-Numeral: ${{sg.tier3_non_num_words}} (P=${{fmtP(sg.tier3_non_num_p)}})</span>
-    <span class="pill info">Auto-DEDR: ${{sg.tier4_auto_dedr_words}} (P=${{fmtP(sg.tier4_auto_dedr_p)}})</span>
+    <span class="pill info">Auto DEDR+Wikt: ${{sg.tier4_auto_dedr_words}} (P=${{fmtP(sg.tier4_auto_dedr_p)}})</span>
     <span class="pill ok">Prakrit Loans: ${{sg.prakrit_loan_hits}}</span>`;
   $("sangamWrap").innerHTML=`<table><thead><tr><th>Tamil Compound</th><th>Roots</th><th>Wave</th><th>Lipi</th><th>New</th><th>Pairs</th><th>DEDR</th><th>Gloss</th></tr></thead><tbody>`
     +DATA.sangam_compounds.top_compounds.map(c=>`<tr><td><strong>${{esc(c.word)}}</strong></td><td class="mono">${{esc(c.roots)}}</td><td>${{esc(c.wave)}}</td><td class="mono">${{c.lipi}}</td><td class="mono">${{c.new}}</td><td class="mono">${{esc((c.pairs||[]).join(", "))}}</td><td class="mono">${{esc(c.dedr)}}</td><td>${{esc(c.gloss)}}</td></tr>`).join("")

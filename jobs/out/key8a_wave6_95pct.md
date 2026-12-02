@@ -12,18 +12,18 @@
 ## 2. Wave-6 Visually Verified Strictly Disjoint 7-Family Showdown (`K = 25`)
 
 - **Zero-Circularity Programmatic Barriers:** `0 / 254` overlap with `PRIOR_STRICT` (`PRIOR_11=249` ∪ `K3A_LOANS` ∪ `weight_headers` ∪ `TrackB_pooled` ∪ `{999}`), `0 / 259` overlap with `PRIOR_4D_BLOCKED` (both `verified_clusters_all.csv` & `verified_clusters_pure.csv`), `0` intra-wave graphic twins, `0` duplicate `PhonEx` bridges, `0` EN/DE 4-char stem overlaps, and 100% direct visual verification of all 25 carved-stone / Mahadevan 1977 glyphs (`702` moved to Transparent Operator Derivatives as `*iru-aḷa / *iru-akal`, exact 2-stroke mirror of locked `703`; `697` demoted to `testing_frontier_signs` due to the Lipi `UUU` vs `M276` crossed-diamond crosswalk conflict).
-- **Honest Statistical Interpretation (`N = 5,000`):** Wave-6 is a low-frequency residual tail disjoint wave (`C = 5–15`) that shows a positive Proto-Dravidian direction (`PhonEx = 4/25`, null = `2.23`, `z = +1.24`, `P = 0.17796`, `Bonf-7 = 1.00000`; `PhonSt = 7/25`, null = `5.00`, `z = +1.01`, `P = 0.22496`, `Bonf-7 = 1.00000` — `#1` of 7 primary families vs `0/25` `PhonEx` on `5/6` rival families) while remaining an honest non-significant individual wave (`P = 0.17796`). It preserves the 6-wave (`115`-sign, `df = 12`) combined Proto-Dravidian Fisher proof cleanly without overclaiming (computed formally in M4 `reproduce_all_keys.py`).
+- **Honest Statistical Interpretation (`N = 5,000`):** Wave-6 is a low-frequency residual tail disjoint wave (`C = 5–15`) that shows a positive Proto-Dravidian direction (`PhonEx = 4/25`, null = `2.23`, `z = +1.24`, `P = 0.17796`, `Bonf-7 = 1.00000`; `PhonSt = 7/25`, null = `5.00`, `z = +1.01`, `P = 0.22496`, `Bonf-7 = 1.00000` — `#1` of 7 primary families vs `0/25` `PhonEx` on `6/6` rival families) while remaining an honest non-significant individual wave (`P = 0.17796`). It preserves the 6-wave (`115`-sign, `df = 12`) combined Proto-Dravidian Fisher proof cleanly without overclaiming (computed formally in M4 `reproduce_all_keys.py`).
 - **Bridge Transparency Note:** All `7` firing Wave-6 signs (`064, 111, 136, 285, 411, 776, 792`) were directly visually audited on CISI carved-stone photos / Mahadevan glyphs and checked against full DEDR sense strings (zero regex-substring noise, zero same-domain tautologies, zero duplicate `PhonEx` pairs).
 
 | Family | Group | Etyma | `PhonEx` Obs | Null | `z` | `P` | `Bonf-7` | `PhonSt` Obs | Null | `z` | `P` | `Bonf-7` |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Dravidian** | PRIMARY_7FAM | 3411 | 4/25 | 2.23 | +1.24 | 0.17796 | 1.00000 | 7/25 | 5.00 | +1.01 | 0.22496 | 1.00000 |
-| **Indo-Aryan** | PRIMARY_7FAM | 6338 | 0/25 | 0.09 | -0.29 | 1.00000 | 1.00000 | 1/25 | 0.17 | +2.02 | 0.15237 | 1.00000 |
-| **Munda** | PRIMARY_7FAM | 1417 | 0/25 | 0.01 | -0.11 | 1.00000 | 1.00000 | 0/25 | 0.03 | -0.18 | 1.00000 | 1.00000 |
-| **Sumerian** | PRIMARY_7FAM | 3385 | 1/25 | 1.15 | -0.14 | 0.68746 | 1.00000 | 2/25 | 2.21 | -0.15 | 0.66007 | 1.00000 |
-| **Elamite** | PRIMARY_7FAM | 2437 | 0/25 | 0.00 | -0.07 | 1.00000 | 1.00000 | 0/25 | 0.01 | -0.10 | 1.00000 | 1.00000 |
-| **Akkadian** | PRIMARY_7FAM | 716 | 0/25 | 0.00 | +0.00 | 1.00000 | 1.00000 | 0/25 | 0.00 | +0.00 | 1.00000 | 1.00000 |
-| **Burushaski** | PRIMARY_7FAM | 1743 | 0/25 | 0.01 | -0.07 | 1.00000 | 1.00000 | 0/25 | 0.01 | -0.11 | 1.00000 | 1.00000 |
+| **Indo-Aryan** | PRIMARY_7FAM | 6338 | 0/25 | 0.10 | -0.30 | 1.00000 | 1.00000 | 1/25 | 0.18 | +1.91 | 0.16017 | 1.00000 |
+| **Munda** | PRIMARY_7FAM | 1402 | 0/25 | 0.03 | -0.16 | 1.00000 | 1.00000 | 1/25 | 0.09 | +3.05 | 0.08258 | 0.57808 |
+| **Sumerian** | PRIMARY_7FAM | 3385 | 0/25 | 2.73 | -1.74 | 1.00000 | 1.00000 | 1/25 | 3.44 | -1.43 | 0.97281 | 1.00000 |
+| **Elamite** | PRIMARY_7FAM | 2438 | 0/25 | 0.01 | -0.09 | 1.00000 | 1.00000 | 0/25 | 0.02 | -0.12 | 1.00000 | 1.00000 |
+| **Akkadian** | PRIMARY_7FAM | 716 | 0/25 | 0.03 | -0.17 | 1.00000 | 1.00000 | 0/25 | 0.04 | -0.20 | 1.00000 | 1.00000 |
+| **Burushaski** | PRIMARY_7FAM | 1743 | 0/25 | 0.03 | -0.18 | 1.00000 | 1.00000 | 0/25 | 0.06 | -0.24 | 1.00000 | 1.00000 |
 | **Dravidian_RawPDrav** | AUDIT_RAW | 3256 | 3/25 | 1.75 | +0.95 | 0.25495 | — | 6/25 | 4.05 | +1.07 | 0.20616 | — |
 
 ### Wave-6 Promoted Signs (`7/25` — Strict `PhonEx` / `PhonSt` Gate Only; `0` `Direct`-only Auto-Promotions)

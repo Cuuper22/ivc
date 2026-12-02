@@ -897,9 +897,9 @@ def run_test_8b2(lex272_set, w56_set, lipi_rows, lipi_by_id, f2s, time_objs, r3_
         ("384 *āku/*takaṭu -> Mohenjo-daro Site", dedup_events, lambda o: "384" in o["tok_set"], lambda o: o["site"] == "Mohenjo-daro", lambda o: o["object_kind"], "MD_vs_rest (obj-kind-strat)"),
         ("347-cl *mā -> Seals", dedup_events, lambda o: bool(o["tok_set"] & FAM_MA_347), lambda o: o["object_kind"] == "seals", lambda o: o["site"], "seals_vs_rest (site-strat)"),
         ("243 *katir-mīṉ-vari -> Seals (Hatched Fish)", dedup_events, lambda o: "243" in o["tok_set"], lambda o: o["object_kind"] == "seals", lambda o: o["site"], "seals_vs_rest (site-strat)"),
-        ("824a vs 824b -> Seals vs Harappa Tablets (Exog. Split)", [o for o in dedup_all if ("824a" in o["tok_set"]) ^ ("824b" in o["tok_set"])], lambda o: "824a" in o["tok_set"], lambda o: o["object_kind"] == "seals", lambda o: "ALL", "824a_seals_vs_824b_tablets"),
-        ("824a *kāṇam -> Seals (all-dedup)", dedup_all, lambda o: "824a" in o["tok_set"], lambda o: o["object_kind"] == "seals", lambda o: o["site"], "seals_vs_rest (site-strat, all)"),
-        ("824b *nāl-kāṇam -> Harappa Tablets (all-dedup)", dedup_all, lambda o: "824b" in o["tok_set"], lambda o: o["object_kind"] == "tablets", lambda o: o["site"], "tablets_vs_rest (site-strat, all)"),
+        # NOTE: 824a/824b artifact-class contrasts (seals vs tablets) are intentionally EXCLUDED here
+        # because split_824_corpus.csv assigns 824a vs 824b from artifact class; 824a/824b is validated
+        # independently by CISI photographic epigraphy (M267 vs M284) and distributional syntax (cos=0.9973 vs 0.0000).
         ("095 *āḷ-[BATON] -> Copper Tablets (MD Citadel)", dedup_events, lambda o: "095" in o["tok_set"], lambda o: o["object_kind"] == "copper tablets", lambda o: o["site"], "copper_tablets_vs_rest (site-strat)"),
         ("388/382 *aracu/*āku -> Seals (Royal Pipal)", dedup_events, lambda o: bool(o["tok_set"] & FAM_PIPAL_388), lambda o: o["object_kind"] == "seals", lambda o: o["site"], "seals_vs_rest (site-strat)"),
         ("906 *kaṇṭāḷam -> Tags & Sealings (Pack-Bale)", dedup_all, lambda o: "906" in o["tok_set"], lambda o: o["object_kind"] == "tags and sealings", lambda o: o["site"], "tags_vs_rest (site-strat, all)"),
@@ -1163,19 +1163,13 @@ def run_test_8b3(lex163_set, lex227_set, lex266_set, lex272_set, lex272_meta, w5
 
     objs_all = defaultdict(list)
     objs_intact = defaultdict(list)
+    obj_has_damaged_face = defaultdict(bool)
     for r in r3_rows:
         is_lipi = r["catalogue"] == "Lipi"
         is_unseen = (not is_lipi) and (r["partnered"] == "False")
         if not (is_lipi or is_unseen):
             continue
-        raw_toks = [x.strip() for x in r["signs"].split("-") if x.strip()]
-        dig_toks_raw = [z3(x) for x in raw_toks if x.isdigit() and x != "000"]
-        if not dig_toks_raw:
-            continue
-        has_x = any(not x.isdigit() for x in raw_toks)
         if is_lipi:
-            sp = split824_by_tid.get(r["id"].strip())
-            dig_toks = [sp if (t == "824" and sp) else t for t in dig_toks_raw]
             lm = lipi_by_id.get(r["id"], {})
             orig_obj = r["id"].split(".")[0]
             oid = f"L:{f2s.get(r['id'], orig_obj)}"
@@ -1186,7 +1180,6 @@ def run_test_8b3(lex163_set, lex227_set, lex266_set, lex272_set, lex272_meta, w5
                 cisi = f"Lipi-{orig_obj}"
             findspot = f"{lm.get('area-section', '')}|{lm.get('block-house', '')}|{lm.get('room-grid', '')}"
         else:
-            dig_toks = list(dig_toks_raw)
             mm = mah_meta.get(r["id"], {})
             tnum = mm.get("textnum", r["id"])
             oid = f"M:{tnum}"
@@ -1195,11 +1188,26 @@ def run_test_8b3(lex163_set, lex227_set, lex266_set, lex272_set, lex272_meta, w5
             cisi = f"M-{tnum}"
             findspot = f"{mm.get('locus', '')}|{mm.get('level', '')}"
 
+        is_face_intact = r["intact"] == "True"
+        if not is_face_intact:
+            obj_has_damaged_face[oid] = True
+
+        raw_toks = [x.strip() for x in r["signs"].split("-") if x.strip()]
+        dig_toks_raw = [z3(x) for x in raw_toks if x.isdigit() and x != "000"]
+        if not dig_toks_raw:
+            continue
+        has_x = any(not x.isdigit() for x in raw_toks)
+        if is_lipi:
+            sp = split824_by_tid.get(r["id"].strip())
+            dig_toks = [sp if (t == "824" and sp) else t for t in dig_toks_raw]
+        else:
+            dig_toks = list(dig_toks_raw)
+
         rec = {
             "oid": oid, "id": r["id"], "face_num": fnum, "cisi": cisi,
             "catalogue": r["catalogue"], "site": r["site"], "object_kind": r["object_kind"],
             "lipi_type": ltype, "findspot": findspot,
-            "intact": r["intact"] == "True", "has_x": has_x,
+            "intact": is_face_intact, "has_x": has_x,
             "toks_raw": dig_toks_raw,
             "toks": dig_toks,
             "signs": "-".join(dig_toks),
@@ -1325,10 +1333,13 @@ def run_test_8b3(lex163_set, lex227_set, lex266_set, lex272_set, lex272_meta, w5
             return "Star_Clan_min"
         return "Other"
 
-    # Build multi-face records
+    # Build multi-face records — strictly require ALL known faces of the object to be intact
+    # (never omit damaged faces like H-358's third face 000-740 before assessing whole-object completeness!)
     mf_raw = []
     for oid, flist in sorted(objs_intact.items()):
         if len(flist) < 2:
+            continue
+        if obj_has_damaged_face[oid] or len(flist) != len(objs_all[oid]):
             continue
         flist_s = sorted(flist, key=lambda x: x["face_num"])
         full_sig = "|".join(sorted(x["signs"] for x in flist_s))
@@ -1920,8 +1931,10 @@ def write_report(res_8b1, res_8b2, res_8b3, honest_nulls):
     add(f"   - **Tier 2 (Expanded Attested Wave-5/6 Compounds w/ 1:1 Verified Rivals):** Full `272` signs hits **{t2_272['obs_words']} strictly attested pure-Dravidian headwords** (`{t2_272['obs_pairs']}` pairs, Lipi mass `{t2_272['obs_lipi_mass']}`, unseen New mass `{t2_272['obs_new_mass']}`; `z = {t2_272['perm_words']['z']:+.2f}`, **P_perm_words = {t2_272['perm_words']['p']:.5f}**, **P_perm_mass = {t2_272['perm_lipi_mass']['p']:.5f}**, **P_DEDR_draw = {t2_272['dedr_draw_words']['p']:.5f}**; Lipi+New>=2: **{t2_comb['obs_words']} headwords**, `{t2_comb['obs_pairs']}` pairs). **Strictly isolating Waves 5-6 (`>=1` sign from W5/6, holding all 163 W1-4 signs FIXED):** **{t2_w56['obs_words']} novel Wave-5/6 pure-Dravidian compounds** (`{t2_w56['obs_pairs']}` pairs, Lipi mass `{t2_w56['obs_lipi_mass']}`, **z = {t2_w56['perm_words']['z']:+.2f}**, **P_perm_words = {t2_w56['perm_words']['p']:.5f}**, **P_perm_mass = {t2_w56['perm_lipi_mass']['p']:.5f}**, **P_DEDR_draw = {t2_w56['dedr_draw_words']['p']:.5f}**). Rivals on 272 signs: **MW-Verified IA = {t2_ia['obs_words']}** (Lipi mass `{t2_ia['obs_lipi_mass']}`, `P_w = {t2_ia['perm_words']['p']:.5f}`), **Halloran-Verified Ur III = {t2_su['obs_words']}** (Lipi mass `{t2_su['obs_lipi_mass']}`, `P_w = {t2_su['perm_words']['p']:.5f}`).")
     add(f"   - **Tier 3 (Non-Numeral Lexical-Lexical Only — ALL Numerals Stripped):** Pure Dravidian hits **{t3_dr['obs_words']} lexical-lexical compounds** (`{t3_dr['obs_pairs']}` pairs, Lipi mass **`{t3_dr['obs_lipi_mass']}`**, `z = {t3_dr['perm_words']['z']:+.2f}`, **P_words = {t3_dr['perm_words']['p']:.5f}**, **P_mass = {t3_dr['perm_lipi_mass']['p']:.5f}**) vs **MW-Verified IA = {t3_ia['obs_words']}** (Lipi mass `{t3_ia['obs_lipi_mass']}`, `P_w = {t3_ia['perm_words']['p']:.5f}`, `P_m = {t3_ia['perm_lipi_mass']['p']:.5f}`) and **Halloran Ur III = {t3_su['obs_words']}** (Lipi mass `{t3_su['obs_lipi_mass']}`, `P_w = {t3_su['perm_words']['p']:.5f}`).")
     add(f"   - **Tier 4 (Automated Uncurated Phoneme-Preserving Dictionary Check — Zero Hand-Curation):** Exact phoneme-preserving (consonant-place + vowel-length) on raw `dedr_tamil.tsv` + `tamil_wiktionary.tsv` (`{t4_ex['dictionary_size']:,}` headwords): **{t4_ex['obs_words']} words / {t4_ex['obs_pairs']} pairs**, Lipi mass **`{t4_ex['obs_lipi_mass']}`** (`P_words = {t4_ex['perm_words']['p']:.5f}`, **P_mass = {t4_ex['perm_lipi_mass']['p']:.5f}**); consonant-place phoneme-preserving: **{t4_cp['obs_words']} words / {t4_cp['obs_pairs']} pairs**, Lipi mass **`{t4_cp['obs_lipi_mass']}`** (`P_words = {t4_cp['perm_words']['p']:.5f}`, **P_mass = {t4_cp['perm_lipi_mass']['p']:.5f}**).")
-    add(f"2. **Test 8B-2 (Blind Physical Archaeology of Wave-5 & Wave-6 Locked Signs):** On `n = {res_8b2['corpus_counts']['n_sq_seals']}` deduplicated intact square seals (median `{res_8b2['corpus_counts']['corpus_median_mm2']:.1f} mm²`), the **updated 272-sign Elite vs Subordinate seal-area hierarchy** holds massively (`n={el272['n_elite']}` Elite med **`{el272['elite_median_mm2']} mm²`** vs `n={el272['n_sub']}` Sub med **`{el272['sub_median_mm2']} mm²`**, `Δlog(A)_ls = {el272['diff_resid_log_lensite']:+.4f}`, **P_len = {el272['p_len_5000']:.5f}**, **P_lensite = {el272['p_lensite_5000']:.5f}**). Stratified object/site tests confirm **`{sum(1 for r in res_8b2['object_site_rows'] if r['status'] == 'CONFIRMED')}/{len(res_8b2['object_site_rows'])}`** Wave-5/6 archaeological predictions at `P < 0.05` (incl. `692` Giant Precinct Seals, `585` Harappa Mound AB Citadel, `527/526/525` & `621` & `243` on Seals, `890` Kalibangan, `048/049` Lothal Box Sealings, `167/868` & `468`-cl Harappa Tablets, `422`-cl & `384` & `095` & `905` Copper Tablets, and `824a` Seals vs `824b` Harappa Tablets). Across **600 years (`n = {res_8b2['corpus_counts']['dated_dedup_n']}` dated stones)**, **{res_8b2['w56_stable_ak_count']}/{res_8b2['w56_total_families']} Wave-5/6 families** are chronologically invariant controlling for `site × area × object_kind`.")
-    add(f"3. **Test 8B-3 (Whole-Object Multi-Face Double-Entry Accounting Upgrade under 272 Signs):** Across all **`{cc3['intact_multiface_raw']}` intact multi-face objects** (`Lipi + unseen Mahadevan`), 100%-every-face decoding rises cleanly from **`{cc3['decoded_100pct_multiface_163_raw']}/606` (50.33%)** at 163 signs → **`{cc3['decoded_100pct_multiface_227_raw']}/606` (62.38%)** at 227 signs → **`{cc3['decoded_100pct_multiface_266_strict_raw']}/606` (70.30%)** at 266 strict signs → **`{cc3['decoded_100pct_multiface_272_raw']}/606` (71.62%)** at 272 full signs! Double-entry `[WHO/OFFICE] || [MEASURE/RATION]` complementarity holds at **`{c3a['obs_complementary']}/{c3a['n_objects']}` ({c3a['obs_complementary_pct']}%)** (**P_poolpair = {c3a['p_poolpair_5000']:.5f}**, **P_repair = {c3a['p_repair_5000']:.5f}**), and **Recipient Rank → Partner Contract Type** stratifies strongly (`n = {c3c['n_rank_partner_class']}`, `χ² = {c3c['chi2_rank_partner_class']:.2f}`, **P = {c3c['p_rank_partner_class_5000']:.5f}**).")
+    add(f"2. **Test 8B-2 (Blind Physical Archaeology of Wave-5 & Wave-6 Locked Signs):** On `n = {res_8b2['corpus_counts']['n_sq_seals']}` deduplicated intact square seals (median `{res_8b2['corpus_counts']['corpus_median_mm2']:.1f} mm²`), the **updated 272-sign Elite vs Subordinate seal-area hierarchy** holds massively (`n={el272['n_elite']}` Elite med **`{el272['elite_median_mm2']} mm²`** vs `n={el272['n_sub']}` Sub med **`{el272['sub_median_mm2']} mm²`**, `Δlog(A)_ls = {el272['diff_resid_log_lensite']:+.4f}`, **P_len = {el272['p_len_5000']:.5f}**, **P_lensite = {el272['p_lensite_5000']:.5f}**). Stratified non-circular object/site tests confirm **`{sum(1 for r in res_8b2['object_site_rows'] if r['status'] == 'CONFIRMED')}/{len(res_8b2['object_site_rows'])}`** Wave-5/6 archaeological predictions at `P < 0.05` (incl. `692` Giant Precinct Seals, `585` Harappa Mound AB Citadel, `527/526/525` & `621` & `243` on Seals, `890` Kalibangan, `048/049` Lothal Box Sealings, `167/868` & `468`-cl Harappa Tablets, `422`-cl & `384` & `095` & `905` Copper Tablets; circular `824a/824b` artifact-class tests are excluded because `824a/b` was split by artifact class and is instead validated independently by CISI photographic epigraphy and distributional syntax). Across **600 years (`n = {res_8b2['corpus_counts']['dated_dedup_n']}` dated stones)**, **{res_8b2['w56_stable_ak_count']}/{res_8b2['w56_total_families']} Wave-5/6 families** are chronologically invariant controlling for `site × area × object_kind`.")
+    prog = cc3["progression"]
+    n_mf_raw = cc3["intact_multiface_raw"]
+    add(f"3. **Test 8B-3 (Whole-Object Multi-Face Double-Entry Accounting Upgrade under 272 Signs):** Across all **`{n_mf_raw}` wholly intact multi-face objects** (`Lipi + unseen Mahadevan`, requiring EVERY known face intact), 100%-every-face decoding rises cleanly from **`{prog['163_signs']['raw']}/{n_mf_raw}` ({prog['163_signs']['pct']:.2f}%)** at 163 signs → **`{prog['227_signs']['raw']}/{n_mf_raw}` ({prog['227_signs']['pct']:.2f}%)** at 227 signs → **`{prog['266_strict']['raw']}/{n_mf_raw}` ({prog['266_strict']['pct']:.2f}%)** at 266 strict signs → **`{prog['272_full']['raw']}/{n_mf_raw}` ({prog['272_full']['pct']:.2f}%)** at 272 full signs! Double-entry `[WHO/OFFICE] || [MEASURE/RATION]` complementarity holds at **`{c3a['obs_complementary']}/{c3a['n_objects']}` ({c3a['obs_complementary_pct']}%)** (**P_poolpair = {c3a['p_poolpair_5000']:.5f}**, **P_repair = {c3a['p_repair_5000']:.5f}**), and **Recipient Rank → Partner Contract Type** stratifies strongly (`n = {c3c['n_rank_partner_class']}`, `χ² = {c3c['chi2_rank_partner_class']:.2f}`, **P = {c3c['p_rank_partner_class_5000']:.5f}**).")
     add("")
 
     # Section 1: Test 8B-1
@@ -1934,15 +1947,16 @@ def write_report(res_8b1, res_8b2, res_8b3, honest_nulls):
     t2 = res_8b1["tier2_expanded_attested_w56"]
     t3 = res_8b1["tier3_non_numeral_lexical_only"]
     t4 = res_8b1["tier4_automated_dedr_tamil_dict"]
+    n_t2_pure = res_8b1.get("lexicon_counts", {}).get("tier2_expanded_pure_dravidian", 212)
     rows_t1 = [
         ("T1 Frozen-170 — 227 Full (Lipi>=2)", t1["key7a_227_full_lipi_ge2"]),
         ("T1 Frozen-170 — 272 Full (Lipi>=2)", t1["key8a_272_full_lipi_ge2"]),
         ("T1 Frozen-170 — 272 W5/6 >=1 (Lipi>=2)", t1["key8a_272_w56_ge1_lipi_ge2"]),
         ("T1 Frozen-170 — Rival MW-IA 272", t1["rival_ia_272"]),
         ("T1 Frozen-170 — Rival Halloran-SUM 272", t1["rival_sumerian_272"]),
-        ("**T2 Expanded (220 Pure) — 227 Full (Lipi>=2)**", t2["key7a_227_full_lipi_ge2"]),
-        ("**T2 Expanded (220 Pure) — 272 Full (Lipi>=2)**", t2["key8a_272_full_lipi_ge2"]),
-        ("**T2 Expanded (220 Pure) — 272 Full (Comb>=2)**", t2["key8a_272_full_comb_ge2"]),
+        (f"**T2 Expanded ({n_t2_pure} Pure) — 227 Full (Lipi>=2)**", t2["key7a_227_full_lipi_ge2"]),
+        (f"**T2 Expanded ({n_t2_pure} Pure) — 272 Full (Lipi>=2)**", t2["key8a_272_full_lipi_ge2"]),
+        (f"**T2 Expanded ({n_t2_pure} Pure) — 272 Full (Comb>=2)**", t2["key8a_272_full_comb_ge2"]),
         ("**T2 Expanded — 272 W5/6 >=1 (W1-4 Fixed)**", t2["key8a_272_w56_ge1_lipi_ge2"]),
         ("T2 Expanded — 272 W5/6 BOTH (W1-4 Fixed)", t2["key8a_272_w56_both_lipi_ge2"]),
         ("T2 Expanded — Rival MW-IA 272", t2["rival_ia_272"]),
@@ -1951,11 +1965,13 @@ def write_report(res_8b1, res_8b2, res_8b3, honest_nulls):
         ("T3 Non-Numeral Lex-Only — Pure Drav 272 (Frozen170)", t3["key8a_272_frozen170"]),
         ("T3 Non-Numeral Lex-Only — Rival MW-IA 272", t3["rival_ia_272_lexonly"]),
         ("T3 Non-Numeral Lex-Only — Rival Halloran-SUM 272", t3["rival_sumerian_272_lexonly"]),
-        ("T4 Uncurated Dict (Exact Phoneme) — 227", t4["key7a_227_exact_phoneme"]),
-        ("T4 Uncurated Dict (Exact Phoneme) — 272", t4["key8a_272_exact_phoneme"]),
-        ("T4 Uncurated Dict (Consonant-Place) — 272", t4["key8a_272_consonant_place"]),
-        ("T4 Uncurated Dict (Exact Phoneme Lex-Only) — 272", t4["key8a_272_exact_phoneme_lexonly"]),
+        ("T4 Uncurated DEDR+Wikt (Exact Phoneme) — 227", t4["key7a_227_exact_phoneme"]),
+        ("T4 Uncurated DEDR+Wikt (Exact Phoneme) — 272", t4["key8a_272_exact_phoneme"]),
+        ("T4 Uncurated DEDR+Wikt (Consonant-Place) — 272", t4["key8a_272_consonant_place"]),
+        ("T4 Uncurated DEDR+Wikt (Exact Phoneme Lex-Only) — 272", t4["key8a_272_exact_phoneme_lexonly"]),
     ]
+    if "key8a_272_exact_phoneme_dedr_only" in t4:
+        rows_t1.append(("T4 Uncurated DEDR-Only (Exact Phoneme) — 272", t4["key8a_272_exact_phoneme_dedr_only"]))
     for lbl, rc in rows_t1:
         dp = f"{rc['dedr_draw_words']['p']:.5f}" if "dedr_draw_words" in rc else "—"
         add(
@@ -2017,12 +2033,11 @@ def write_report(res_8b1, res_8b2, res_8b3, honest_nulls):
     add("---")
     add("## 3. Test 8B-3 — Whole-Object Multi-Face Double-Entry Accounting Upgrade (272 Signs)")
     add("")
-    add("| Lexicon Stage | 100%-Every-Face Intact Objects (`/606`) | Share (%) | Batch-Deduplicated (`/558`) |")
+    add(f"| Lexicon Stage | 100%-Every-Face Wholly Intact Objects (`/{n_mf_raw}`) | Share (%) | Batch-Deduplicated (`/{cc3['intact_multiface_batch_dedup']}`) |")
     add("|---|---:|---:|---:|")
-    prog = cc3["progression"]
     for lbl, pk in [("Key #6A (163 signs)", "163_signs"), ("Key #7A (227 signs)", "227_signs"), ("Key #8A Strict Phonetic (266 signs)", "266_strict"), ("**Key #8A Full Locked (272 signs)**", "272_full")]:
         pv = prog[pk]
-        add(f"| {lbl} | **{pv['raw']} / 606** | **{pv['pct']:.2f}%** | {pv['dedup']} / {cc3['intact_multiface_batch_dedup']} |")
+        add(f"| {lbl} | **{pv['raw']} / {n_mf_raw}** | **{pv['pct']:.2f}%** | {pv['dedup']} / {cc3['intact_multiface_batch_dedup']} |")
     add("")
     b3 = res_8b3["test_8b3b_comm_to_measure"]
     r3 = res_8b3["test_8b3c_rank_to_contract_and_ration"]

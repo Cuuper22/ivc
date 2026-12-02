@@ -2267,13 +2267,12 @@ class E2EVerifier:
             else:
                 self.record("T2_SANGAM_4TIERS", 2, "sangam_m3_nulls", "FAIL", f"Missing or empty Sangam tier(s): {missing_tiers}.")
 
-        # 3. Multi-face denominator 606 & decoded >= 378 (path-aware, never grabbing 163-sign baseline!)
+        # 3. Multi-face denominator 592 (strictly requiring ALL known faces intact, excl. H-358 & 000-only damaged faces) & decoded >= 368
         mf_data, mf_err = load_json(mf_p)
         mf_src = mf_data if isinstance(mf_data, dict) else (b_data if isinstance(b_data, dict) else None)
         if mf_src is None:
             self.record("T2_MULTIFACE_COUNTS", 2, "sangam_m3_nulls", "FAIL", f"Cannot load test8b3_multiface_key8.json ({mf_err}).")
         else:
-            # Determine locked_signs hint from lexicon if available
             locked_hint: int | None = None
             lex8_p = self.root / "work_data/key8a/master_lexicon_after_key8a.csv"
             if lex8_p.is_file():
@@ -2282,13 +2281,13 @@ class E2EVerifier:
                     locked_hint = len(lr)
             denom = self._find_int_field(mf_src, ("intact_multiface_raw", "intact_multiface_total", "intact_multiface"))
             dec = self._select_key8_multiface_int(mf_src, locked_signs=locked_hint)
-            if denom == 606 and dec is not None and dec >= 378:
+            if denom == 592 and dec is not None and dec >= 368:
                 self.record(
                     "T2_MULTIFACE_COUNTS",
                     2,
                     "sangam_m3_nulls",
                     "PASS",
-                    f"Multi-face accounting verified: {dec} / {denom} intact multi-face objects decoded 100% (>= 378).",
+                    f"Wholly-intact multi-face accounting verified: {dec} / {denom} objects decoded 100% (>= 368, all faces intact).",
                     {"decoded": dec, "intact_total": denom},
                 )
             else:
@@ -2297,8 +2296,51 @@ class E2EVerifier:
                     2,
                     "sangam_m3_nulls",
                     "FAIL",
-                    f"Multi-face count check failed: decoded={dec} (need >= 378), intact_total={denom} (need 606).",
+                    f"Multi-face count check failed: decoded={dec} (need >= 368), intact_total={denom} (need 592).",
                 )
+
+        # 3b. Audit remediation invariants (fair rival eligibility, VL sensitivity, non-circular 824/923, DEDR 201 exclusion, H-358 exclusion)
+        rem_errs: list[str] = []
+        c6_rem, _ = load_json(self.root / "work_data/key8c/combined_6wave_meta_stats.json")
+        if isinstance(c6_rem, dict):
+            elig = c6_rem.get("lexicon_eligible_homophone_pairs", {})
+            if not elig:
+                rem_errs.append("Missing lexicon_eligible_homophone_pairs in combined_6wave_meta_stats.json")
+            else:
+                for fn, ed in elig.items():
+                    if ed.get("phon_exact_eligible_pairs", 0) <= 0 or ed.get("phon_stem_eligible_pairs", 0) <= 0:
+                        rem_errs.append(f"Zero eligible homophone pairs in {fn}: {ed}")
+            vls = c6_rem.get("vowel_length_preserved_sensitivity", {})
+            if not vls or not vls.get("jackknife_6drops", {}).get("phon_exact", {}).get("all_6_drops_pass_bonf7"):
+                rem_errs.append("Missing or failing vowel_length_preserved_sensitivity jackknife check")
+        arch_d, _ = load_json(self.root / "work_data/key8b/test8b2_wave56_archaeology.json")
+        if isinstance(arch_d, dict):
+            circ_824 = [r["prediction"] for r in arch_d.get("object_site_rows", []) if "824a" in r.get("prediction", "") or "824b" in r.get("prediction", "")]
+            if circ_824:
+                rem_errs.append(f"Circular 824a/b artifact-class tests still present in test8b2: {circ_824}")
+        d_rem, _ = load_json(k8d_p)
+        if isinstance(d_rem, dict):
+            l2_rem = d_rem.get("copper_bilinguals", {}).get("test6b_bilingual_locks", {}).get("lock2_923_elephant", {})
+            if not l2_rem.get("reuses_key3a_discovery_evidence"):
+                rem_errs.append("lock2_923_elephant missing reuses_key3a_discovery_evidence=True disclosure")
+            if l2_rem.get("m77_wholly_unpartnered_table") != [[0, 0], [1, 24]]:
+                rem_errs.append(f"Unexpected M77 unpartnered table: {l2_rem.get('m77_wholly_unpartnered_table')}")
+        if isinstance(s_data, dict):
+            t2_ws = s_data.get("tier2_expanded_attested_w56", {}).get("key8a_272_full_lipi_ge2", {}).get("matched_words", [])
+            bad_w = [w for w in t2_ws if "aracu" in w or w == "kuṭikkuṭai"]
+            if bad_w:
+                rem_errs.append(f"DEDR 201 or unattested kuṭikkuṭai still present in pure_dravidian matches: {bad_w}")
+            if "key8a_272_exact_phoneme_dedr_only" not in s_data.get("tier4_automated_dedr_tamil_dict", {}):
+                rem_errs.append("Missing Tier 4 DEDR-only sensitivity breakdown")
+        mf_csv_p = self.root / "work_data/key8b/multiface_key8_records.csv"
+        if mf_csv_p.is_file():
+            _, mf_rows, _ = load_csv(mf_csv_p)
+            if any(r.get("cisi") == "H-358" for r in mf_rows):
+                rem_errs.append("Partially damaged H-358 still present in multiface_key8_records.csv")
+        if not rem_errs:
+            self.record("T2_AUDIT_REMEDIATION_INVARIANTS", 2, "sangam_m3_nulls", "PASS", "All 5 audit remediation invariants verified programmatically.")
+        else:
+            self.record("T2_AUDIT_REMEDIATION_INVARIANTS", 2, "sangam_m3_nulls", "FAIL", "; ".join(rem_errs))
 
         # 4. M3 External Locks: all 5 sub-tests present, non-empty numeric, and scoped 341/38 checks
         d_data, d_err = load_json(k8d_p)
@@ -2717,6 +2759,7 @@ class E2EVerifier:
         multiface_100 = self._select_key8_multiface_int(mf_src, locked_signs=locked_signs)
         if multiface_100 is None and isinstance(k8b, dict) and k8b is not mf_src:
             multiface_100 = self._select_key8_multiface_int(k8b, locked_signs=locked_signs)
+        multiface_denom = self._find_int_field(mf_src, ("intact_multiface_raw", "intact_multiface_total", "intact_multiface")) or 592
 
         metrics = {
             "locked_signs": locked_signs,
@@ -2728,6 +2771,7 @@ class E2EVerifier:
             "p_6wave_phonex": p_phonex,
             "sangam_compounds": sangam_compounds,
             "multiface_100": multiface_100,
+            "multiface_denom": multiface_denom,
             "dholavira_locked": dhol_primary,
             "dholavira_allowed_counts": dhol_allowed,
         }
@@ -2984,11 +3028,12 @@ class E2EVerifier:
                     window=80,
                 ):
                     miss.append(f"sangam_compounds={canon['sangam_compounds']}")
+                mf_den = canon["multiface_denom"]
                 if canon["multiface_100"] is not None and not (
-                    doc_has_ratio(full_norm, canon["multiface_100"], 606)
-                    or doc_has_int_near(full_norm, canon["multiface_100"], r"(?:multi-?face|whole-?object|606)", window=60)
+                    doc_has_ratio(full_norm, canon["multiface_100"], mf_den)
+                    or doc_has_int_near(full_norm, canon["multiface_100"], rf"(?:multi-?face|whole-?object|{mf_den})", window=60)
                 ):
-                    miss.append(f"multiface_100={canon['multiface_100']}/606")
+                    miss.append(f"multiface_100={canon['multiface_100']}/{mf_den}")
                 if not any(
                     doc_has_ratio_near(full_norm, cnt, 10, r"(?:dholavira|signboard|144\.1|north\s+gate)", window=120)
                     for cnt in canon["dholavira_allowed_counts"]

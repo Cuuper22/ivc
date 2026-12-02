@@ -809,14 +809,14 @@ WAVE56_PURE_DRAVIDIAN_ADDITIONS = [
     ("TAM183", "paḷḷivari", "admin_title", "pure_dravidian", "4018+5266", "paḷḷi+vari", "hamlet/temple revenue levy", "Chola inscriptions (SII)"),
     ("TAM184", "paḷḷikkūṭam", "house_clan", "pure_dravidian", "4018+1882", "paḷḷi+kūṭu", "assembly-hall / school enclosure", "U. Madras Tamil Lexicon (paḷḷikkūṭam)"),
     ("TAM185", "ēḻpaḷḷi", "house_clan", "pure_dravidian", "910+4018", "ēḻ+paḷḷi", "seven hamlets / seven-shrine district", "Classical Tamil toponymy (cf. SII Eḻupaḷḷi)"),
-    # --- *aracu (388/382: royal / pipal-king emblem, DEDR 201/202) ---
-    ("TAM186", "aracukuṭi", "house_clan", "pure_dravidian", "201+1655", "aracu+kuṭi", "royal household / crown-tenant family", "U. Madras Tamil Lexicon (aracu+kuṭi); Chola SII"),
-    ("TAM187", "kuṭiyaracu", "admin_title", "pure_dravidian", "1655+201", "kuṭi+aracu", "civic/householders' rule", "U. Madras Tamil Lexicon; Tamil Wiktionary"),
-    ("TAM188", "aracunāṭu", "admin_title", "pure_dravidian", "201+3638", "aracu+nāṭu", "royal province / crown district", "Chola inscriptions (SII)"),
-    ("TAM189", "aracuvēḷ", "admin_title", "pure_dravidian", "201+5545", "aracu+vēḷ", "royal chieftain / sovereign lord", "Sangam royal title compounds (aracu+vēḷ)"),
-    ("TAM190", "aracukkōl", "admin_title", "pure_dravidian", "201+2237", "aracu+kōl", "royal sceptre / standard crown gauge", "U. Madras Tamil Lexicon (aracukkōl)"),
-    ("TAM191", "aracukāval", "admin_title", "pure_dravidian", "201+1416", "aracu+kā", "royal guard / crown protection", "Chola SII (aracu-kāval)"),
-    ("TAM192", "aracuvari", "admin_title", "pure_dravidian", "201+5266", "aracu+vari", "royal tax / crown assessment", "Chola inscriptions (SII)"),
+    # --- *aracu (388/382: DEDR 201 < IA rājan-; reclassified as ia_naturalized_loan, excluded from pure_dravidian) ---
+    ("TAM186", "aracukuṭi", "house_clan", "ia_naturalized_loan", "201+1655", "aracu+kuṭi", "royal household / crown-tenant family", "U. Madras Tamil Lexicon (aracu+kuṭi); Chola SII [DEDR 201 < IA rājan-]"),
+    ("TAM187", "kuṭiyaracu", "admin_title", "ia_naturalized_loan", "1655+201", "kuṭi+aracu", "civic/householders' rule", "U. Madras Tamil Lexicon; Tamil Wiktionary [DEDR 201 < IA rājan-]"),
+    ("TAM188", "aracunāṭu", "admin_title", "ia_naturalized_loan", "201+3638", "aracu+nāṭu", "royal province / crown district", "Chola inscriptions (SII) [DEDR 201 < IA rājan-]"),
+    ("TAM189", "aracuvēḷ", "admin_title", "ia_naturalized_loan", "201+5545", "aracu+vēḷ", "royal chieftain / sovereign lord", "Sangam royal title compounds (aracu+vēḷ) [DEDR 201 < IA rājan-]"),
+    ("TAM190", "aracukkōl", "admin_title", "ia_naturalized_loan", "201+2237", "aracu+kōl", "royal sceptre / standard crown gauge", "U. Madras Tamil Lexicon (aracukkōl) [DEDR 201 < IA rājan-]"),
+    ("TAM191", "aracukāval", "admin_title", "ia_naturalized_loan", "201+1416", "aracu+kā", "royal guard / crown protection", "Chola SII (aracu-kāval) [DEDR 201 < IA rājan-]"),
+    ("TAM192", "aracuvari", "admin_title", "ia_naturalized_loan", "201+5266", "aracu+vari", "royal tax / crown assessment", "Chola inscriptions (SII) [DEDR 201 < IA rājan-]"),
     # --- *aṟai / *paṭi (621: chamber / treasury / sill-measure, DEDR 322 / 3849) ---
     ("TAM193", "kuṭippaṭi", "metrology", "pure_dravidian", "1655+3849", "kuṭi+paṭi", "household allowance / family ration scale", "Chola inscriptions (SII); U. Madras Tamil Lexicon"),
     ("TAM194", "kuṭiyaṟai", "house_clan", "pure_dravidian", "1655+322", "kuṭi+aṟai", "household chamber / family room", "U. Madras Tamil Lexicon (kuṭi+aṟai)"),
@@ -847,7 +847,7 @@ WAVE56_PURE_DRAVIDIAN_ADDITIONS = [
     ("TAM216", "kaṭavuḷ", "admin_title", "pure_dravidian", "1109+698", "kaṭa+uḷ", "transcendent lord / inner passage-deity", "Sangam; DEDR 1109 (kaṭavuḷ)"),
     ("TAM217", "kaṭamvari", "admin_title", "pure_dravidian", "1113+5266", "kaṭam+vari", "tax-obligation / revenue duty", "Chola SII (kaṭamai/kaṭam + vari)"),
     ("TAM218", "taṇṭukkaṭam", "admin_title", "pure_dravidian", "3054+1113", "taṇṭu+kaṭam", "collected revenue duty / levy obligation", "Chola SII (taṇṭu + kaṭam)"),
-    ("TAM219", "kuṭikkuṭai", "admin_title", "pure_dravidian", "1655+1663", "kuṭi+kuṭai", "shelter/canopy of the subjects/households", "Tirukkuṟaḷ 389; Sangam (kuṭi+kuṭai)"),
+    ("TAM219", "kuṭikkuṭai", "admin_title", "unattested_removed", "1655+1663", "kuṭi+kuṭai", "excluded: Tirukkuṟaḷ 389 has kavikai, not kuṭikkuṭai", "Removed during citation audit (unattested compound)"),
     ("TAM220", "kuṭimaccu", "house_clan", "pure_dravidian", "1655+4631", "kuṭi+maccu", "upper-storey house / terraced dwelling", "U. Madras Tamil Lexicon (maccu; DEDR 1655+4631)"),
     ("TAM221", "toṭṭikkuṭi", "house_clan", "pure_dravidian", "3485+1655", "toṭṭi+kuṭi", "cattle-yard/enclosure household", "U. Madras Tamil Lexicon; DEDR 3485+1655"),
     ("TAM222", "mālaikkuṭi", "house_clan", "pure_dravidian", "4827+1655", "mālai+kuṭi", "garland-makers' / hill-lineage household", "Chola SII; DEDR 4827+1655"),
@@ -1617,8 +1617,9 @@ def main():
                 t1_sum.append(e)
                 seen_sum.add(k1)
 
-    # Tier-2 expanded lexicons (+50 Pure Dravidian, +MW-verified IA, +Halloran-verified Ur III)
-    t2_pure = frozen_170_pure + WAVE56_PURE_DRAVIDIAN_ADDITIONS
+    # Tier-2 expanded lexicons (strictly pure_dravidian only — excluding DEDR 201 < IA rājan- and removed TAM219!)
+    w56_pure_only = [e for e in WAVE56_PURE_DRAVIDIAN_ADDITIONS if e[3] == "pure_dravidian"]
+    t2_pure = frozen_170_pure + w56_pure_only
     t2_ia = list(t1_ia)
     for e in RIVAL_IA_CANDIDATES:
         num = int(e[0][2:])
@@ -1788,9 +1789,11 @@ def main():
 
     # -------------------------------------------------------------------------
     # TIER 4: AUTOMATED UNCURATED PHONEME-PRESERVING DICTIONARY CHECK
+    # (DEDR Tamil + Tamil Wiktionary combined AND DEDR Tamil-only sensitivity!)
     # -------------------------------------------------------------------------
     print("\n--- TIER 4: AUTOMATED UNCURATED PHONEME-PRESERVING DICTIONARY CHECK ---")
     dict_strict: dict[str, tuple[str, str, str]] = {}
+    dict_strict_dedr_only: dict[str, tuple[str, str, str]] = {}
     dict_cplace: dict[str, tuple[str, str, str]] = {}
     for src_tag, pth in [("DEDR", DEDR_TAMIL_PATH), ("WIKT", WIKT_TAMIL_PATH)]:
         with pth.open(encoding="utf-8") as f:
@@ -1805,20 +1808,23 @@ def main():
                 kc = phon_preserve_norm(hw, keep_vowel_len=False)
                 if len(ks) >= 5 and ks not in dict_strict:
                     dict_strict[ks] = (src_id, hw, gloss)
+                if src_tag == "DEDR" and len(ks) >= 5 and ks not in dict_strict_dedr_only:
+                    dict_strict_dedr_only[ks] = (src_id, hw, gloss)
                 if len(kc) >= 5 and kc not in dict_cplace:
                     dict_cplace[kc] = (src_id, hw, gloss)
 
     diac_nmap_227 = {k: NUMS_DIAC_272[k] for k in NUMS_DRAV_227}
     diac_nmap_272 = {k: NUMS_DIAC_272[k] for k in NUMS_DRAV_272}
 
-    t4_227_strict = run_tier4_automated("t4_227_uncurated_exact_phoneme", diac_227, diac_nmap_227, fam_227, c227_full, bg227_lipi, bg227_new, dict_strict, True, rng)
-    t4_272_strict = run_tier4_automated("t4_272_uncurated_exact_phoneme", diac_272, diac_nmap_272, fam_272, c272_full, bg272_lipi, bg272_new, dict_strict, True, rng)
-    t4_272_cplace = run_tier4_automated("t4_272_uncurated_consonant_place", diac_272, diac_nmap_272, fam_272, c272_full, bg272_lipi, bg272_new, dict_cplace, False, rng)
-    t4_272_lexonly_strict = run_tier4_automated("t4_272_uncurated_exact_phoneme_lexonly", diac_272, {}, fam_272, c272_lexonly, bg272_lipi, bg272_new, dict_strict, True, rng)
+    t4_227_strict = run_tier4_automated("t4_227_uncurated_exact_phoneme_dedr_wikt", diac_227, diac_nmap_227, fam_227, c227_full, bg227_lipi, bg227_new, dict_strict, True, rng)
+    t4_272_strict = run_tier4_automated("t4_272_uncurated_exact_phoneme_dedr_wikt", diac_272, diac_nmap_272, fam_272, c272_full, bg272_lipi, bg272_new, dict_strict, True, rng)
+    t4_272_cplace = run_tier4_automated("t4_272_uncurated_consonant_place_dedr_wikt", diac_272, diac_nmap_272, fam_272, c272_full, bg272_lipi, bg272_new, dict_cplace, False, rng)
+    t4_272_lexonly_strict = run_tier4_automated("t4_272_uncurated_exact_phoneme_lexonly_dedr_wikt", diac_272, {}, fam_272, c272_lexonly, bg272_lipi, bg272_new, dict_strict, True, rng)
+    t4_272_strict_dedr_only = run_tier4_automated("t4_272_uncurated_exact_phoneme_dedr_only", diac_272, diac_nmap_272, fam_272, c272_full, bg272_lipi, bg272_new, dict_strict_dedr_only, True, rng)
 
-    for res4 in (t4_227_strict, t4_272_strict, t4_272_cplace, t4_272_lexonly_strict):
+    for res4 in (t4_227_strict, t4_272_strict, t4_272_cplace, t4_272_lexonly_strict, t4_272_strict_dedr_only):
         print(
-            f"  [{res4['label']:38s}] words={res4['obs_words']:2d} pairs={res4['obs_pairs']:2d} "
+            f"  [{res4['label']:46s}] words={res4['obs_words']:2d} pairs={res4['obs_pairs']:2d} "
             f"lipi={res4['obs_lipi_mass']:3d} (null_w={res4['perm_words']['mean']:.2f}, z={res4['perm_words']['z']:+.2f}, "
             f"P_w={res4['perm_words']['p']:.5f}, P_m={res4['perm_lipi_mass']['p']:.5f})"
         )
@@ -1901,6 +1907,8 @@ def main():
             "tier2_mw_rival_ia": len(t2_ia),
             "tier2_halloran_rival_sumerian": len(t2_sum),
             "tier4_uncurated_strict_phoneme_dict": len(dict_strict),
+            "tier4_uncurated_strict_phoneme_source": "DEDR Tamil + Tamil Wiktionary",
+            "tier4_uncurated_dedr_only_dict": len(dict_strict_dedr_only),
             "tier4_uncurated_cplace_dict": len(dict_cplace),
         },
         "headline_attested_compounds": t2_272_full["obs_words"],
@@ -1955,10 +1963,12 @@ def main():
             "rival_sumerian_272_lexonly": t3_sum_272_t2,
         },
         "tier4_automated_dedr_tamil_dict": {
+            "source_description": "Combined uncurated DEDR Tamil + Tamil Wiktionary (14,206 keys), plus DEDR-only sensitivity (7,659 keys)",
             "key7a_227_exact_phoneme": t4_227_strict,
             "key8a_272_exact_phoneme": t4_272_strict,
             "key8a_272_consonant_place": t4_272_cplace,
             "key8a_272_exact_phoneme_lexonly": t4_272_lexonly_strict,
+            "key8a_272_exact_phoneme_dedr_only": t4_272_strict_dedr_only,
         },
     }
 

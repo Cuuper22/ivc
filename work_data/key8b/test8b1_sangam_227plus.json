@@ -18,14 +18,16 @@
     "tier1_quarantined_prakrit_loans": 30,
     "tier1_mw_rival_ia": 107,
     "tier1_halloran_rival_sumerian": 86,
-    "tier2_expanded_pure_dravidian": 220,
+    "tier2_expanded_pure_dravidian": 212,
     "tier2_mw_rival_ia": 140,
     "tier2_halloran_rival_sumerian": 114,
     "tier4_uncurated_strict_phoneme_dict": 14206,
+    "tier4_uncurated_strict_phoneme_source": "DEDR Tamil + Tamil Wiktionary",
+    "tier4_uncurated_dedr_only_dict": 7659,
     "tier4_uncurated_cplace_dict": 13695
   },
-  "headline_attested_compounds": 52,
-  "headline_attested_compounds_comb": 54,
+  "headline_attested_compounds": 50,
+  "headline_attested_compounds_comb": 52,
   "prakrit_loan_control": {
     "words": 0,
     "pairs": 0,
@@ -737,15 +739,15 @@
         "p": 0.0002
       },
       "dedr_draw_words": {
-        "mean": 1.6138,
-        "std": 1.7107,
-        "z": 25.9465,
+        "mean": 1.6096,
+        "std": 1.7066,
+        "z": 26.0106,
         "p": 0.0002
       },
       "dedr_draw_lipi_mass": {
-        "mean": 31.5574,
-        "std": 61.9156,
-        "z": 17.7571,
+        "mean": 31.5102,
+        "std": 61.8166,
+        "z": 17.7863,
         "p": 0.0002
       }
     },
@@ -792,15 +794,15 @@
         "p": 0.0042
       },
       "dedr_draw_words": {
-        "mean": 0.4124,
-        "std": 0.7233,
-        "z": 11.872,
+        "mean": 0.4068,
+        "std": 0.7202,
+        "z": 11.9325,
         "p": 0.0002
       },
       "dedr_draw_lipi_mass": {
-        "mean": 4.466,
-        "std": 8.7265,
-        "z": 17.8232,
+        "mean": 4.3326,
+        "std": 8.5555,
+        "z": 18.1949,
         "p": 0.0002
       }
     },
@@ -854,13 +856,11 @@
     "key8a_272_full_lipi_ge2": {
       "cut": "t2_272_full_lipi_ge2",
       "n_bigrams_tested": 1004,
-      "obs_words": 52,
-      "obs_pairs": 90,
-      "obs_lipi_mass": 1202,
-      "obs_new_mass": 186,
+      "obs_words": 50,
+      "obs_pairs": 87,
+      "obs_lipi_mass": 1178,
+      "obs_new_mass": 180,
       "obs_word_list": [
-        "aracukuṭi",
-        "aracuvēḷ",
         "aṟumīṉ",
         "aṭikkuṭi",
         "irukalam",
@@ -877,7 +877,7 @@
         "kaṭṭukkuṭi",
         "kaṭṭumūṭai",
         "koṭikkaṭṭu",
-        "kuṭikkuṭai",
+        "kuṭimaccu",
         "kuṭiyaṟai",
         "kuṭiyāḷ",
         "kāluḷ",
@@ -913,52 +913,50 @@
         "īraṭi"
       ],
       "perm_words": {
-        "mean": 18.6862,
-        "std": 4.8327,
-        "z": 6.8934,
+        "mean": 18.3098,
+        "std": 4.7397,
+        "z": 6.6861,
         "p": 0.0002
       },
       "perm_pairs": {
-        "mean": 26.8388,
-        "std": 7.8299,
-        "z": 8.0667,
+        "mean": 26.3648,
+        "std": 7.7241,
+        "z": 7.8502,
         "p": 0.0002
       },
       "perm_lipi_mass": {
-        "mean": 240.0336,
-        "std": 138.5189,
-        "z": 6.9447,
+        "mean": 236.4662,
+        "std": 137.4791,
+        "z": 6.8486,
         "p": 0.0002
       },
       "perm_new_mass": {
-        "mean": 33.7702,
-        "std": 19.0763,
-        "z": 7.9801,
+        "mean": 33.2392,
+        "std": 18.9104,
+        "z": 7.7608,
         "p": 0.0002
       },
       "dedr_draw_words": {
-        "mean": 1.7226,
-        "std": 1.8082,
-        "z": 27.8056,
+        "mean": 1.717,
+        "std": 1.8027,
+        "z": 26.7844,
         "p": 0.0002
       },
       "dedr_draw_lipi_mass": {
-        "mean": 32.3752,
-        "std": 62.5134,
-        "z": 18.71,
+        "mean": 32.2714,
+        "std": 62.301,
+        "z": 18.3902,
         "p": 0.0002
       }
     },
     "key8a_272_full_comb_ge2": {
       "cut": "t2_272_full_comb_ge2",
       "n_bigrams_tested": 1230,
-      "obs_words": 54,
-      "obs_pairs": 97,
-      "obs_lipi_mass": 1207,
-      "obs_new_mass": 198,
+      "obs_words": 52,
+      "obs_pairs": 94,
+      "obs_lipi_mass": 1183,
+      "obs_new_mass": 192,
       "obs_word_list": [
-        "aracukuṭi",
-        "aracuvēḷ",
         "aṟumīṉ",
         "aṭikkuṭi",
         "irukalam",
@@ -975,7 +973,7 @@
         "kaṭṭukkuṭi",
         "kaṭṭumūṭai",
         "koṭikkaṭṭu",
-        "kuṭikkuṭai",
+        "kuṭimaccu",
         "kuṭiyaṟai",
         "kuṭiyiṟai",
         "kuṭiyāḷ",
@@ -1013,54 +1011,52 @@
         "īraṭi"
       ],
       "perm_words": {
-        "mean": 21.5074,
-        "std": 5.2477,
-        "z": 6.1918,
+        "mean": 21.0086,
+        "std": 5.1212,
+        "z": 6.0516,
         "p": 0.0002
       },
       "perm_pairs": {
-        "mean": 31.442,
-        "std": 8.6234,
-        "z": 7.6024,
+        "mean": 30.8226,
+        "std": 8.4764,
+        "z": 7.4533,
         "p": 0.0002
       },
       "perm_lipi_mass": {
-        "mean": 246.7184,
-        "std": 140.325,
-        "z": 6.8433,
+        "mean": 242.8884,
+        "std": 139.2774,
+        "z": 6.7499,
         "p": 0.0004
       },
       "perm_new_mass": {
-        "mean": 40.8894,
-        "std": 19.6113,
-        "z": 8.0112,
+        "mean": 40.0722,
+        "std": 19.394,
+        "z": 7.8338,
         "p": 0.0004
       },
       "dedr_draw_words": {
-        "mean": 1.866,
-        "std": 1.865,
-        "z": 27.9534,
+        "mean": 1.8596,
+        "std": 1.8569,
+        "z": 27.0018,
         "p": 0.0002
       },
       "dedr_draw_lipi_mass": {
-        "mean": 31.7488,
-        "std": 62.0137,
-        "z": 18.9515,
+        "mean": 31.7142,
+        "std": 62.002,
+        "z": 18.5685,
         "p": 0.0002
       }
     },
     "key8a_272_w56_ge1_lipi_ge2": {
       "cut": "t2_272_w56_ge1_lipi_ge2",
       "n_bigrams_tested": 176,
-      "obs_words": 16,
-      "obs_pairs": 31,
-      "obs_lipi_mass": 231,
-      "obs_new_mass": 27,
+      "obs_words": 14,
+      "obs_pairs": 28,
+      "obs_lipi_mass": 207,
+      "obs_new_mass": 21,
       "obs_word_list": [
-        "aracukuṭi",
-        "aracuvēḷ",
         "iṟaimūṭai",
-        "kuṭikkuṭai",
+        "kuṭimaccu",
         "kuṭiyaṟai",
         "kūṭṭukkaṭṭu",
         "kūṭṭukkuṭi",
@@ -1075,39 +1071,39 @@
         "toṭṭikkuṭi"
       ],
       "perm_words": {
-        "mean": 5.8636,
-        "std": 2.028,
-        "z": 4.9983,
+        "mean": 5.4088,
+        "std": 1.9669,
+        "z": 4.3678,
         "p": 0.0002
       },
       "perm_pairs": {
-        "mean": 7.9464,
-        "std": 3.3869,
-        "z": 6.8067,
+        "mean": 7.367,
+        "std": 3.3235,
+        "z": 6.2083,
         "p": 0.0002
       },
       "perm_lipi_mass": {
-        "mean": 47.1132,
-        "std": 27.7191,
-        "z": 6.6339,
+        "mean": 42.84,
+        "std": 26.9084,
+        "z": 6.1007,
         "p": 0.0002
       },
       "perm_new_mass": {
-        "mean": 6.4628,
-        "std": 4.1518,
-        "z": 4.9465,
-        "p": 0.0002
+        "mean": 5.8224,
+        "std": 4.0118,
+        "z": 3.7832,
+        "p": 0.0022
       },
       "dedr_draw_words": {
-        "mean": 0.7084,
-        "std": 0.9291,
-        "z": 16.4593,
+        "mean": 0.6886,
+        "std": 0.9179,
+        "z": 14.5015,
         "p": 0.0002
       },
       "dedr_draw_lipi_mass": {
-        "mean": 6.399,
-        "std": 10.2653,
-        "z": 21.8796,
+        "mean": 6.1942,
+        "std": 10.1026,
+        "z": 19.8766,
         "p": 0.0002
       }
     },
@@ -1123,54 +1119,52 @@
         "paḷḷiyāḷ"
       ],
       "perm_words": {
-        "mean": 0.0918,
-        "std": 0.3076,
-        "z": 6.2044,
-        "p": 0.0054
+        "mean": 0.0832,
+        "std": 0.2903,
+        "z": 6.602,
+        "p": 0.0042
       },
       "perm_pairs": {
-        "mean": 0.1038,
-        "std": 0.3626,
-        "z": 7.9881,
-        "p": 0.002
+        "mean": 0.0938,
+        "std": 0.3403,
+        "z": 8.5394,
+        "p": 0.001
       },
       "perm_lipi_mass": {
-        "mean": 0.4784,
-        "std": 1.8099,
-        "z": 9.6809,
+        "mean": 0.4276,
+        "std": 1.687,
+        "z": 10.4161,
         "p": 0.0002
       },
       "perm_new_mass": {
-        "mean": 0.0374,
-        "std": 0.245,
-        "z": 8.0114,
-        "p": 0.0122
+        "mean": 0.0334,
+        "std": 0.2313,
+        "z": 8.5027,
+        "p": 0.0108
       },
       "dedr_draw_words": {
-        "mean": 0.0024,
-        "std": 0.0489,
-        "z": 40.8208,
+        "mean": 0.0022,
+        "std": 0.0469,
+        "z": 42.6359,
         "p": 0.0002
       },
       "dedr_draw_lipi_mass": {
-        "mean": 0.0204,
-        "std": 0.4238,
-        "z": 42.4232,
+        "mean": 0.0186,
+        "std": 0.4043,
+        "z": 44.4715,
         "p": 0.0002
       }
     },
     "key8a_272_w56_ge1_comb_ge2": {
       "cut": "t2_272_w56_ge1_comb_ge2",
       "n_bigrams_tested": 216,
-      "obs_words": 16,
-      "obs_pairs": 33,
-      "obs_lipi_mass": 233,
-      "obs_new_mass": 29,
+      "obs_words": 14,
+      "obs_pairs": 30,
+      "obs_lipi_mass": 209,
+      "obs_new_mass": 23,
       "obs_word_list": [
-        "aracukuṭi",
-        "aracuvēḷ",
         "iṟaimūṭai",
-        "kuṭikkuṭai",
+        "kuṭimaccu",
         "kuṭiyaṟai",
         "kūṭṭukkaṭṭu",
         "kūṭṭukkuṭi",
@@ -1185,39 +1179,39 @@
         "toṭṭikkuṭi"
       ],
       "perm_words": {
-        "mean": 6.496,
-        "std": 2.0937,
-        "z": 4.5393,
-        "p": 0.0002
+        "mean": 5.9892,
+        "std": 2.0183,
+        "z": 3.9691,
+        "p": 0.0006
       },
       "perm_pairs": {
-        "mean": 9.0814,
-        "std": 3.6271,
-        "z": 6.5943,
+        "mean": 8.4082,
+        "std": 3.5485,
+        "z": 6.0848,
         "p": 0.0002
       },
       "perm_lipi_mass": {
-        "mean": 48.1316,
-        "std": 26.847,
-        "z": 6.886,
+        "mean": 43.5874,
+        "std": 26.1528,
+        "z": 6.3249,
         "p": 0.0002
       },
       "perm_new_mass": {
-        "mean": 7.6636,
-        "std": 4.1757,
-        "z": 5.1097,
-        "p": 0.0002
+        "mean": 6.885,
+        "std": 4.0257,
+        "z": 4.003,
+        "p": 0.0012
       },
       "dedr_draw_words": {
-        "mean": 0.8362,
-        "std": 0.9911,
-        "z": 15.2993,
+        "mean": 0.8128,
+        "std": 0.9802,
+        "z": 13.4539,
         "p": 0.0002
       },
       "dedr_draw_lipi_mass": {
-        "mean": 6.467,
-        "std": 10.1799,
-        "z": 22.2529,
+        "mean": 6.187,
+        "std": 9.9375,
+        "z": 20.4089,
         "p": 0.0002
       }
     },
@@ -1386,12 +1380,10 @@
       }
     },
     "unseen_new_full_272": {
-      "words": 45,
-      "pairs": 55,
-      "new_mass": 203,
+      "words": 43,
+      "pairs": 53,
+      "new_mass": 197,
       "word_list": [
-        "aracukuṭi",
-        "aracuvēḷ",
         "aṟumīṉ",
         "aṭikkuṭi",
         "irukalam",
@@ -1407,7 +1399,7 @@
         "kaṭṭukkuṭi",
         "kaṭṭumūṭai",
         "koṭikkaṭṭu",
-        "kuṭikkuṭai",
+        "kuṭimaccu",
         "kuṭiyaṟai",
         "kuṭiyiṟai",
         "kuṭiyāḷ",
@@ -1438,14 +1430,12 @@
       ]
     },
     "unseen_new_w56": {
-      "words": 13,
-      "pairs": 16,
-      "new_mass": 31,
+      "words": 11,
+      "pairs": 14,
+      "new_mass": 25,
       "word_list": [
-        "aracukuṭi",
-        "aracuvēḷ",
         "iṟaimūṭai",
-        "kuṭikkuṭai",
+        "kuṭimaccu",
         "kuṭiyaṟai",
         "kūṭṭukkuṭi",
         "muppaṟai",
@@ -1481,18 +1471,6 @@
         "dedr_id": "4018+1655",
         "gloss": "shrine/hamlet household, palace settlement",
         "source": "Chola inscriptions (SII); U. Madras Tamil Lexicon"
-      },
-      {
-        "compound": "aracukuṭi",
-        "origin": "Tier2_Wave56_Expanded",
-        "both_w56": false,
-        "non_numeral": true,
-        "lipi_mass": 22,
-        "new_mass": 5,
-        "pairs": "388-740(20/5), 382-740(2/0)",
-        "dedr_id": "201+1655",
-        "gloss": "royal household / crown-tenant family",
-        "source": "U. Madras Tamil Lexicon (aracu+kuṭi); Chola SII"
       },
       {
         "compound": "kūṭṭukkuṭi",
@@ -1531,16 +1509,16 @@
         "source": "Tirukkuṟaḷ; Sangam; Tamil Lexicon (muppāl)"
       },
       {
-        "compound": "kuṭikkuṭai",
+        "compound": "kuṭimaccu",
         "origin": "Tier2_Wave56_Expanded",
         "both_w56": false,
         "non_numeral": true,
         "lipi_mass": 9,
         "new_mass": 1,
         "pairs": "740-679(9/1)",
-        "dedr_id": "1655+1663",
-        "gloss": "shelter/canopy of the subjects/households",
-        "source": "Tirukkuṟaḷ 389; Sangam (kuṭi+kuṭai)"
+        "dedr_id": "1655+4631",
+        "gloss": "upper-storey house / terraced dwelling",
+        "source": "U. Madras Tamil Lexicon (maccu; DEDR 1655+4631)"
       },
       {
         "compound": "iṟaimūṭai",
@@ -1625,18 +1603,6 @@
         "dedr_id": "3485+1655",
         "gloss": "cattle-yard/enclosure household",
         "source": "U. Madras Tamil Lexicon; DEDR 3485+1655"
-      },
-      {
-        "compound": "aracuvēḷ",
-        "origin": "Tier2_Wave56_Expanded",
-        "both_w56": false,
-        "non_numeral": true,
-        "lipi_mass": 2,
-        "new_mass": 1,
-        "pairs": "382-520(2/1)",
-        "dedr_id": "201+5545",
-        "gloss": "royal chieftain / sovereign lord",
-        "source": "Sangam royal title compounds (aracu+vēḷ)"
       },
       {
         "compound": "taṇṭukkaṭam",
@@ -1790,13 +1756,11 @@
     "key8a_272_expanded": {
       "cut": "t3_drav_272_expanded_lexonly",
       "n_bigrams_tested": 630,
-      "obs_words": 34,
-      "obs_pairs": 56,
-      "obs_lipi_mass": 857,
-      "obs_new_mass": 133,
+      "obs_words": 32,
+      "obs_pairs": 53,
+      "obs_lipi_mass": 833,
+      "obs_new_mass": 127,
       "obs_word_list": [
-        "aracukuṭi",
-        "aracuvēḷ",
         "aṭikkuṭi",
         "iṟaikkuṭi",
         "iṟaimūṭai",
@@ -1805,7 +1769,7 @@
         "kaṭṭukkuṭi",
         "kaṭṭumūṭai",
         "koṭikkaṭṭu",
-        "kuṭikkuṭai",
+        "kuṭimaccu",
         "kuṭiyaṟai",
         "kuṭiyāḷ",
         "kāluḷ",
@@ -1831,52 +1795,50 @@
         "varikkāl"
       ],
       "perm_words": {
-        "mean": 7.0612,
-        "std": 3.4911,
-        "z": 7.7165,
+        "mean": 6.6646,
+        "std": 3.3618,
+        "z": 7.5363,
         "p": 0.0002
       },
       "perm_pairs": {
-        "mean": 8.7894,
-        "std": 4.8677,
-        "z": 9.6988,
+        "mean": 8.2946,
+        "std": 4.6934,
+        "z": 9.5252,
         "p": 0.0002
       },
       "perm_lipi_mass": {
-        "mean": 69.9846,
-        "std": 74.4651,
-        "z": 10.5689,
+        "mean": 65.9866,
+        "std": 72.1554,
+        "z": 10.63,
         "p": 0.0002
       },
       "perm_new_mass": {
-        "mean": 11.2916,
-        "std": 12.1902,
-        "z": 9.9841,
+        "mean": 10.6388,
+        "std": 11.7897,
+        "z": 9.8697,
         "p": 0.0002
       },
       "dedr_draw_words": {
-        "mean": 0.2396,
-        "std": 0.5406,
-        "z": 62.4497,
+        "mean": 0.2358,
+        "std": 0.5354,
+        "z": 59.3277,
         "p": 0.0002
       },
       "dedr_draw_lipi_mass": {
-        "mean": 2.4954,
-        "std": 12.0519,
-        "z": 70.9019,
+        "mean": 2.4736,
+        "std": 12.0366,
+        "z": 69.0,
         "p": 0.0002
       }
     },
     "key8a_272_expanded_comb": {
       "cut": "t3_drav_272_expanded_lexonly_comb",
       "n_bigrams_tested": 796,
-      "obs_words": 36,
-      "obs_pairs": 61,
-      "obs_lipi_mass": 860,
-      "obs_new_mass": 143,
+      "obs_words": 34,
+      "obs_pairs": 58,
+      "obs_lipi_mass": 836,
+      "obs_new_mass": 137,
       "obs_word_list": [
-        "aracukuṭi",
-        "aracuvēḷ",
         "aṭikkuṭi",
         "iṟaikkuṭi",
         "iṟaimūṭai",
@@ -1885,7 +1847,7 @@
         "kaṭṭukkuṭi",
         "kaṭṭumūṭai",
         "koṭikkaṭṭu",
-        "kuṭikkuṭai",
+        "kuṭimaccu",
         "kuṭiyaṟai",
         "kuṭiyiṟai",
         "kuṭiyāḷ",
@@ -1913,39 +1875,39 @@
         "varikkāl"
       ],
       "perm_words": {
-        "mean": 8.8116,
-        "std": 3.8927,
-        "z": 6.9845,
+        "mean": 8.3236,
+        "std": 3.7773,
+        "z": 6.7975,
         "p": 0.0002
       },
       "perm_pairs": {
-        "mean": 10.8374,
-        "std": 5.3903,
-        "z": 9.3061,
+        "mean": 10.2226,
+        "std": 5.224,
+        "z": 9.1457,
         "p": 0.0002
       },
       "perm_lipi_mass": {
-        "mean": 70.003,
-        "std": 70.4795,
-        "z": 11.2089,
+        "mean": 65.683,
+        "std": 67.8103,
+        "z": 11.3599,
         "p": 0.0002
       },
       "perm_new_mass": {
-        "mean": 14.1996,
-        "std": 12.759,
-        "z": 10.0948,
+        "mean": 13.3508,
+        "std": 12.3005,
+        "z": 10.0524,
         "p": 0.0002
       },
       "dedr_draw_words": {
-        "mean": 0.2852,
-        "std": 0.5803,
-        "z": 61.5472,
+        "mean": 0.2808,
+        "std": 0.5741,
+        "z": 58.7317,
         "p": 0.0002
       },
       "dedr_draw_lipi_mass": {
-        "mean": 2.4814,
-        "std": 11.5596,
-        "z": 74.1826,
+        "mean": 2.4364,
+        "std": 11.4498,
+        "z": 72.8018,
         "p": 0.0002
       }
     },
@@ -2030,8 +1992,9 @@
     }
   },
   "tier4_automated_dedr_tamil_dict": {
+    "source_description": "Combined uncurated DEDR Tamil + Tamil Wiktionary (14,206 keys), plus DEDR-only sensitivity (7,659 keys)",
     "key7a_227_exact_phoneme": {
-      "label": "t4_227_uncurated_exact_phoneme",
+      "label": "t4_227_uncurated_exact_phoneme_dedr_wikt",
       "keep_vowel_length": true,
       "dictionary_size": 14206,
       "n_bigrams_tested": 911,
@@ -2265,7 +2228,7 @@
       ]
     },
     "key8a_272_exact_phoneme": {
-      "label": "t4_272_uncurated_exact_phoneme",
+      "label": "t4_272_uncurated_exact_phoneme_dedr_wikt",
       "keep_vowel_length": true,
       "dictionary_size": 14206,
       "n_bigrams_tested": 1004,
@@ -2499,7 +2462,7 @@
       ]
     },
     "key8a_272_consonant_place": {
-      "label": "t4_272_uncurated_consonant_place",
+      "label": "t4_272_uncurated_consonant_place_dedr_wikt",
       "keep_vowel_length": false,
       "dictionary_size": 13695,
       "n_bigrams_tested": 1004,
@@ -2823,7 +2786,7 @@
       ]
     },
     "key8a_272_exact_phoneme_lexonly": {
-      "label": "t4_272_uncurated_exact_phoneme_lexonly",
+      "label": "t4_272_uncurated_exact_phoneme_lexonly_dedr_wikt",
       "keep_vowel_length": true,
       "dictionary_size": 14206,
       "n_bigrams_tested": 630,
@@ -2889,6 +2852,132 @@
           "matched_headword": "aḷavil",
           "source": "WIKT",
           "gloss": "as regards",
+          "lipi_mass": 2,
+          "new_mass": 0
+        }
+      ]
+    },
+    "key8a_272_exact_phoneme_dedr_only": {
+      "label": "t4_272_uncurated_exact_phoneme_dedr_only",
+      "keep_vowel_length": true,
+      "dictionary_size": 7659,
+      "n_bigrams_tested": 1004,
+      "obs_words": 6,
+      "obs_pairs": 10,
+      "obs_lipi_mass": 186,
+      "obs_new_mass": 27,
+      "perm_words": {
+        "mean": 2.8594,
+        "std": 1.5809,
+        "z": 1.9866,
+        "p": 0.05579
+      },
+      "perm_pairs": {
+        "mean": 3.6496,
+        "std": 2.3476,
+        "z": 2.7051,
+        "p": 0.0216
+      },
+      "perm_lipi_mass": {
+        "mean": 30.256,
+        "std": 49.4317,
+        "z": 3.1507,
+        "p": 0.0222
+      },
+      "perm_new_mass": {
+        "mean": 4.247,
+        "std": 7.2479,
+        "z": 3.1393,
+        "p": 0.015
+      },
+      "top_matches": [
+        {
+          "pair": "740-090",
+          "roots": "kuṭi+āḷ",
+          "matched_headword": "kuṭiy-āḷ",
+          "source": "DEDR:1655",
+          "gloss": "tenant",
+          "lipi_mass": 100,
+          "new_mass": 20
+        },
+        {
+          "pair": "003-390",
+          "roots": "mū+tai",
+          "matched_headword": "mutai",
+          "source": "DEDR:4954",
+          "gloss": "ground long under cultivation",
+          "lipi_mass": 29,
+          "new_mass": 1
+        },
+        {
+          "pair": "004-390",
+          "roots": "nāl+tai",
+          "matched_headword": "nantai",
+          "source": "DEDR:3067",
+          "gloss": "our father",
+          "lipi_mass": 23,
+          "new_mass": 2
+        },
+        {
+          "pair": "520-032",
+          "roots": "vēḷ+iru",
+          "matched_headword": "vēḷir",
+          "source": "DEDR:5544",
+          "gloss": "a class of ancient chiefs in the Tamil country, the Cāḷukyas, petty chiefs",
+          "lipi_mass": 10,
+          "new_mass": 1
+        },
+        {
+          "pair": "004-405",
+          "roots": "nāl+tai",
+          "matched_headword": "nantai",
+          "source": "DEDR:3067",
+          "gloss": "our father",
+          "lipi_mass": 7,
+          "new_mass": 3
+        },
+        {
+          "pair": "001-100",
+          "roots": "oru+talai",
+          "matched_headword": "oru-talai",
+          "source": "DEDR:1025",
+          "gloss": "onesidedness",
+          "lipi_mass": 5,
+          "new_mass": 0
+        },
+        {
+          "pair": "003-405",
+          "roots": "mū+tai",
+          "matched_headword": "mutai",
+          "source": "DEDR:4954",
+          "gloss": "ground long under cultivation",
+          "lipi_mass": 4,
+          "new_mass": 0
+        },
+        {
+          "pair": "034-390",
+          "roots": "nāl+tai",
+          "matched_headword": "nantai",
+          "source": "DEDR:3067",
+          "gloss": "our father",
+          "lipi_mass": 3,
+          "new_mass": 0
+        },
+        {
+          "pair": "323-690",
+          "roots": "paṭi+kaṭṭu",
+          "matched_headword": "paṭikkaṭṭu",
+          "source": "DEDR:3850",
+          "gloss": "flight of steps",
+          "lipi_mass": 3,
+          "new_mass": 0
+        },
+        {
+          "pair": "031-100",
+          "roots": "oru+talai",
+          "matched_headword": "oru-talai",
+          "source": "DEDR:1025",
+          "gloss": "onesidedness",
           "lipi_mass": 2,
           "new_mass": 0
         }

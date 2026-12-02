@@ -175,8 +175,8 @@
       "phon_exact": {
         "obs": 0,
         "K": 12,
-        "mu_snd": 0.007,
-        "z_snd": -0.08,
+        "mu_snd": 0.025,
+        "z_snd": -0.161,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -186,8 +186,8 @@
       "phon_stem": {
         "obs": 0,
         "K": 12,
-        "mu_snd": 0.028,
-        "z_snd": -0.168,
+        "mu_snd": 0.105,
+        "z_snd": -0.326,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -197,8 +197,8 @@
       "ascii_exact": {
         "obs": 0,
         "K": 12,
-        "mu_snd": 0.013,
-        "z_snd": -0.112,
+        "mu_snd": 0.025,
+        "z_snd": -0.158,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -210,23 +210,23 @@
       "phon_exact": {
         "obs": 0,
         "K": 12,
-        "mu_snd": 0.087,
-        "z_snd": -0.297,
+        "mu_snd": 0.092,
+        "z_snd": -0.307,
         "P_snd": 1.0,
-        "mu_dom": 0.236,
-        "z_dom": -0.534,
+        "mu_dom": 0.249,
+        "z_dom": -0.553,
         "P_dom": 1.0,
         "matches": []
       },
       "phon_stem": {
         "obs": 1,
         "K": 12,
-        "mu_snd": 0.18,
-        "z_snd": 1.986,
-        "P_snd": 0.16937,
-        "mu_dom": 0.506,
-        "z_dom": 0.79,
-        "P_dom": 0.43671,
+        "mu_snd": 0.173,
+        "z_snd": 1.99,
+        "P_snd": 0.15817,
+        "mu_dom": 0.511,
+        "z_dom": 0.785,
+        "P_dom": 0.44511,
         "matches": [
           {
             "sign": "390",
@@ -239,28 +239,17 @@
       "ascii_exact": {
         "obs": 0,
         "K": 12,
-        "mu_snd": 0.092,
-        "z_snd": -0.306,
+        "mu_snd": 0.105,
+        "z_snd": -0.331,
         "P_snd": 1.0,
         "mu_dom": 0.253,
-        "z_dom": -0.563,
+        "z_dom": -0.559,
         "P_dom": 1.0,
         "matches": []
       }
     },
     "Elamite": {
       "phon_exact": {
-        "obs": 0,
-        "K": 12,
-        "mu_snd": 0.002,
-        "z_snd": -0.049,
-        "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
-        "P_dom": 1.0,
-        "matches": []
-      },
-      "phon_stem": {
         "obs": 0,
         "K": 12,
         "mu_snd": 0.005,
@@ -271,11 +260,22 @@
         "P_dom": 1.0,
         "matches": []
       },
+      "phon_stem": {
+        "obs": 0,
+        "K": 12,
+        "mu_snd": 0.007,
+        "z_snd": -0.082,
+        "P_snd": 1.0,
+        "mu_dom": 0.0,
+        "z_dom": 0.0,
+        "P_dom": 1.0,
+        "matches": []
+      },
       "ascii_exact": {
         "obs": 0,
         "K": 12,
         "mu_snd": 0.003,
-        "z_snd": -0.051,
+        "z_snd": -0.058,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -287,31 +287,37 @@
       "phon_exact": {
         "obs": 1,
         "K": 12,
-        "mu_snd": 0.757,
-        "z_snd": 0.309,
-        "P_snd": 0.56929,
-        "mu_dom": 0.171,
-        "z_dom": 2.103,
-        "P_dom": 0.16377,
+        "mu_snd": 2.464,
+        "z_snd": -1.101,
+        "P_snd": 0.94461,
+        "mu_dom": 2.351,
+        "z_dom": -1.117,
+        "P_dom": 0.95261,
         "matches": [
           {
-            "sign": "154",
-            "key": "sagks",
-            "A": "sagks (SH_2752): athong connecting the yoke",
-            "B": "sagks (SH_2751): to attend to , to watch , guard"
+            "sign": "820",
+            "key": "umbin",
+            "A": "umbin (SUW_\ud808\udf22#2): wheel",
+            "B": "umbin (SUW_\ud808\udf22#1): nail , claw , talon , hoof"
           }
         ]
       },
       "phon_stem": {
-        "obs": 3,
+        "obs": 4,
         "K": 12,
-        "mu_snd": 1.506,
-        "z_snd": 1.394,
-        "P_snd": 0.16797,
-        "mu_dom": 1.179,
-        "z_dom": 1.872,
-        "P_dom": 0.09498,
+        "mu_snd": 2.982,
+        "z_snd": 0.725,
+        "P_snd": 0.34313,
+        "mu_dom": 2.741,
+        "z_dom": 1.031,
+        "P_dom": 0.25535,
         "matches": [
+          {
+            "sign": "820",
+            "key": "umbin",
+            "A": "umbin (SUW_\ud808\udf22#2): wheel",
+            "B": "umbin (SUW_\ud808\udf22#1): nail , claw , talon , hoof"
+          },
           {
             "sign": "220",
             "key": "gir",
@@ -333,20 +339,26 @@
         ]
       },
       "ascii_exact": {
-        "obs": 1,
+        "obs": 2,
         "K": 12,
-        "mu_snd": 0.797,
-        "z_snd": 0.255,
-        "P_snd": 0.59368,
-        "mu_dom": 0.17,
-        "z_dom": 2.107,
-        "P_dom": 0.16257,
+        "mu_snd": 2.635,
+        "z_snd": -0.476,
+        "P_snd": 0.79844,
+        "mu_dom": 2.41,
+        "z_dom": -0.345,
+        "P_dom": 0.77405,
         "matches": [
           {
-            "sign": "154",
-            "key": "sagks",
-            "A": "sagks (SH_2752): athong connecting the yoke",
-            "B": "sagks (SH_2751): to attend to , to watch , guard"
+            "sign": "820",
+            "key": "umbin",
+            "A": "umbin (SUW_\ud808\udf22#2): wheel",
+            "B": "umbin (SUW_\ud808\udf22#1): nail , claw , talon , hoof"
+          },
+          {
+            "sign": "861",
+            "key": "suku",
+            "A": "suku (SH_357): allotted food portion , ration , provision , allotted f",
+            "B": "\u0161uku (SUW_\ud808\ude7b#2): subsistence allotment/plot/field"
           }
         ]
       }
@@ -355,70 +367,91 @@
       "phon_exact": {
         "obs": 0,
         "K": 12,
-        "mu_snd": 0.0,
-        "z_snd": 0.0,
+        "mu_snd": 0.038,
+        "z_snd": -0.198,
         "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
+        "mu_dom": 0.077,
+        "z_dom": -0.289,
         "P_dom": 1.0,
         "matches": []
       },
       "phon_stem": {
         "obs": 0,
         "K": 12,
-        "mu_snd": 0.0,
-        "z_snd": 0.0,
+        "mu_snd": 0.048,
+        "z_snd": -0.22,
         "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
+        "mu_dom": 0.085,
+        "z_dom": -0.304,
         "P_dom": 1.0,
         "matches": []
       },
       "ascii_exact": {
         "obs": 0,
         "K": 12,
-        "mu_snd": 0.0,
-        "z_snd": 0.0,
+        "mu_snd": 0.043,
+        "z_snd": -0.21,
         "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
+        "mu_dom": 0.078,
+        "z_dom": -0.29,
         "P_dom": 1.0,
         "matches": []
       }
     },
     "Burushaski": {
       "phon_exact": {
-        "obs": 0,
+        "obs": 1,
         "K": 12,
-        "mu_snd": 0.003,
-        "z_snd": -0.058,
-        "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
-        "P_dom": 1.0,
-        "matches": []
+        "mu_snd": 0.016,
+        "z_snd": 7.559,
+        "P_snd": 0.0156,
+        "mu_dom": 0.086,
+        "z_dom": 3.256,
+        "P_dom": 0.08638,
+        "matches": [
+          {
+            "sign": "861",
+            "key": "mal",
+            "A": "mal (BY_745): field",
+            "B": "mal (BY_746): property"
+          }
+        ]
       },
       "phon_stem": {
-        "obs": 0,
+        "obs": 1,
         "K": 12,
-        "mu_snd": 0.01,
-        "z_snd": -0.1,
-        "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
-        "P_dom": 1.0,
-        "matches": []
+        "mu_snd": 0.027,
+        "z_snd": 5.87,
+        "P_snd": 0.02659,
+        "mu_dom": 0.086,
+        "z_dom": 3.251,
+        "P_dom": 0.08658,
+        "matches": [
+          {
+            "sign": "861",
+            "key": "mal",
+            "A": "mal (BY_745): field",
+            "B": "mal (BY_746): property"
+          }
+        ]
       },
       "ascii_exact": {
-        "obs": 0,
+        "obs": 1,
         "K": 12,
-        "mu_snd": 0.003,
-        "z_snd": -0.053,
-        "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
-        "P_dom": 1.0,
-        "matches": []
+        "mu_snd": 0.016,
+        "z_snd": 7.744,
+        "P_snd": 0.016,
+        "mu_dom": 0.079,
+        "z_dom": 3.409,
+        "P_dom": 0.07938,
+        "matches": [
+          {
+            "sign": "861",
+            "key": "mal",
+            "A": "mal (BY_745): field",
+            "B": "mal (BY_746): property"
+          }
+        ]
       }
     },
     "Dravidian_RawPDrav": {
@@ -1089,8 +1122,8 @@
       "phon_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.001,
-        "z_snd": -0.035,
+        "mu_snd": 0.008,
+        "z_snd": -0.09,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1100,8 +1133,8 @@
       "phon_stem": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.008,
-        "z_snd": -0.088,
+        "mu_snd": 0.029,
+        "z_snd": -0.172,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1111,8 +1144,8 @@
       "ascii_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.001,
-        "z_snd": -0.032,
+        "mu_snd": 0.006,
+        "z_snd": -0.08,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1124,33 +1157,33 @@
       "phon_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.032,
-        "z_snd": -0.183,
+        "mu_snd": 0.038,
+        "z_snd": -0.197,
         "P_snd": 1.0,
-        "mu_dom": 0.332,
-        "z_dom": -0.705,
+        "mu_dom": 0.338,
+        "z_dom": -0.714,
         "P_dom": 1.0,
         "matches": []
       },
       "phon_stem": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.063,
+        "mu_snd": 0.066,
         "z_snd": -0.256,
         "P_snd": 1.0,
-        "mu_dom": 0.319,
-        "z_dom": -0.685,
+        "mu_dom": 0.335,
+        "z_dom": -0.71,
         "P_dom": 1.0,
         "matches": []
       },
       "ascii_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.037,
-        "z_snd": -0.195,
+        "mu_snd": 0.031,
+        "z_snd": -0.175,
         "P_snd": 1.0,
-        "mu_dom": 0.34,
-        "z_dom": -0.718,
+        "mu_dom": 0.337,
+        "z_dom": -0.713,
         "P_dom": 1.0,
         "matches": []
       }
@@ -1159,8 +1192,8 @@
       "phon_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.001,
-        "z_snd": -0.037,
+        "mu_snd": 0.002,
+        "z_snd": -0.04,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1171,7 +1204,7 @@
         "obs": 0,
         "K": 6,
         "mu_snd": 0.004,
-        "z_snd": -0.066,
+        "z_snd": -0.06,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1181,8 +1214,8 @@
       "ascii_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.002,
-        "z_snd": -0.042,
+        "mu_snd": 0.001,
+        "z_snd": -0.037,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1192,32 +1225,25 @@
     },
     "Sumerian": {
       "phon_exact": {
-        "obs": 1,
+        "obs": 0,
         "K": 6,
-        "mu_snd": 0.273,
-        "z_snd": 1.541,
-        "P_snd": 0.26095,
-        "mu_dom": 0.165,
-        "z_dom": 2.253,
-        "P_dom": 0.16477,
-        "matches": [
-          {
-            "sign": "154",
-            "key": "sagks",
-            "A": "sagks (SH_2752): athong connecting the yoke",
-            "B": "sagks (SH_2751): to attend to , to watch , guard"
-          }
-        ]
+        "mu_snd": 1.115,
+        "z_snd": -1.231,
+        "P_snd": 1.0,
+        "mu_dom": 0.658,
+        "z_dom": -0.953,
+        "P_dom": 1.0,
+        "matches": []
       },
       "phon_stem": {
         "obs": 2,
         "K": 6,
-        "mu_snd": 0.653,
-        "z_snd": 1.856,
-        "P_snd": 0.12018,
-        "mu_dom": 0.514,
-        "z_dom": 2.59,
-        "P_dom": 0.03979,
+        "mu_snd": 1.363,
+        "z_snd": 0.64,
+        "P_snd": 0.41552,
+        "mu_dom": 1.142,
+        "z_dom": 1.176,
+        "P_dom": 0.28874,
         "matches": [
           {
             "sign": "220",
@@ -1234,30 +1260,23 @@
         ]
       },
       "ascii_exact": {
-        "obs": 1,
+        "obs": 0,
         "K": 6,
-        "mu_snd": 0.283,
-        "z_snd": 1.488,
-        "P_snd": 0.26935,
-        "mu_dom": 0.164,
-        "z_dom": 2.254,
-        "P_dom": 0.16457,
-        "matches": [
-          {
-            "sign": "154",
-            "key": "sagks",
-            "A": "sagks (SH_2752): athong connecting the yoke",
-            "B": "sagks (SH_2751): to attend to , to watch , guard"
-          }
-        ]
+        "mu_snd": 1.159,
+        "z_snd": -1.217,
+        "P_snd": 1.0,
+        "mu_dom": 0.66,
+        "z_dom": -0.948,
+        "P_dom": 1.0,
+        "matches": []
       }
     },
     "Akkadian": {
       "phon_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.0,
-        "z_snd": 0.0,
+        "mu_snd": 0.027,
+        "z_snd": -0.164,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1267,8 +1286,8 @@
       "phon_stem": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.0,
-        "z_snd": 0.0,
+        "mu_snd": 0.038,
+        "z_snd": -0.197,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1278,8 +1297,8 @@
       "ascii_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.0,
-        "z_snd": 0.0,
+        "mu_snd": 0.029,
+        "z_snd": -0.173,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1291,8 +1310,8 @@
       "phon_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.002,
-        "z_snd": -0.04,
+        "mu_snd": 0.008,
+        "z_snd": -0.092,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1302,8 +1321,8 @@
       "phon_stem": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.003,
-        "z_snd": -0.057,
+        "mu_snd": 0.015,
+        "z_snd": -0.124,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1313,8 +1332,8 @@
       "ascii_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.002,
-        "z_snd": -0.045,
+        "mu_snd": 0.008,
+        "z_snd": -0.092,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1774,8 +1793,8 @@
       "phon_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.008,
-        "z_snd": -0.089,
+        "mu_snd": 0.017,
+        "z_snd": -0.128,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1785,8 +1804,8 @@
       "phon_stem": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.019,
-        "z_snd": -0.137,
+        "mu_snd": 0.066,
+        "z_snd": -0.262,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1796,8 +1815,8 @@
       "ascii_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.009,
-        "z_snd": -0.097,
+        "mu_snd": 0.016,
+        "z_snd": -0.126,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1809,8 +1828,8 @@
       "phon_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.057,
-        "z_snd": -0.241,
+        "mu_snd": 0.062,
+        "z_snd": -0.256,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1820,12 +1839,12 @@
       "phon_stem": {
         "obs": 1,
         "K": 6,
-        "mu_snd": 0.111,
-        "z_snd": 2.706,
-        "P_snd": 0.10638,
-        "mu_dom": 0.512,
-        "z_dom": 0.864,
-        "P_dom": 0.4775,
+        "mu_snd": 0.107,
+        "z_snd": 2.827,
+        "P_snd": 0.10478,
+        "mu_dom": 0.5,
+        "z_dom": 0.886,
+        "P_dom": 0.46511,
         "matches": [
           {
             "sign": "390",
@@ -1838,8 +1857,8 @@
       "ascii_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.063,
-        "z_snd": -0.255,
+        "mu_snd": 0.055,
+        "z_snd": -0.238,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1851,8 +1870,8 @@
       "phon_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.001,
-        "z_snd": -0.024,
+        "mu_snd": 0.003,
+        "z_snd": -0.055,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1862,8 +1881,8 @@
       "phon_stem": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.002,
-        "z_snd": -0.045,
+        "mu_snd": 0.009,
+        "z_snd": -0.095,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1873,8 +1892,8 @@
       "ascii_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.0,
-        "z_snd": 0.0,
+        "mu_snd": 0.004,
+        "z_snd": -0.062,
         "P_snd": 1.0,
         "mu_dom": 0.0,
         "z_dom": 0.0,
@@ -1884,26 +1903,39 @@
     },
     "Sumerian": {
       "phon_exact": {
-        "obs": 0,
-        "K": 6,
-        "mu_snd": 0.493,
-        "z_snd": -0.798,
-        "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
-        "P_dom": 1.0,
-        "matches": []
-      },
-      "phon_stem": {
         "obs": 1,
         "K": 6,
-        "mu_snd": 0.873,
-        "z_snd": 0.157,
-        "P_snd": 0.63667,
-        "mu_dom": 0.66,
-        "z_dom": 0.492,
-        "P_dom": 0.54229,
+        "mu_snd": 1.399,
+        "z_snd": -0.414,
+        "P_snd": 0.82883,
+        "mu_dom": 1.015,
+        "z_dom": -0.018,
+        "P_dom": 0.71566,
         "matches": [
+          {
+            "sign": "820",
+            "key": "umbin",
+            "A": "umbin (SUW_\ud808\udf22#2): wheel",
+            "B": "umbin (SUW_\ud808\udf22#1): nail , claw , talon , hoof"
+          }
+        ]
+      },
+      "phon_stem": {
+        "obs": 2,
+        "K": 6,
+        "mu_snd": 1.658,
+        "z_snd": 0.335,
+        "P_snd": 0.53849,
+        "mu_dom": 1.184,
+        "z_dom": 1.047,
+        "P_dom": 0.30134,
+        "matches": [
+          {
+            "sign": "820",
+            "key": "umbin",
+            "A": "umbin (SUW_\ud808\udf22#2): wheel",
+            "B": "umbin (SUW_\ud808\udf22#1): nail , claw , talon , hoof"
+          },
           {
             "sign": "861",
             "key": "kur",
@@ -1913,85 +1945,119 @@
         ]
       },
       "ascii_exact": {
-        "obs": 0,
+        "obs": 2,
         "K": 6,
-        "mu_snd": 0.526,
-        "z_snd": -0.84,
-        "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
-        "P_dom": 1.0,
-        "matches": []
+        "mu_snd": 1.441,
+        "z_snd": 0.578,
+        "P_snd": 0.44931,
+        "mu_dom": 1.158,
+        "z_dom": 1.115,
+        "P_dom": 0.28994,
+        "matches": [
+          {
+            "sign": "820",
+            "key": "umbin",
+            "A": "umbin (SUW_\ud808\udf22#2): wheel",
+            "B": "umbin (SUW_\ud808\udf22#1): nail , claw , talon , hoof"
+          },
+          {
+            "sign": "861",
+            "key": "suku",
+            "A": "suku (SH_357): allotted food portion , ration , provision , allotted f",
+            "B": "\u0161uku (SUW_\ud808\ude7b#2): subsistence allotment/plot/field"
+          }
+        ]
       }
     },
     "Akkadian": {
       "phon_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.0,
-        "z_snd": 0.0,
+        "mu_snd": 0.012,
+        "z_snd": -0.112,
         "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
+        "mu_dom": 0.165,
+        "z_dom": -0.445,
         "P_dom": 1.0,
         "matches": []
       },
       "phon_stem": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.0,
-        "z_snd": 0.0,
+        "mu_snd": 0.013,
+        "z_snd": -0.115,
         "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
+        "mu_dom": 0.157,
+        "z_dom": -0.432,
         "P_dom": 1.0,
         "matches": []
       },
       "ascii_exact": {
         "obs": 0,
         "K": 6,
-        "mu_snd": 0.0,
-        "z_snd": 0.0,
+        "mu_snd": 0.012,
+        "z_snd": -0.112,
         "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
+        "mu_dom": 0.158,
+        "z_dom": -0.432,
         "P_dom": 1.0,
         "matches": []
       }
     },
     "Burushaski": {
       "phon_exact": {
-        "obs": 0,
+        "obs": 1,
         "K": 6,
-        "mu_snd": 0.002,
-        "z_snd": -0.045,
-        "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
-        "P_dom": 1.0,
-        "matches": []
+        "mu_snd": 0.008,
+        "z_snd": 11.426,
+        "P_snd": 0.0078,
+        "mu_dom": 0.169,
+        "z_dom": 2.219,
+        "P_dom": 0.16897,
+        "matches": [
+          {
+            "sign": "861",
+            "key": "mal",
+            "A": "mal (BY_745): field",
+            "B": "mal (BY_746): property"
+          }
+        ]
       },
       "phon_stem": {
-        "obs": 0,
+        "obs": 1,
         "K": 6,
-        "mu_snd": 0.005,
-        "z_snd": -0.068,
-        "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
-        "P_dom": 1.0,
-        "matches": []
+        "mu_snd": 0.013,
+        "z_snd": 8.645,
+        "P_snd": 0.0134,
+        "mu_dom": 0.174,
+        "z_dom": 2.179,
+        "P_dom": 0.17417,
+        "matches": [
+          {
+            "sign": "861",
+            "key": "mal",
+            "A": "mal (BY_745): field",
+            "B": "mal (BY_746): property"
+          }
+        ]
       },
       "ascii_exact": {
-        "obs": 0,
+        "obs": 1,
         "K": 6,
-        "mu_snd": 0.001,
-        "z_snd": -0.035,
-        "P_snd": 1.0,
-        "mu_dom": 0.0,
-        "z_dom": 0.0,
-        "P_dom": 1.0,
-        "matches": []
+        "mu_snd": 0.007,
+        "z_snd": 12.084,
+        "P_snd": 0.007,
+        "mu_dom": 0.163,
+        "z_dom": 2.266,
+        "P_dom": 0.16317,
+        "matches": [
+          {
+            "sign": "861",
+            "key": "mal",
+            "A": "mal (BY_745): field",
+            "B": "mal (BY_746): property"
+          }
+        ]
       }
     },
     "Dravidian_RawPDrav": {
@@ -2353,10 +2419,10 @@
       "P_A1a_phon": 1.0,
       "P_A1b_comp": 1.0,
       "P_A2_SingleHW_UltraClean_PhonEx": 1.0,
-      "P_A2_SingleHW_UltraClean_PhonSt": 0.16937,
+      "P_A2_SingleHW_UltraClean_PhonSt": 0.15817,
       "P_A2_SingleHW_UltraClean_AscEx": 1.0,
       "P_A3b_All14": 0.10538,
-      "Fisher_A1b_A2PhonSt_A3b_P": 0.23434,
+      "Fisher_A1b_A2PhonSt_A3b_P": 0.224614,
       "Fisher_A1a_A2PhonEx_A3b_P": 0.609291,
       "Fisher_A1b_A2AscEx_A3b_P": 0.609291
     },
@@ -2374,13 +2440,13 @@
     "Sumerian": {
       "P_A1a_phon": 0.20656,
       "P_A1b_comp": 1.0,
-      "P_A2_SingleHW_UltraClean_PhonEx": 0.56929,
-      "P_A2_SingleHW_UltraClean_PhonSt": 0.16797,
-      "P_A2_SingleHW_UltraClean_AscEx": 0.59368,
+      "P_A2_SingleHW_UltraClean_PhonEx": 0.94461,
+      "P_A2_SingleHW_UltraClean_PhonSt": 0.34313,
+      "P_A2_SingleHW_UltraClean_AscEx": 0.79844,
       "P_A3b_All14": 1.0,
-      "Fisher_A1b_A2PhonSt_A3b_P": 0.73491,
-      "Fisher_A1a_A2PhonEx_A3b_P": 0.6387,
-      "Fisher_A1b_A2AscEx_A3b_P": 0.983936
+      "Fisher_A1b_A2PhonSt_A3b_P": 0.906452,
+      "Fisher_A1a_A2PhonEx_A3b_P": 0.774497,
+      "Fisher_A1b_A2AscEx_A3b_P": 0.998393
     },
     "Akkadian": {
       "P_A1a_phon": 1.0,
@@ -2396,13 +2462,13 @@
     "Burushaski": {
       "P_A1a_phon": 1.0,
       "P_A1b_comp": 1.0,
-      "P_A2_SingleHW_UltraClean_PhonEx": 1.0,
-      "P_A2_SingleHW_UltraClean_PhonSt": 1.0,
-      "P_A2_SingleHW_UltraClean_AscEx": 1.0,
+      "P_A2_SingleHW_UltraClean_PhonEx": 0.0156,
+      "P_A2_SingleHW_UltraClean_PhonSt": 0.02659,
+      "P_A2_SingleHW_UltraClean_AscEx": 0.016,
       "P_A3b_All14": 1.0,
-      "Fisher_A1b_A2PhonSt_A3b_P": 1.0,
-      "Fisher_A1a_A2PhonEx_A3b_P": 1.0,
-      "Fisher_A1b_A2AscEx_A3b_P": 1.0
+      "Fisher_A1b_A2PhonSt_A3b_P": 0.297956,
+      "Fisher_A1a_A2PhonEx_A3b_P": 0.215519,
+      "Fisher_A1b_A2AscEx_A3b_P": 0.218959
     },
     "Dravidian_RawPDrav": {
       "P_A1a_phon": 0.14357,

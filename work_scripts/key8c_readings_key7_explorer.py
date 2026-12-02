@@ -1052,20 +1052,25 @@ def generate_readings_key7(
     lines.append("")
     jk = six_wave["jackknife_6drops"]
     p115 = six_wave["pooled_115_mega"]
+    _mf_cc_top = t8b3["corpus_counts"]
+    _mf_wm_top = t8b3["test_8b3a_complementarity"]["strict_who_meas_2face"]
+    _s_t2_top = t8b1["tier2_expanded_attested_w56"]["key8a_272_full_lipi_ge2"]
+    _s_t3_top = t8b1["tier3_non_numeral_lexical_only"]["key8a_272_expanded"]
+    _s_t4_top = t8b1["tier4_automated_dedr_tamil_dict"]["key8a_272_exact_phoneme"]
     lines.append(
         f"**Convergent External & Linguistic Locks Behind This 272-Sign Lexicon:** "
-        f"(1) **6 strictly pairwise-disjoint 7-family waves (`115` unique signs, 15/15 wave pairs empty):** "
+        f"(1) **6 strictly pairwise-disjoint 7-family waves (`115` unique signs, 15/15 wave pairs empty, fair form+meaning rival clustering):** "
         f"Proto-Dravidian `PhonSt` Fisher $\\chi^2_{{12}} = {drav6['fisher_chi2_st']}$, **$P = {drav6['fisher_p_st']:.3e}$** "
         f"(Bonf-7 $P = {drav6['bonf7_p_st']:.3e}$, Stouffer $Z = +{drav6['stouffer_z_st']}$); "
         f"`PhonEx` Fisher $\\chi^2_{{12}} = {drav6['fisher_chi2_ex']}$, **$P = {drav6['fisher_p_ex']:.3e}$** "
         f"(Bonf-7 $P = {drav6['bonf7_p_ex']:.3e}$, Stouffer $Z = +{drav6['stouffer_z_ex']}$); "
         f"6/6 leave-one-wave-out jackknife drops pass Bonf-7 (`PhonSt` max $P = {jk['phonst_max_p']:.3e}$, `PhonEx` max $P = {jk['phonex_max_p']:.3e}$); "
         f"Pooled 115-sign mega-shuffle: `PhonSt` {p115['drav_phonst_obs']}/115 ($Z = +{p115['drav_phonst_z']}$, $P = {p115['drav_phonst_p']}$), "
-        f"`PhonEx` {p115['drav_phonex_obs']}/115 ($Z = +{p115['drav_phonex_z']}$, $P = {p115['drav_phonex_p']}$), while 9,254-word Turner OIA (`P = {p115['oia_turner_phonst_p']}`) and 12,001-word Santali (`P = {p115['santali_12k_phonst_p']}`) collapse; "
-        f"(2) **52 attested pure-Dravidian Sangam/Chola epigraphic compounds** (`P_perm = 0.0002`, `0` Prakrit loans, plus `34` lexical-only & `11` uncurated 14,206-word DEDR Tamil hits, Key #8B-1); "
-        f"(3) **Whole-object double-entry accounting:** **{k8b_sum['multiface_100_272']} / 606 intact multi-face objects** (`426` strict 266-sign) decoded 100% on every face (`81.6%` `WHO||MEAS` complementarity, `P = 0.0002`, Key #8B-3); "
+        f"`PhonEx` {p115['drav_phonex_obs']}/115 ($Z = +{p115['drav_phonex_z']}$, $P = {p115['drav_phonex_p']}$), while 9,254-word Turner OIA (`P = {p115['oia_turner_phonst_p']}`) and 11,996-word Santali (`P = {p115['santali_12k_phonst_p']}`) fail Bonf-7 (and strict vowel-length-preserved `PhonEx_VL` 31/115 / `PhonSt_VL` 58/115 pass 6/6 jackknife drops); "
+        f"(2) **{_s_t2_top['obs_words']} attested pure-Dravidian Sangam/Chola epigraphic compounds** (`P_perm = 0.0002`, `0` Prakrit loans, plus `{_s_t3_top['obs_words']}` lexical-only & `{_s_t4_top['obs_words']}` uncurated 14,206-word DEDR+Wiktionary Tamil hits, Key #8B-1); "
+        f"(3) **Whole-object double-entry accounting:** **{_mf_cc_top['decoded_100pct_multiface_272_raw']} / {_mf_cc_top['intact_multiface_raw']} wholly intact multi-face objects** (`{_mf_cc_top['decoded_100pct_multiface_266_strict_raw']}` strict 266-sign) decoded 100% on every face (`{_mf_wm_top['obs_complementary_pct']}%` `WHO||MEAS` complementarity, `P = 0.0002`, Key #8B-3); "
         f"(4) **Dholavira North Gate Signboard `144.1`:** **{dhol_rs['locked_out_of_10_with_corpus_645']}/10 locked** (`{dhol_rs['locked_out_of_10_strict_phonetic']}/10` strict phonetic, `10/10` glossed with architectural `611`); "
-        f"(5) **Blind physical archaeology & 5 external bridges:** Elite `778.4` vs Subordinate `531.2 mm²` (`P = 0.0002`), `24/24` Wave-5/6 families flat across 600 years (`2600–1900 BCE`), copper bilinguals `923 *maruppu` `11/11` elephants (`P = 3.81e-16`), Pre-City Period 1–2 `83.64%` decoded, and Sulur/Sanur Megalithic 5/5 sequence lock."
+        f"(5) **Blind physical archaeology & 5 external bridges:** `16/29` non-circular Wave-5/6 locks, Elite `778.4` vs Subordinate `531.2 mm²` (`P = 0.0002`), `24/24` Wave-5/6 families flat across 600 years (`2600–1900 BCE`), copper bilinguals (`341` stag `P = 0.0040`, `407` plant-vessel `P = 0.0120`, picture-face exclusivity `P = 1.02e-30`, plus Key #3A discovery bilingual `923 *maruppu` `11/11` elephants), Pre-City Period 1–2 `83.64%` decoded, and Sulur/Sanur Megalithic 5/5 sequence lock."
     )
     lines.append("")
 
@@ -1174,12 +1179,13 @@ def generate_readings_key7(
     mf_cc = t8b3["corpus_counts"]
     mf_wm = t8b3["test_8b3a_complementarity"]["strict_who_meas_2face"]
     mf_rk = t8b3["test_8b3c_rank_to_contract_and_ration"]
-    lines.append(f"## Chapter 2: Whole-Object Multi-Face Ledgers (`{mf_cc['decoded_100pct_multiface_272_raw']} / {mf_cc['intact_multiface_raw']}` Intact Multi-Face Objects Decoded 100% on Every Face!)")
+    _mf_pct_272 = 100.0 * mf_cc["decoded_100pct_multiface_272_raw"] / mf_cc["intact_multiface_raw"]
+    lines.append(f"## Chapter 2: Whole-Object Multi-Face Ledgers (`{mf_cc['decoded_100pct_multiface_272_raw']} / {mf_cc['intact_multiface_raw']}` Wholly Intact Multi-Face Objects Decoded 100% on Every Face!)")
     lines.append("")
     lines.append(
-        f"Scaling the whole-object double-entry engine from Key #7B (`305` at 163 signs -> `378` at 227 signs) to Key #8A's **272-sign lexicon** "
-        f"lifts complete multi-face decoding to **{mf_cc['decoded_100pct_multiface_272_raw']} / {mf_cc['intact_multiface_raw']} intact multi-face objects (71.62%)** "
-        f"(`{mf_cc['decoded_100pct_multiface_272_dedup']}` batch-deduplicated; **{mf_cc['decoded_100pct_multiface_266_strict_raw']} / 606** under the strict 266-sign cut!). "
+        f"Scaling the whole-object double-entry engine (`{mf_cc['decoded_100pct_multiface_163_raw']}` at 163 signs -> `{mf_cc['decoded_100pct_multiface_227_raw']}` at 227 signs) to Key #8A's **272-sign lexicon** "
+        f"lifts complete multi-face decoding to **{mf_cc['decoded_100pct_multiface_272_raw']} / {mf_cc['intact_multiface_raw']} wholly intact multi-face objects ({_mf_pct_272:.2f}%)** "
+        f"(`{mf_cc['decoded_100pct_multiface_272_dedup']}` batch-deduplicated; **{mf_cc['decoded_100pct_multiface_266_strict_raw']} / {mf_cc['intact_multiface_raw']}** under the strict 266-sign cut!). "
         f"Across batch-deduplicated 2-face objects (`WHO/OFFICE` vs `MEASURE/RATION`), **{mf_wm['obs_complementary']}/{mf_wm['n_objects']} ({mf_wm['obs_complementary_pct']}%)** "
         f"pair an issuing office/house on one face with a quantitative ration/measure on the reverse (`null = {mf_wm['null_poolpair_mean']}`, **P = {mf_wm['p_poolpair_5000']}**), "
         f"while Recipient Rank strongly predicts Voucher vs Inter-House Contract partner class (`chi2 = {mf_rk['chi2_rank_partner_class']}`, **P = {mf_rk['p_rank_partner_class_5000']}**)."
@@ -1326,13 +1332,18 @@ def generate_readings_key7(
     s_t2 = t8b1["tier2_expanded_attested_w56"]["key8a_272_full_lipi_ge2"]
     s_t3 = t8b1["tier3_non_numeral_lexical_only"]["key8a_272_expanded"]
     s_t4 = t8b1["tier4_automated_dedr_tamil_dict"]["key8a_272_exact_phoneme"]
+    s_t4_dedr = t8b1["tier4_automated_dedr_tamil_dict"].get("key8a_272_exact_phoneme_dedr_only", {})
+    _dedr_only_note = (
+        f" (DEDR-only 7,659-word sensitivity: `{s_t4_dedr['obs_words']}` words, `P_w = {s_t4_dedr['perm_words']['p']:.4f}`, `P_m = {s_t4_dedr['perm_lipi_mass']['p']:.4f}`)"
+        if s_t4_dedr else ""
+    )
     lines.append(f"### 4.2 Key #8B Epigraphic Bridge — `{s_t2['obs_words']}` Attested Pure-Dravidian Sangam/Chola Compounds (`0` Prakrit Loans)")
     lines.append("")
     lines.append(
         f"Across `1,004` recurring Lipi bigrams (`272` locked signs), Key #8B-1 locks **{s_t2['obs_words']} attested pure-Dravidian Old Tamil Sangam/Chola compounds** "
-        f"(`{s_t2['obs_lipi_mass']}` Lipi / `{s_t2['obs_new_mass']}` unseen tokens; `z = +{s_t2['perm_words']['z']:.2f}`, **P_perm = {s_t2['perm_words']['p']:.4f}**, **P_draw = {s_t2['dedr_draw_words']['p']:.4f}**; **0/30 Prakrit loans**), "
+        f"(`{s_t2['obs_lipi_mass']}` Lipi / `{s_t2['obs_new_mass']}` unseen tokens; `z = +{s_t2['perm_words']['z']:.2f}`, **P_perm = {s_t2['perm_words']['p']:.4f}**, **P_draw = {s_t2['dedr_draw_words']['p']:.4f}**; **0/30 Prakrit loans**; IA loan DEDR 201 excluded), "
         f"including **{s_t3['obs_words']} strictly non-numeral lexical-only compounds** (`z = +{s_t3['perm_words']['z']:.2f}`, `P = {s_t3['perm_words']['p']:.4f}`) and "
-        f"**{s_t4['obs_words']} exact-phoneme hits in an uncurated 14,206-word DEDR Tamil dictionary** (`z = +{s_t4['perm_words']['z']:.2f}`, `P = {s_t4['perm_words']['p']:.4f}`). "
+        f"**{s_t4['obs_words']} exact-phoneme hits in an uncurated 14,206-word DEDR Tamil + Tamil Wiktionary dictionary** (`z = +{s_t4['perm_words']['z']:.2f}`, `P = {s_t4['perm_words']['p']:.4f}`){_dedr_only_note}. "
         f"Top attested compounds:"
     )
     lines.append("")
@@ -1368,11 +1379,11 @@ def generate_readings_key7(
     lines.append("")
     lines.append(
         f"1. **Mohenjo-daro Copper Tablet Bilinguals (`{cb['whole_corpus_decoding']['n_lipi_ctabs']}` Lipi / `{cb['whole_corpus_decoding']['n_m77_ctabs']}` M77; `{cb['whole_corpus_decoding']['decoded_227_token_pct']}%` token decoded):** "
-        f"Sign `923 *maruppu` ('tusk/horn') locks **{cb['test6b_bilingual_locks']['lock2_923_elephant']['lipi_elephants_carrying_923']} elephant tablets in Lipi (`P = {cb['test6b_bilingual_locks']['lock2_923_elephant']['lipi_fisher_p_1sided']:.2e}`)** "
-        f"and **{cb['test6b_bilingual_locks']['lock2_923_elephant']['m77_elephants_carrying_923']} in M77 (`P = {cb['test6b_bilingual_locks']['lock2_923_elephant']['m77_fisher_p_1sided']:.2e}`)**; "
-        f"picture-face signs are `92.6%` copper-exclusive (`P = {cb['test6a_picsign_enrichment']['strict_9']['events_lipi_unweighted']['fisher_p_1sided']:.2e}`); "
+        f"Strictly independent copper locks: picture-face signs are `92.6%` copper-exclusive (`P = {cb['test6a_picsign_enrichment']['strict_9']['events_lipi_unweighted']['fisher_p_1sided']:.2e}`); "
         f"deer sign `341 *mā` locks onto short-family `503-615-740` (`P = {cb['test6b_bilingual_locks']['lock1_341_stag']['fisher_341_on_503_615_among_picsign_ctab']['p_1sided']:.4f}`, matching twin `503-615-752-740` stag picture); "
-        f"and obverse swap `176 *iṟai <-> 384 *āku` replicates outside copper tablets (`P = {cb['test6c_176_384_swap']['out_of_copper_zero_leakage']['frame_overlap_perm']['p_perm']}`)."
+        f"plant-vessel `407 *kōṭi` locks onto plant-vessel obverse (`P = {cb['test6b_bilingual_locks']['dedup_family_permutation']['individual_family_fishers']['407_x_PLANT_VESSEL_PF']['p_1sided']:.5f}`); "
+        f"and obverse swap `176 *iṟai <-> 384 *āku` replicates outside copper tablets (`P = {cb['test6c_176_384_swap']['out_of_copper_zero_leakage']['frame_overlap_perm']['p_perm']}`). "
+        f"*(Discovery-stage bilingual note: `923 *maruppu` 'tusk/horn' locks `{cb['test6b_bilingual_locks']['lock2_923_elephant']['lipi_elephants_carrying_923']}` Lipi elephant tablets `P = {cb['test6b_bilingual_locks']['lock2_923_elephant']['lipi_fisher_p_1sided']:.2e}`, but reuses Key #3A discovery evidence and its 6 M77 positives are all `partnered=True`; the sole wholly unpartnered M77 elephant `3349` is damaged `705-033-000-740`, `P = 1.0`.)*"
     )
     m_s1_5 = mel["exact_skeleton_primary"]["S1_StrictIndusPlusTop_5"]["Dravidian_2Lang"]
     m_s12_9 = mel["exact_skeleton_primary"]["S12_StrictIndusPlusTop_9"]["Dravidian_2Lang"]
@@ -1887,6 +1898,8 @@ def build_explorer_v3(
 # =============================================================================
 def write_summary_md(stats, k8b_sum, k8d_sum, exp_info, six_wave) -> None:
     drav = next(f for f in six_wave["families"] if f["family"] == "Dravidian")
+    _mf_den_sum = k8b_sum["test_8b3_multiface"]["corpus_counts"]["intact_multiface_raw"]
+    _sg_n_sum = k8b_sum["test_8b1_sangam"]["tier2_expanded_attested_w56"]["key8a_272_full_lipi_ge2"]["obs_words"]
     lines = [
         "# Key #8C-2 Summary — 272-Sign Master Bilingual Reader (`READINGS_KEY7.md`) & Explorer v3",
         "",
@@ -1895,7 +1908,7 @@ def write_summary_md(stats, k8b_sum, k8d_sum, exp_info, six_wave) -> None:
         "## Headline Measured Deliverables",
         "",
         f"1. **272-Sign Master Corpus (`work_data/key8c/decoded_key8_corpus.csv`):** Decoded all `4,163` intact faces (`3,600` Lipi + `563` clean unseen Mahadevan) with exogenous `824a`/`824b` split applied — **{stats['dec_tok']:,}/{stats['tot_tok']:,} tokens ({stats['comb_tok_pct']:.2f}%)**, **{stats['new_tok_pct']:.2f}% unseen holdout**, **{stats['faces_100_mapped']:,} / 4,163 ({stats['faces_100_mapped_pct']:.2f}%) intact faces 100%-decoded** (**{stats['faces_100_strict']:,}** strictly zero-`X`, `{stats['faces_x_flagged']}` unseen `X###` faces transparently flagged), **{stats['len3_mapped']:,}** multi-sign (`len >= 3`), **{stats['unseen_100_mapped']}/563 ({stats['unseen_100_mapped_pct']:.2f}%)** unseen intact faces, and **{stats['len7_strict']} strictly zero-`X` epic faces (`len >= 7` up to 13 signs, including Gonur Depe `4155.1` at `8/8 = 100%`)**.",
-        f"2. **Upgraded Bilingual Reader Book (`READINGS_KEY7.md`):** Five chapters — Executive Coverage Table (`140 -> 163 -> 227 -> 266 strict -> 272 full`), Chapter 1 Monumental & Epic (Gonur Depe `4155.1` 8/8, `2566.1` 13/13, Kish `1971.1` 8/8, unseen `M-1012` / `M-2860` / `M-5253`, catalog-double twins, and Dholavira `144.1` 10-sign v2 audit box `9/10` locked / `8/10` strict phonetic / `10/10` glossed), Chapter 2 Whole-Object Multi-Face Ledgers (**{k8b_sum['multiface_100_272']} / 606** objects), Chapter 3 Unseen Holdout Showcase (`504/563`), Chapter 4 Regional/Overseas + M2 `52` Sangam compounds + M3 5 external bridges, and Chapter 5 Complete `272`-Sign Master Glossary (`266` strict + `6` structural/architectural).",
+        f"2. **Upgraded Bilingual Reader Book (`READINGS_KEY7.md`):** Five chapters — Executive Coverage Table (`140 -> 163 -> 227 -> 266 strict -> 272 full`), Chapter 1 Monumental & Epic (Gonur Depe `4155.1` 8/8, `2566.1` 13/13, Kish `1971.1` 8/8, unseen `M-1012` / `M-2860` / `M-5253`, catalog-double twins, and Dholavira `144.1` 10-sign v2 audit box `9/10` locked / `8/10` strict phonetic / `10/10` glossed), Chapter 2 Whole-Object Multi-Face Ledgers (**{k8b_sum['multiface_100_272']} / {_mf_den_sum}** wholly intact objects), Chapter 3 Unseen Holdout Showcase (`504/563`), Chapter 4 Regional/Overseas + M2 `{_sg_n_sum}` Sangam compounds + M3 5 external bridges, and Chapter 5 Complete `272`-Sign Master Glossary (`266` strict + `6` structural/architectural).",
         f"3. **Upgraded Web Explorer Payload (`work_data/key8c/explorer_data_v3.json`):** Compact **{exp_info['kb']} KB** (`{exp_info['bytes']:,}` bytes, strictly `< 280 KB`) bundling all 11 Contract 3 keys (`meta`, `waves`, `six_wave_7family` [`115` disjoint signs, Proto-Dravidian `PhonSt` $\\chi^2_{{12}} = {drav['fisher_chi2_st']}$, $P = {drav['fisher_p_st']:.3e}$; `PhonEx` $\\chi^2_{{12}} = {drav['fisher_chi2_ex']}$, $P = {drav['fisher_p_ex']:.3e}$], `sangam_compounds`, `archaeology_locks`, `external_bridges`, `multiface_stats`, `multiface_top30`, `dholavira_signboard`, `glossary` [272 signs], and `{exp_info['n_inscriptions']}` curated strictly 100%-decoded inscriptions).",
         "",
     ]

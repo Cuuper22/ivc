@@ -97,16 +97,17 @@ def p_and_z(obs, null_arr):
     return round(mu, 4), round(sd, 4), round(z, 3), round(p, 5)
 
 
-def load_single_hw_lex(fam_label, dict_name, is_de=False, single_hw=True):
+def load_single_hw_lex(fam_label, dict_name, is_de=False, single_hw=True, keep_vowel_len=False):
     """Load CleanCognateLex and optionally restrict strictly to 1 primary headword per etymon
     (exact gold-standard Rival-1 protocol from key2a_rival_audit.py)."""
-    L = k2.CleanCognateLex(fam_label, dict_name, is_de=is_de)
+    L = k2.CleanCognateLex(fam_label, dict_name, is_de=is_de, keep_vowel_len=keep_vowel_len)
     if not single_hw:
         return L
     L.phons = [xs[:1] for xs in L.phons]
     L.phon_stems = [xs[:1] for xs in L.phon_stems]
     L.asciis = [xs[:1] for xs in L.asciis]
     L.ascii_stems = [xs[:1] for xs in L.ascii_stems]
+    L.eligible_edge_counts = {}
     for mode, key_lists in (
         ("phon_exact", L.phons),
         ("phon_stem", L.phon_stems),
@@ -133,7 +134,12 @@ def load_single_hw_lex(fam_label, dict_name, is_de=False, single_hw=True):
                         seen_pair.add(pair)
                         us.append(pair[0])
                         vs.append(pair[1])
-        L.edges[mode] = (np.array(us, dtype=np.int32), np.array(vs, dtype=np.int32))
+        u_arr = np.array(us, dtype=np.int32)
+        v_arr = np.array(vs, dtype=np.int32)
+        L.edges[mode] = (u_arr, v_arr)
+        L.eligible_edge_counts[mode] = (
+            int(np.sum(L.cid_int[u_arr] != L.cid_int[v_arr])) if len(u_arr) > 0 else 0
+        )
     return L
 
 

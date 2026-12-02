@@ -4,55 +4,54 @@
     "total_multiface_all_intact_and_frag": 921,
     "lipi_multiface_all": 824,
     "unseen_mah_multiface_all": 97,
-    "intact_multiface_raw": 606,
-    "intact_multiface_batch_dedup": 558,
-    "decoded_100pct_multiface_163_raw": 305,
-    "decoded_100pct_multiface_163_dedup": 269,
-    "decoded_100pct_multiface_227_raw": 378,
-    "decoded_100pct_multiface_227_dedup": 341,
-    "decoded_100pct_multiface_266_strict_raw": 426,
-    "decoded_100pct_multiface_266_strict_dedup": 387,
-    "decoded_100pct_multiface_272_raw": 434,
-    "decoded_100pct_multiface_272_dedup": 395,
-    "decoded_100pct_multiface_key8a_raw": 434,
-    "decoded_100pct_multiface_key8a_dedup": 395,
+    "intact_multiface_raw": 592,
+    "intact_multiface_batch_dedup": 544,
+    "decoded_100pct_multiface_163_raw": 296,
+    "decoded_100pct_multiface_163_dedup": 260,
+    "decoded_100pct_multiface_227_raw": 368,
+    "decoded_100pct_multiface_227_dedup": 331,
+    "decoded_100pct_multiface_266_strict_raw": 415,
+    "decoded_100pct_multiface_266_strict_dedup": 376,
+    "decoded_100pct_multiface_272_raw": 423,
+    "decoded_100pct_multiface_272_dedup": 384,
+    "decoded_100pct_multiface_key8a_raw": 423,
+    "decoded_100pct_multiface_key8a_dedup": 384,
     "progression": {
       "163_signs": {
-        "raw": 305,
-        "pct": 50.33,
-        "dedup": 269
+        "raw": 296,
+        "pct": 50.0,
+        "dedup": 260
       },
       "227_signs": {
-        "raw": 378,
-        "pct": 62.38,
-        "dedup": 341
+        "raw": 368,
+        "pct": 62.16,
+        "dedup": 331
       },
       "266_strict": {
-        "raw": 426,
-        "pct": 70.3,
-        "dedup": 387
+        "raw": 415,
+        "pct": 70.1,
+        "dedup": 376
       },
       "272_full": {
-        "raw": 434,
-        "pct": 71.62,
-        "dedup": 395
+        "raw": 423,
+        "pct": 71.45,
+        "dedup": 384
       }
     },
     "decoded_272_by_kind": {
-      "tablets": 369,
-      "seals": 38,
-      "pots": 3,
+      "tablets": 365,
+      "seals": 35,
+      "pots": 2,
       "copper tablets": 14,
       "other objects": 2,
-      "tags and sealings": 8
+      "tags and sealings": 5
     },
     "decoded_272_by_site": {
-      "Harappa": 361,
+      "Harappa": 358,
       "Farmana": 1,
       "Kalibangan": 5,
       "Lothal": 2,
-      "Mohenjo-daro": 59,
-      "Rupar": 1,
+      "Mohenjo-daro": 52,
       "Unknown": 1,
       "Rajanpur": 1,
       "Lakhanjo-daro": 1,
@@ -64,42 +63,42 @@
   "test_8b3a_complementarity": {
     "strict_who_meas_2face": {
       "label": "2-face WHO vs MEAS pool (batch-dedup, 272 signs)",
-      "n_objects": 375,
-      "obs_complementary": 306,
-      "obs_complementary_pct": 81.6,
-      "obs_both_who": 58,
+      "n_objects": 368,
+      "obs_complementary": 303,
+      "obs_complementary_pct": 82.34,
+      "obs_both_who": 54,
       "obs_both_meas": 11,
-      "null_repair_mean": 188.63,
+      "null_repair_mean": 187.24,
       "p_repair_5000": 0.0002,
-      "null_poolpair_mean": 180.56,
+      "null_poolpair_mean": 178.89,
       "p_poolpair_5000": 0.0002
     },
     "all_nonident_2face": {
       "label": "All non-identical 2-face objects (batch-dedup, 272 signs)",
-      "n_objects": 511,
-      "obs_complementary": 306,
-      "obs_complementary_pct": 59.88,
-      "obs_both_who": 58,
+      "n_objects": 503,
+      "obs_complementary": 303,
+      "obs_complementary_pct": 60.24,
+      "obs_both_who": 54,
       "obs_both_meas": 11,
-      "null_repair_mean": 181.85,
+      "null_repair_mean": 180.59,
       "p_repair_5000": 0.0002,
-      "null_poolpair_mean": 177.03,
+      "null_poolpair_mean": 175.24,
       "p_poolpair_5000": 0.0002
     },
     "ge2_face_nonident_with_both_who_and_meas": {
-      "k": 323,
-      "n": 534,
-      "pct": 60.49
+      "k": 319,
+      "n": 522,
+      "pct": 61.11
     }
   },
   "test_8b3b_comm_to_measure": {
-    "n_comm_unit": 351,
-    "chi2_unit": 100.33,
-    "null_chi2_unit_mean": 77.587,
-    "p_unit_5000": 0.04919,
+    "n_comm_unit": 347,
+    "chi2_unit": 105.583,
+    "null_chi2_unit_mean": 81.785,
+    "p_unit_5000": 0.05779,
     "comm_unit_table": {
       "Grain_Tax_ari_kampu_parai": {
-        "ala_cup_9.2L": 9,
+        "ala_cup_9.2L": 8,
         "kalam_111L": 0,
         "pati_1.16L": 0,
         "other_unit": 3,
@@ -134,7 +133,7 @@
         "kottai_665L": 1
       },
       "Other": {
-        "ala_cup_9.2L": 94,
+        "ala_cup_9.2L": 93,
         "kalam_111L": 1,
         "pati_1.16L": 5,
         "other_unit": 4,
@@ -148,7 +147,7 @@
         "kottai_665L": 0
       },
       "Porter_Guard_ka": {
-        "ala_cup_9.2L": 22,
+        "ala_cup_9.2L": 20,
         "kalam_111L": 7,
         "pati_1.16L": 0,
         "other_unit": 0,
@@ -176,20 +175,20 @@
         "kottai_665L": 0
       }
     },
-    "n_comm_cups": 311,
-    "chi2_cups": 68.067,
-    "null_chi2_cups_mean": 27.893,
-    "p_chi2_cups_5000": 0.006,
-    "kw_H_cups": 14.114,
-    "p_kw_cups_5000": 0.14837,
+    "n_comm_cups": 307,
+    "chi2_cups": 66.54,
+    "null_chi2_cups_mean": 27.38,
+    "p_chi2_cups_5000": 0.005,
+    "kw_H_cups": 13.383,
+    "p_kw_cups_5000": 0.17836,
     "comm_cups_summary": {
       "Grain_Tax_ari_kampu_parai": {
-        "n": 9,
-        "mean_cups": 2.89,
+        "n": 8,
+        "mean_cups": 2.88,
         "counts": {
           "1": 0,
           "2": 2,
-          "3": 6,
+          "3": 5,
           "4": 1
         }
       },
@@ -234,12 +233,12 @@
         }
       },
       "Other": {
-        "n": 92,
+        "n": 91,
         "mean_cups": 2.9,
         "counts": {
           "1": 1,
           "2": 33,
-          "3": 32,
+          "3": 31,
           "4": 26
         }
       },
@@ -254,13 +253,13 @@
         }
       },
       "Porter_Guard_ka": {
-        "n": 22,
-        "mean_cups": 3.27,
+        "n": 20,
+        "mean_cups": 3.25,
         "counts": {
           "1": 0,
           "2": 4,
-          "3": 8,
-          "4": 10
+          "3": 7,
+          "4": 9
         }
       },
       "Month_tinkal": {
@@ -286,11 +285,11 @@
     }
   },
   "test_8b3c_rank_to_contract_and_ration": {
-    "n_rank_cups": 269,
-    "kw_H_rank_cups": 3.154,
-    "p_kw_rank_cups_5000": 0.52929,
-    "elite_vs_junior_diff_cups": 0.118,
-    "p_elite_vs_junior_5000": 0.25095,
+    "n_rank_cups": 265,
+    "kw_H_rank_cups": 3.378,
+    "p_kw_rank_cups_5000": 0.4983,
+    "elite_vs_junior_diff_cups": 0.128,
+    "p_elite_vs_junior_5000": 0.22775,
     "rank_cups_summary": {
       "Manager_al": {
         "n": 9,
@@ -303,13 +302,13 @@
         }
       },
       "Junior_cikka": {
-        "n": 135,
-        "mean_cups": 2.96,
+        "n": 133,
+        "mean_cups": 2.95,
         "median_cups": 3.0,
         "dist": {
           "2": 41,
-          "4": 38,
-          "3": 55,
+          "4": 37,
+          "3": 54,
           "1": 1
         }
       },
@@ -325,81 +324,81 @@
         }
       },
       "Elite_vel_talai_ko_aracu": {
-        "n": 37,
+        "n": 36,
         "mean_cups": 3.08,
         "median_cups": 3.0,
         "dist": {
           "2": 11,
-          "3": 12,
+          "3": 11,
           "4": 14
         }
       },
       "Guard_Porter_ka": {
-        "n": 15,
-        "mean_cups": 3.27,
-        "median_cups": 3.0,
+        "n": 14,
+        "mean_cups": 3.29,
+        "median_cups": 3.5,
         "dist": {
-          "3": 5,
+          "3": 4,
           "4": 7,
           "2": 3
         }
       }
     },
-    "n_rank_partner_class": 435,
-    "chi2_rank_partner_class": 67.116,
-    "null_chi2_rp_mean": 34.255,
-    "p_rank_partner_class_5000": 0.0008,
+    "n_rank_partner_class": 427,
+    "chi2_rank_partner_class": 61.827,
+    "null_chi2_rp_mean": 32.226,
+    "p_rank_partner_class_5000": 0.0014,
     "rank_partner_table": {
       "Manager_al": {
         "MEASURE_RATION": 9,
-        "WHO_OFFICE_HOUSE": 7,
+        "WHO_OFFICE_HOUSE": 6,
         "COUNT_ONLY": 0,
         "OTHER_UNDEC": 0,
         "COMMODITY_TAX_SHARE": 4
       },
       "Junior_cikka": {
-        "MEASURE_RATION": 146,
+        "MEASURE_RATION": 145,
         "WHO_OFFICE_HOUSE": 7,
         "COUNT_ONLY": 1,
         "OTHER_UNDEC": 3,
         "COMMODITY_TAX_SHARE": 14
       },
       "Elite_vel_talai_ko_aracu": {
-        "MEASURE_RATION": 40,
-        "WHO_OFFICE_HOUSE": 16,
+        "MEASURE_RATION": 39,
+        "WHO_OFFICE_HOUSE": 15,
         "COUNT_ONLY": 2,
         "OTHER_UNDEC": 10,
         "COMMODITY_TAX_SHARE": 7
       },
       "House_kuti_palli": {
         "MEASURE_RATION": 82,
-        "WHO_OFFICE_HOUSE": 25,
+        "WHO_OFFICE_HOUSE": 23,
         "COUNT_ONLY": 2,
         "OTHER_UNDEC": 15,
         "COMMODITY_TAX_SHARE": 23
       },
       "Guard_Porter_ka": {
-        "MEASURE_RATION": 16,
+        "MEASURE_RATION": 15,
         "WHO_OFFICE_HOUSE": 1,
         "COUNT_ONLY": 0,
         "OTHER_UNDEC": 0,
-        "COMMODITY_TAX_SHARE": 5
+        "COMMODITY_TAX_SHARE": 4
       }
     }
   },
   "test_8b3d_numeral_arithmetic": {
     "batch_dedup": {
       "label": "Batch-dedup multi-face objects (272 signs)",
-      "n_objects": 142,
-      "obs_eq_f1_f2": 48,
-      "obs_eq_pct": 33.8,
-      "null_eq_mean": 39.99,
-      "p_eq_5000": 0.05139,
+      "n_objects": 139,
+      "obs_eq_f1_f2": 47,
+      "obs_eq_pct": 33.81,
+      "null_eq_mean": 39.62,
+      "p_eq_5000": 0.05719,
       "obs_prod12_f1_f2": 5,
-      "obs_prod12_pct": 3.52,
-      "null_prod12_mean": 12.49,
-      "p_prod12_5000": 0.999,
-      "obs_any_facepair_eq": 50,
+      "obs_prod12_pct": 3.6,
+      "null_prod12_mean": 12.5,
+      "p_prod12_5000": 0.9986,
+      "obs_any_facepair_eq": 49,
       "obs_any_facepair_prod12": 5,
       "examples_eq": [
         "176-740-400 || 176-740-400 || 033-700 || 033-700",
@@ -425,16 +424,16 @@
     },
     "raw_physical": {
       "label": "Raw physical multi-face objects (272 signs)",
-      "n_objects": 163,
-      "obs_eq_f1_f2": 49,
-      "obs_eq_pct": 30.06,
-      "null_eq_mean": 47.21,
-      "p_eq_5000": 0.39032,
+      "n_objects": 160,
+      "obs_eq_f1_f2": 48,
+      "obs_eq_pct": 30.0,
+      "null_eq_mean": 46.86,
+      "p_eq_5000": 0.43591,
       "obs_prod12_f1_f2": 24,
-      "obs_prod12_pct": 14.72,
-      "null_prod12_mean": 20.69,
-      "p_prod12_5000": 0.20796,
-      "obs_any_facepair_eq": 70,
+      "obs_prod12_pct": 15.0,
+      "null_prod12_mean": 20.71,
+      "p_prod12_5000": 0.20556,
+      "obs_any_facepair_eq": 69,
       "obs_any_facepair_prod12": 24,
       "examples_eq": [
         "176-740-400 || 176-740-400 || 033-700 || 033-700",

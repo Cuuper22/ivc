@@ -41,8 +41,8 @@ OUT_PATH = os.path.join(ROOT, "work_data", "key2a", "rival_audit.json")
 class SingleHWLex(k2.CleanCognateLex):
     """Strict 1-Primary-Headword-Only version of CleanCognateLex (ZERO secondary forms per etymon!)."""
 
-    def __init__(self, fam_label, dict_name, is_de=False):
-        super().__init__(fam_label, dict_name, is_de=is_de)
+    def __init__(self, fam_label, dict_name, is_de=False, keep_vowel_len=False):
+        super().__init__(fam_label, dict_name, is_de=is_de, keep_vowel_len=keep_vowel_len)
         # Truncate every etymon strictly to its SINGLE primary headword (index 0)!
         self.phons = [[ps[0]] for ps in self.phons]
         self.phon_stems = [[ps[0]] for ps in self.phon_stems]
@@ -51,6 +51,7 @@ class SingleHWLex(k2.CleanCognateLex):
         self.skels = [[ps[0]] for ps in self.skels]
         # Rebuild exact static homophone edges on single-headword forms only!
         self.edges = {}
+        self.eligible_edge_counts = {}
         self.key_maps = {}
         for mode, key_lists in (
             ('phon_exact', self.phons),
@@ -73,7 +74,12 @@ class SingleHWLex(k2.CleanCognateLex):
                         v = idxs[b]
                         us.append(u if u < v else v)
                         vs.append(v if u < v else u)
-            self.edges[mode] = (np.array(us, dtype=np.int32), np.array(vs, dtype=np.int32))
+            u_arr = np.array(us, dtype=np.int32)
+            v_arr = np.array(vs, dtype=np.int32)
+            self.edges[mode] = (u_arr, v_arr)
+            self.eligible_edge_counts[mode] = (
+                int(np.sum(self.cid_int[u_arr] != self.cid_int[v_arr])) if len(u_arr) > 0 else 0
+            )
 
 
 # Ultra-clean A2c: remove botanical 'cotton' on 390 (strictly woven cloth/thread/yarn/linen/textile)

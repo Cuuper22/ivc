@@ -255,7 +255,7 @@ SANGAM_EPIGRAPHY_ENTRIES = [
     ("TAM02", "aṭikkuṭi", "house_clan", "pure_dravidian", "72+1655", "aṭi+kuṭi", "original/base/subordinate household", "U. Madras Tamil Lexicon (aṭikkuṭi/aṭikkuṭil)"),
     ("TAM03", "ciṟukuṭi", "house_clan", "pure_dravidian", "1594+1655", "ciṟu+kuṭi", "small village, hamlet, settlement", "Puṟanāṉūṟu 127, 329; Akaṉāṉūṟu 208; Malaipaṭukaṭām"),
     ("TAM04", "mutukuṭi", "house_clan", "pure_dravidian", "4954+1655", "mutu+kuṭi", "ancient noble clan/house", "Puṟanāṉūṟu 287, 312; Tolkāppiyam"),
-    ("TAM05", "orukuṭi", "house_clan", "pure_dravidian", "990+1655", "oru+kuṭi", "single household/lineage", "Tirukkuṟaḷ 1029; Classical Tamil"),
+    ("TAM05", "orukuṭi", "house_clan", "pure_dravidian", "990+1655", "oru+kuṭi", "single household/lineage", "Sangam (Puṟanāṉūṟu 183.5: orukuṭip piṟanta); Classical Tamil"),
     ("TAM06", "kuṭiyiṟai", "admin_title", "pure_dravidian", "1655+521", "kuṭi+iṟai", "household tax, tenant assessment", "Chola/Pandya inscriptions; U. Madras Tamil Lexicon"),
     ("TAM07", "vēḷir", "admin_title", "pure_dravidian", "5545", "vēḷ+ir", "Velir chieftains, hereditary lineage lords", "Puṟanāṉūṟu 24, 201; Tolkāppiyam; Tamil-Brahmi"),
     ("TAM08", "vēḷāḷaṉ", "admin_title", "pure_dravidian", "5545+399", "vēḷ+āḷ+aṉ", "landed chief, agricultural estate-holder", "Tolkāppiyam; Puṟanāṉūṟu; Tamil Lexicon"),

@@ -550,6 +550,11 @@ def run_module1_copper(core: dict, nshuf: int, seed: int) -> dict:
     }
 
     # Lock #2: 923 (*maruppu 'tusk/ivory') <-> Elephant reverse
+    # IMPORTANT (Zero-Circularity Disclosure): Key3A originally locked 923 -> *maruppu citing
+    # the 6/7 elephant copper-tablet cue; therefore 923 <-> Elephant is reported transparently as a
+    # DISCOVERY-STAGE pictorial bilingual (not independent post-hoc validation), and M77 is audited
+    # both across all 135 copper tablets (where all 6 positives are partnered=True concordant records)
+    # and on the 25 wholly unpartnered M77 copper tablets (0 intact unpartnered elephants; 3349 is damaged).
     has_923_L = df_L["text"].apply(lambda t: "923" in extract_readable_tokens(t))
     is_elep_L = (df_L["pic"] == "elephant") | (df_L["cat"] == "Elep")
     a2L = int((has_923_L & is_elep_L).sum())
@@ -566,6 +571,29 @@ def run_module1_copper(core: dict, nshuf: int, seed: int) -> dict:
     d2M = int((~has_923_M & ~is_elep_M).sum())
     p_923_M = fisher_1sided_greater(a2M, b2M, c2M, d2M)
 
+    # Audit exact partnered status of every M77 copper tablet via mahadevan_parsed.csv + r3
+    r3_m_part = {}
+    with open(WORK_DATA / "reader_v3" / "corpus_soundfree_readings.csv", encoding="utf-8") as fh:
+        for rr in csv.DictReader(fh):
+            if rr["catalogue"] == "Mahadevan":
+                r3_m_part[rr["id"].strip()] = rr["partnered"] == "True"
+    m_tnum_to_ids = collections.defaultdict(list)
+    with open(WORK_DATA / "mahadevan_parsed.csv", encoding="utf-8") as fh:
+        for idx_m, rr in enumerate(csv.DictReader(fh)):
+            m_tnum_to_ids[rr["textnum"].strip()].append(str(idx_m))
+
+    is_wholly_unp_M = df_M["textnum"].apply(
+        lambda tn: bool(m_tnum_to_ids.get(tn.strip()))
+        and all(not r3_m_part.get(mid, True) for mid in m_tnum_to_ids[tn.strip()])
+    )
+    a2Mu = int((has_923_M & is_elep_M & is_wholly_unp_M).sum())
+    b2Mu = int((has_923_M & ~is_elep_M & is_wholly_unp_M).sum())
+    c2Mu = int((~has_923_M & is_elep_M & is_wholly_unp_M).sum())
+    d2Mu = int((~has_923_M & ~is_elep_M & is_wholly_unp_M).sum())
+    p_923_Mu = fisher_1sided_greater(a2Mu, b2Mu, c2Mu, d2Mu)
+    m77_pos_elep_tnums = sorted(df_M[has_923_M & is_elep_M]["textnum"].tolist())
+    m77_unp_elep_tnums = sorted(df_M[is_elep_M & is_wholly_unp_M]["textnum"].tolist())
+
     # Seal-corpus contrast for 923
     seal_923_animals = collections.Counter()
     seal_923_total = 0
@@ -579,6 +607,8 @@ def run_module1_copper(core: dict, nshuf: int, seed: int) -> dict:
         "sign": "923",
         "locked_root": lex227["923"]["root_or_gloss"],
         "source_lever": lex227["923"]["source_lever"],
+        "reuses_key3a_discovery_evidence": True,
+        "independence_status": "discovery_stage_bilingual_not_independent_validation",
         "formula": "706/705-033-923-740[-001]",
         "lipi_923_elephant_table": [[a2L, b2L], [c2L, d2L]],
         "lipi_elephants_carrying_923": f"{a2L}/{a2L + c2L}",
@@ -590,6 +620,17 @@ def run_module1_copper(core: dict, nshuf: int, seed: int) -> dict:
         "m77_923_elephant_table": [[a2M, b2M], [c2M, d2M]],
         "m77_elephants_carrying_923": f"{a2M}/{a2M + c2M}",
         "m77_fisher_p_1sided": p_923_M,
+        "m77_partnered_positive_textnums": m77_pos_elep_tnums,
+        "m77_all_6_positives_are_partnered_with_lipi": (a2Mu == 0 and a2M == 6),
+        "m77_wholly_unpartnered_n": int(is_wholly_unp_M.sum()),
+        "m77_wholly_unpartnered_table": [[a2Mu, b2Mu], [c2Mu, d2Mu]],
+        "m77_wholly_unpartnered_fisher_p_1sided": p_923_Mu,
+        "m77_wholly_unpartnered_elephant_textnums": m77_unp_elep_tnums,
+        "m77_unpartnered_note": (
+            "All 6 positive M77 elephant tablets (1711, 3328, 3336, 3356, 3368, 3392) are partnered=True "
+            "concordant catalogings of Lipi records; the sole unpartnered M77 elephant (3349) has its "
+            "sign-3 slot damaged (705-033-000-740), leaving 0 new-object positive replications."
+        ),
         "seal_corpus_923_contrast": {
             "n_seals_with_923": seal_923_total,
             "animal_breakdown": dict(seal_923_animals.most_common()),
@@ -709,21 +750,27 @@ def run_module1_copper(core: dict, nshuf: int, seed: int) -> dict:
         })
 
     n_dedup_fams = len(dedup_fams)
-    # Primary strictly zero-circularity obverse-only 2-pair semantic alignment across distinct families
+    # Descriptive 2-pair summary (includes discovery-stage 923) + strictly independent 407-only alignment
     has_923_f = np.array(["923" in f["obv_toks"] for f in dedup_fams], dtype=bool)
     is_elep_f = np.array(["ELEPHANT" in f["emblem_tags"] for f in dedup_fams], dtype=bool)
     has_407_f = np.array(["407" in f["obv_toks"] for f in dedup_fams], dtype=bool)
     is_plant_f = np.array(["PLANT_VESSEL_PF" in f["emblem_tags"] for f in dedup_fams], dtype=bool)
 
     obs_align_obv_only_2 = int((has_923_f & is_elep_f).sum() + (has_407_f & is_plant_f).sum())
+    obs_align_indep_407 = int((has_407_f & is_plant_f).sum())
     null_align_2 = np.zeros(nshuf, dtype=np.int32)
+    null_align_407 = np.zeros(nshuf, dtype=np.int32)
     for t in range(nshuf):
         perm = rng.permutation(n_dedup_fams)
         a_e = int((has_923_f & is_elep_f[perm]).sum())
         a_p = int((has_407_f & is_plant_f[perm]).sum())
         null_align_2[t] = a_e + a_p
+        null_align_407[t] = a_p
 
     family_perm_2 = p_and_z_ge(obs_align_obv_only_2, null_align_2)
+    family_perm_2["includes_key3a_discovery_923"] = True
+    family_perm_407 = p_and_z_ge(obs_align_indep_407, null_align_407)
+    family_perm_407["strictly_zero_circularity"] = True
 
     # Individual exact Fishers across the n=27 distinct families
     f923_a = int((has_923_f & is_elep_f).sum())
@@ -735,8 +782,16 @@ def run_module1_copper(core: dict, nshuf: int, seed: int) -> dict:
     f407_c = int((~has_407_f & is_plant_f).sum())
     f407_d = int((~has_407_f & ~is_plant_f).sum())
     indiv_fam_fishers = {
-        "923_x_ELEPHANT": {"table": [[f923_a, f923_b], [f923_c, f923_d]], "p_1sided": fisher_1sided_greater(f923_a, f923_b, f923_c, f923_d)},
-        "407_x_PLANT_VESSEL_PF": {"table": [[f407_a, f407_b], [f407_c, f407_d]], "p_1sided": fisher_1sided_greater(f407_a, f407_b, f407_c, f407_d)},
+        "923_x_ELEPHANT": {
+            "table": [[f923_a, f923_b], [f923_c, f923_d]],
+            "p_1sided": fisher_1sided_greater(f923_a, f923_b, f923_c, f923_d),
+            "reuses_key3a_discovery_evidence": True,
+        },
+        "407_x_PLANT_VESSEL_PF": {
+            "table": [[f407_a, f407_b], [f407_c, f407_d]],
+            "p_1sided": fisher_1sided_greater(f407_a, f407_b, f407_c, f407_d),
+            "strictly_zero_circularity": True,
+        },
     }
 
     # Non-circular 341-twin exact check: among all families NOT carrying PF_341, does a 1-sign obverse indel
@@ -932,6 +987,7 @@ def run_module1_copper(core: dict, nshuf: int, seed: int) -> dict:
             "lock2_923_elephant": lock2_923_elephant,
             "dedup_family_permutation": {
                 "n_distinct_emblem_families": n_dedup_fams,
+                "obverse_only_independent_407_only": family_perm_407,
                 "obverse_only_two_pair_923_407": family_perm_2,
                 "individual_family_fishers": indiv_fam_fishers,
                 "noncircular_341_indel_twin_stag_check": noncirc_341_twin_check,
@@ -2531,10 +2587,10 @@ def render_markdown_report(summary: dict) -> str:
         "## Headline Wins",
         "",
         f"1. **Copper-Tablet Emblem-Sign Bilinguals (Feature 6):** Mohenjo-daro's `{cw['n_lipi_ctabs']}` Lipi copper tablets decode **`{cw['decoded_227_tokens']}/{cw['clean_obverse_tokens']}` (`{cw['decoded_227_token_pct']}%`)** of clean obverse tokens and **`{cw['intact_full_227_faces']}/{cw['intact_obverse_faces']}` (`{cw['intact_full_227_pct']}%`)** intact faces 100%. "
-        f"Locked **`923 = {l2['locked_root']}`** maps onto **`{l2['lipi_elephants_carrying_923']}`** Elephant copper tablets (`Fisher P = {fmt_p(l2['lipi_fisher_p_1sided'])}`) and replicates independently in M77 (**`{l2['m77_elephants_carrying_923']}`**, `P = {fmt_p(l2['m77_fisher_p_1sided'])}`). "
-        f"Locked **`341 = {l1['locked_root']}`** sits solo on the reverse of `503-615-740` (`{l1['obverse_short_lipi_341_copies']}/{l1['obverse_short_lipi_copies']}` Lipi, `{l1['obverse_short_m77_x184_copies']}/{l1['obverse_short_m77_copies']}` M77 `X184`) mirroring its `{l1['twin_lipi_copies']}`-copy Stag twin `503-615-752-740` (`{l1['twin_lipi_eye_stag']}/{l1['twin_lipi_eye_specific_total']}` eye-verified stag; `{l1['twin_m77_fs_147_145']}/{l1['twin_m77_fs_coded_total']}` M77 `fs=147/145`; `P = {fmt_p(l1['fisher_341_on_503_615_among_picsign_ctab']['p_1sided'])}` among picture-face tablets). "
+        f"Discovery-stage bilingual **`923 = {l2['locked_root']}`** (originally locked in Key #3A using the elephant-tablet cue; NOT independent post-hoc validation) maps onto **`{l2['lipi_elephants_carrying_923']}`** Elephant copper tablets in Lipi (`Fisher P = {fmt_p(l2['lipi_fisher_p_1sided'])}`) and `{l2['m77_elephants_carrying_923']}` across all 135 M77 copper tablets (`P = {fmt_p(l2['m77_fisher_p_1sided'])}`; note all 6 positives are `partnered=True` concordant catalogings of Lipi records, while the 25 wholly unpartnered M77 copper tablets contain 0 intact elephants — sole unpartnered elephant `3349` is damaged `705-033-000-740`, `P = 1.0`). "
+        f"Strictly independent **`341 = {l1['locked_root']}`** sits solo on the reverse of `503-615-740` (`{l1['obverse_short_lipi_341_copies']}/{l1['obverse_short_lipi_copies']}` Lipi, `{l1['obverse_short_m77_x184_copies']}/{l1['obverse_short_m77_copies']}` M77 `X184`) mirroring its `{l1['twin_lipi_copies']}`-copy Stag twin `503-615-752-740` (`{l1['twin_lipi_eye_stag']}/{l1['twin_lipi_eye_specific_total']}` eye-verified stag; `{l1['twin_m77_fs_147_145']}/{l1['twin_m77_fs_coded_total']}` M77 `fs=147/145`; `P = {fmt_p(l1['fisher_341_on_503_615_among_picsign_ctab']['p_1sided'])}` among picture-face tablets). "
         f"The strict `{pf9['n_signs']}` single-sign picture-face class achieves **`{pf9['events_lipi_unweighted']['ctab_in_set']}/{pf9['events_lipi_unweighted']['tot_in_set']}` (`{pf9['events_lipi_unweighted']['set_ctab_pct']}%`)** copper concentration (`Fisher P = {fmt_p(pf9['events_lipi_unweighted']['fisher_p_1sided'])}`, rarity-matched `P = {fmt_p(pf9['rarity_matched_perm_picface_share']['p_perm'])}`). "
-        f"Deduplicated across `{dfp['n_distinct_emblem_families']}` distinct emblem families, strictly zero-circularity obverse-only semantic emblem alignment (`923 *maruppu` ↔ `ELEPHANT` + `407 *kōṭi` ↔ `PLANT_VESSEL_PF`) yields **`{int(dfp['obverse_only_two_pair_923_407']['obs'])}`** hits vs null `{dfp['obverse_only_two_pair_923_407']['null_mean']:.3f}` (**`z = {dfp['obverse_only_two_pair_923_407']['z']:+.2f}, P = {fmt_p(dfp['obverse_only_two_pair_923_407']['p_perm'])}`**).",
+        f"Deduplicated across `{dfp['n_distinct_emblem_families']}` distinct emblem families, strictly zero-circularity **`407 *kōṭi` ↔ `PLANT_VESSEL_PF`** passes at exact Fisher **`P = {fmt_p(dfp['individual_family_fishers']['407_x_PLANT_VESSEL_PF']['p_1sided'])}`** (`perm P = {fmt_p(dfp['obverse_only_independent_407_only']['p_perm'])}`; descriptive 2-pair summary incl. discovery-stage `923`: `{int(dfp['obverse_only_two_pair_923_407']['obs'])}` hits, `P = {fmt_p(dfp['obverse_only_two_pair_923_407']['p_perm'])}`).",
         f"2. **Meluhha Trade-Loan Endemism Stratification (Feature 7 / Key #4E Rescue):** Fixing `key4e`'s `sk[:2]` prefix-truncation null bleed (`sk in tskels`) + strictly pre-registered provenance stratification elevates `Dravidian_2Lang` to **`{mel['exact_skeleton_primary']['S1_StrictIndusPlusTop_5']['Dravidian_2Lang']['hits']}/{mel['exact_skeleton_primary']['S1_StrictIndusPlusTop_5']['Dravidian_2Lang']['K_tested']}` (`z = {mel['exact_skeleton_primary']['S1_StrictIndusPlusTop_5']['Dravidian_2Lang']['z']:+.2f}, P = {fmt_p(mel['exact_skeleton_primary']['S1_StrictIndusPlusTop_5']['Dravidian_2Lang']['p_perm'])}`)** on `S1_StrictIndusPlusTop_5` and **`{mel['exact_skeleton_primary']['S1_StrictIndus_NoTop_4']['Dravidian_2Lang']['hits']}/{mel['exact_skeleton_primary']['S1_StrictIndus_NoTop_4']['Dravidian_2Lang']['K_tested']}` (`z = {mel['exact_skeleton_primary']['S1_StrictIndus_NoTop_4']['Dravidian_2Lang']['z']:+.2f}, P = {fmt_p(mel['exact_skeleton_primary']['S1_StrictIndus_NoTop_4']['Dravidian_2Lang']['p_perm'])}`)** with zero toponyms, while ALL 6 rivals plus larger daughter controls (`Indo-Aryan_Turner`, `Munda_Santali`) score **0 hits across all evaluated items (`P = 1.000`; self-source-excluded items omitted per family)**, dropping to **`{mel['exact_skeleton_primary']['S12_TransitMineralsZagros_10']['Dravidian_2Lang']['hits']}/{mel['exact_skeleton_primary']['S12_TransitMineralsZagros_10']['Dravidian_2Lang']['K_tested']}` (`P = {fmt_p(mel['exact_skeleton_primary']['S12_TransitMineralsZagros_10']['Dravidian_2Lang']['p_perm'])}`)** on Zagros/Oman transit minerals.",
         f"3. **Pre-City `2650–2550 BCE` Continuity & Unicorn `W`-Workshop Stratification (Feature 8):** All `{pre['precity_38']['total_rows']}` Pre-City objects decode **`{pre['precity_38']['readable_summary']['decoded_227_tok']}/{pre['precity_38']['readable_summary']['n_tokens']}` (`{pre['precity_38']['readable_summary']['decoded_227_tok_pct']}%`)** readable tokens identically across `227`/`224`/`220` tiers, with **`100%`** decoding on Dholavira Stage I (`4164`, `7/7`), Stage II (`951`, `4/4`; `4289`, `2/2`), `Rhd-1` (`2/2`), and deep DK-G Early I `M-1691` (`7/7`) & `M-369` (`11/11`). "
         f"Across `{an['join_verification']['animal_base_rows']:,}` Lipi seals, Composite+Goat avoid the full 14-sign `Star-Clan` domain (**`{an['test8b2_composite_goat_star_avoidance']['star_full_14']['all_beast_cg_sites_1532']['cg_hits']}/{an['test8b2_composite_goat_star_avoidance']['star_full_14']['all_beast_cg_sites_1532']['cg_n']}` vs `{an['test8b2_composite_goat_star_avoidance']['star_full_14']['all_beast_cg_sites_1532']['other_hits']}/{an['test8b2_composite_goat_star_avoidance']['star_full_14']['all_beast_cg_sites_1532']['other_n']}`, `Fisher P = {fmt_p(an['test8b2_composite_goat_star_avoidance']['star_full_14']['all_beast_cg_sites_1532']['fisher_p_2sided'])}`**), while Unicorn stand-letter `W` carries massive late seals (`{an['test8b4_unicorn_stand_letters']['physical_area_and_depth']['intact_825_area_mm2']['w_median']} mm²` vs `{an['test8b4_unicorn_stand_letters']['physical_area_and_depth']['intact_825_area_mm2']['non_w_median']} mm²`, `P = {fmt_p(an['test8b4_unicorn_stand_letters']['physical_area_and_depth']['intact_825_area_mm2']['mannwhitney_p_2sided'])}`), enriches the `6 × 12` domain matrix (`χ² = {an['test8b4_unicorn_stand_letters']['matrix_6x12_intact_tokens_site2']['obs']:.2f}, P = {fmt_p(an['test8b4_unicorn_stand_letters']['matrix_6x12_intact_tokens_site2']['p_perm'])}`), and locks **`405`** at **`{an['test8b4_unicorn_stand_letters']['w_workshop_sign_proof']['405']['w_share_of_sign']}`** on `W` (`site|size P = {fmt_p(an['test8b4_unicorn_stand_letters']['w_workshop_sign_proof']['405']['site2_sz3_perm']['p_perm'])}`) while depleting its standard twin **`390`** (`P_under = {fmt_p(an['test8b4_unicorn_stand_letters']['w_workshop_sign_proof']['390']['site2_sz3_perm']['p_perm'])}`).",
@@ -2556,9 +2612,9 @@ def render_markdown_report(summary: dict) -> str:
         f"- **Only 2 outside-copper occurrences across the entire Lipi corpus:** `{pf9['outside_copper_occurrences']}`.",
         "",
         "### Test 6B & 6C — Bilingual Locks, Family-Level Permutation & `176 / 384` Slot-Swap",
-        f"- **Lock #1 (`341 = {l1['locked_root']}` ↔ Stag Reverse):** `503-615-740` carries `341` on `{l1['obverse_short_lipi_341_copies']}/{l1['obverse_short_lipi_copies']}` Lipi copies (`{', '.join(l1['obverse_short_lipi_341_ids'])}`) and `X184` on `{l1['obverse_short_m77_x184_copies']}/{l1['obverse_short_m77_copies']}` M77 copies (`{', '.join(l1['obverse_short_m77_x184_ids'])}`), paired with its `{l1['twin_lipi_copies']}`-copy stag twin `503-615-752-740` (`{l1['twin_lipi_eye_stag']}/{l1['twin_lipi_eye_specific_total']}` eye stag; `{l1['twin_m77_fs_147_145']}/{l1['twin_m77_fs_coded_total']}` M77 `fs=147/145`). Exact Fisher of `341` on `503-615-*`: `P = {fmt_p(l1['fisher_341_on_503_615_all_ctab']['p_1sided'])}` (all ctab) / **`P = {fmt_p(l1['fisher_341_on_503_615_among_picsign_ctab']['p_1sided'])}`** (among `picsign` ctabs); non-circular 1-sign-indel twin check across the other `{dfp['noncircular_341_indel_twin_stag_check']['n_other_families']}` distinct families: `{dfp['noncircular_341_indel_twin_stag_check']['twin_stag_hits']}/{dfp['noncircular_341_indel_twin_stag_check']['n_1indel_twins_of_pf341']}` twin lands in the `{dfp['noncircular_341_indel_twin_stag_check']['n_stag_picture_families']}` actual stag-picture {'family' if dfp['noncircular_341_indel_twin_stag_check']['n_stag_picture_families'] == 1 else 'families'} (`Fisher P = {fmt_p(dfp['noncircular_341_indel_twin_stag_check']['fisher_p_1sided'])}`). *Caveat:* {l1['honest_caveat_3rd_copy']}",
-        f"- **Lock #2 (`923 = {l2['locked_root']}` ↔ Elephant Reverse):** Lipi `{l2['lipi_elephants_carrying_923']}` elephant ctabs carry `923` (`table={l2['lipi_923_elephant_table']}`, **`P = {fmt_p(l2['lipi_fisher_p_1sided'])}`**); independent M77 `{l2['m77_elephants_carrying_923']}` (`table={l2['m77_923_elephant_table']}`, **`P = {fmt_p(l2['m77_fisher_p_1sided'])}`**). On Lipi seals (`n={l2['seal_corpus_923_contrast']['n_seals_with_923']}`), `923` appears mostly on unicorns (`{l2['seal_corpus_923_contrast']['animal_breakdown']}`).",
-        f"- **Deduplicated Family-Level Permutation (`n = {dfp['n_distinct_emblem_families']}` distinct families, zero copy inflation, zero circularity):** Primary obverse-only 2-pair alignment (`923 *maruppu` ↔ `ELEPHANT`, `407 *kōṭi` ↔ `PLANT_VESSEL_PF`) = **`{int(dfp['obverse_only_two_pair_923_407']['obs'])}`** vs null `{dfp['obverse_only_two_pair_923_407']['null_mean']:.3f} ± {dfp['obverse_only_two_pair_923_407']['null_sd']:.3f}` (**`z = {dfp['obverse_only_two_pair_923_407']['z']:+.2f}, P = {fmt_p(dfp['obverse_only_two_pair_923_407']['p_perm'])}`**; individual exact family Fishers: `923×ELEPHANT P = {fmt_p(dfp['individual_family_fishers']['923_x_ELEPHANT']['p_1sided'])}`, `407×PLANT_VESSEL_PF P = {fmt_p(dfp['individual_family_fishers']['407_x_PLANT_VESSEL_PF']['p_1sided'])}`). All `{len(dfp['plant_vessel_families_with_407'])}/{len(dfp['plant_vessel_families'])}` plant-vessel picture-face families carry `407 (*kōṭi)` on their obverse.",
+        f"- **Lock #1 (`341 = {l1['locked_root']}` ↔ Stag Reverse — Independent):** `503-615-740` carries `341` on `{l1['obverse_short_lipi_341_copies']}/{l1['obverse_short_lipi_copies']}` Lipi copies (`{', '.join(l1['obverse_short_lipi_341_ids'])}`) and `X184` on `{l1['obverse_short_m77_x184_copies']}/{l1['obverse_short_m77_copies']}` M77 copies (`{', '.join(l1['obverse_short_m77_x184_ids'])}`), paired with its `{l1['twin_lipi_copies']}`-copy stag twin `503-615-752-740` (`{l1['twin_lipi_eye_stag']}/{l1['twin_lipi_eye_specific_total']}` eye stag; `{l1['twin_m77_fs_147_145']}/{l1['twin_m77_fs_coded_total']}` M77 `fs=147/145`). Exact Fisher of `341` on `503-615-*`: `P = {fmt_p(l1['fisher_341_on_503_615_all_ctab']['p_1sided'])}` (all ctab) / **`P = {fmt_p(l1['fisher_341_on_503_615_among_picsign_ctab']['p_1sided'])}`** (among `picsign` ctabs); non-circular 1-sign-indel twin check across the other `{dfp['noncircular_341_indel_twin_stag_check']['n_other_families']}` distinct families: `{dfp['noncircular_341_indel_twin_stag_check']['twin_stag_hits']}/{dfp['noncircular_341_indel_twin_stag_check']['n_1indel_twins_of_pf341']}` twin lands in the `{dfp['noncircular_341_indel_twin_stag_check']['n_stag_picture_families']}` actual stag-picture {'family' if dfp['noncircular_341_indel_twin_stag_check']['n_stag_picture_families'] == 1 else 'families'} (`Fisher P = {fmt_p(dfp['noncircular_341_indel_twin_stag_check']['fisher_p_1sided'])}`). *Caveat:* {l1['honest_caveat_3rd_copy']}",
+        f"- **Lock #2 (`923 = {l2['locked_root']}` ↔ Elephant Reverse — Discovery-Stage Key #3A Bilingual, NOT Independent Validation):** Lipi `{l2['lipi_elephants_carrying_923']}` elephant ctabs carry `923` (`table={l2['lipi_923_elephant_table']}`, `P = {fmt_p(l2['lipi_fisher_p_1sided'])}`); full M77 catalog `{l2['m77_elephants_carrying_923']}` (`table={l2['m77_923_elephant_table']}`, `P = {fmt_p(l2['m77_fisher_p_1sided'])}`), where all 6 positives (`{', '.join(l2['m77_partnered_positive_textnums'])}`) are `partnered=True` concordant catalogings of Lipi objects; strictly unpartnered M77 subset (`n={l2['m77_wholly_unpartnered_n']}`): `table={l2['m77_wholly_unpartnered_table']}` (`P = {fmt_p(l2['m77_wholly_unpartnered_fisher_p_1sided'])}`, sole unpartnered elephant `3349` damaged `705-033-000-740`). On Lipi seals (`n={l2['seal_corpus_923_contrast']['n_seals_with_923']}`), `923` appears mostly on unicorns (`{l2['seal_corpus_923_contrast']['animal_breakdown']}`).",
+        f"- **Deduplicated Family-Level Permutation (`n = {dfp['n_distinct_emblem_families']}` distinct families, zero copy inflation):** Strictly zero-circularity **`407 *kōṭi` ↔ `PLANT_VESSEL_PF`** passes at exact Fisher **`P = {fmt_p(dfp['individual_family_fishers']['407_x_PLANT_VESSEL_PF']['p_1sided'])}`** (`perm z = {dfp['obverse_only_independent_407_only']['z']:+.2f}, P = {fmt_p(dfp['obverse_only_independent_407_only']['p_perm'])}`; all `{len(dfp['plant_vessel_families_with_407'])}/{len(dfp['plant_vessel_families'])}` plant-vessel picture-face families carry `407`). Descriptive 2-pair summary (incl. discovery-stage `923`): `{int(dfp['obverse_only_two_pair_923_407']['obs'])}` vs null `{dfp['obverse_only_two_pair_923_407']['null_mean']:.3f} ± {dfp['obverse_only_two_pair_923_407']['null_sd']:.3f}` (`z = {dfp['obverse_only_two_pair_923_407']['z']:+.2f}, P = {fmt_p(dfp['obverse_only_two_pair_923_407']['p_perm'])}`; `923×ELEPHANT` family Fisher `P = {fmt_p(dfp['individual_family_fishers']['923_x_ELEPHANT']['p_1sided'])}`).",
         f"- **Test 6C (`176 / 384` Slot-Swap on `{sw['family_template']}`):** `176 = {sw['sign_176_root']}` vs `384 = {sw['sign_384_root']}`; Lipi complete `{sw['lipi_complete_copies']['384']} vs {sw['lipi_complete_copies']['176']}` (all `{sw['lipi_all_copies']['384']} vs {sw['lipi_all_copies']['176']}`), M77 `{sw['m77_copies']['384']} vs {sw['m77_copies']['176']}`; full-corpus `(L, R)` frame overlap = **`{sw['shared_frames']}/{sw['min_frame_set']} = {sw['frame_overlap']:.4f}`** vs matched random mean **`{sw['frame_overlap_perm']['null_mean']:.4f}`** (**`P = {fmt_p(sw['frame_overlap_perm']['p_perm'])}`**); out-of-copper zero-leakage sensitivity check = **`{sw['out_of_copper_zero_leakage']['shared_frames']}/{sw['out_of_copper_zero_leakage']['min_frame_set']} = {sw['out_of_copper_zero_leakage']['frame_overlap']:.4f}`** vs matched random mean **`{sw['out_of_copper_zero_leakage']['frame_overlap_perm']['null_mean']:.4f}`** (**`P = {fmt_p(sw['out_of_copper_zero_leakage']['frame_overlap_perm']['p_perm'])}`**).",
         "",
         "---",

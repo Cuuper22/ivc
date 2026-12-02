@@ -290,15 +290,18 @@ def build_fig2() -> None:
     axC = fig.add_subplot(gs[1, 1])
 
     # --- Panel A: 7-Family Fisher chi2_12 (PhonSt vs PhonEx) ---
+    def _ne(k: str) -> str:
+        return f"{int(daughter[k]['n_etyma']):,}"
+
     fam_order = [
-        ("Dravidian", "Proto-Dravidian\n(2-br fixed, 3,411)"),
-        ("Dravidian_RawPDrav", "Proto-Dravidian*\n(RawPDrav, 3,256)"),
-        ("Indo-Aryan", "Indo-Aryan (OIA)\n(6,338 etyma)"),
-        ("Sumerian", "Sumerian\n(3,385 etyma)"),
-        ("Munda", "Munda\n(1,417 etyma)"),
-        ("Elamite", "Elamite\n(2,437 etyma)"),
-        ("Akkadian", "Akkadian\n(716 etyma)"),
-        ("Burushaski", "Burushaski\n(1,743 etyma)"),
+        ("Dravidian", f"Proto-Dravidian\n(2-br fixed, {_ne('Dravidian')})"),
+        ("Dravidian_RawPDrav", f"Proto-Dravidian*\n(RawPDrav, {_ne('Dravidian_RawPDrav')})"),
+        ("Indo-Aryan", f"Indo-Aryan (OIA)\n({_ne('Indo-Aryan')} etyma)"),
+        ("Sumerian", f"Sumerian\n({_ne('Sumerian')} etyma)"),
+        ("Munda", f"Munda\n({_ne('Munda')} etyma)"),
+        ("Elamite", f"Elamite\n({_ne('Elamite')} etyma)"),
+        ("Akkadian", f"Akkadian\n({_ne('Akkadian')} etyma)"),
+        ("Burushaski", f"Burushaski\n({_ne('Burushaski')} etyma)"),
     ]
     y = np.arange(len(fam_order))
     chi_st = [max(0.0, float(meta6["phon_stem"][f]["fisher_chi2"])) for f, _ in fam_order]
@@ -385,15 +388,15 @@ def build_fig2() -> None:
 
     # --- Panel C: Pooled 115-Sign Mega-Shuffle & Daughter-Lexicon Sensitivity ---
     lex_order = [
-        ("Dravidian", "Drav 2-br (3,411)"),
-        ("Dravidian_RawPDrav", "RawPDrav (3,256)"),
-        ("Dravidian_2Lang", "Drav 2-Lang (5,095)"),
-        ("Dravidian_Tamil_DEDR", "Tamil DEDR (3,447)"),
-        ("Indo-Aryan", "OIA Cogn (6,338)"),
-        ("Indo-Aryan_Turner", "Turner IA (9,254)"),
-        ("Sumerian_Halloran", "Halloran Sum (3,257)"),
-        ("Munda_Santali_Campbell", "Santali Mun (12,001)"),
-        ("Elamite_HinzKoch", "Hinz-Koch El (2,437)"),
+        ("Dravidian", f"Drav 2-br ({_ne('Dravidian')})"),
+        ("Dravidian_RawPDrav", f"RawPDrav ({_ne('Dravidian_RawPDrav')})"),
+        ("Dravidian_2Lang", f"Drav 2-Lang ({_ne('Dravidian_2Lang')})"),
+        ("Dravidian_Tamil_DEDR", f"Tamil DEDR ({_ne('Dravidian_Tamil_DEDR')})"),
+        ("Indo-Aryan", f"OIA Cogn ({_ne('Indo-Aryan')})"),
+        ("Indo-Aryan_Turner", f"Turner IA ({_ne('Indo-Aryan_Turner')})"),
+        ("Sumerian_Halloran", f"Halloran Sum ({_ne('Sumerian_Halloran')})"),
+        ("Munda_Santali_Campbell", f"Santali Mun ({_ne('Munda_Santali_Campbell')})"),
+        ("Elamite_HinzKoch", f"Hinz-Koch El ({_ne('Elamite_HinzKoch')})"),
     ]
     yl = np.arange(len(lex_order))
     z_st = [float(daughter[k]["phon_stem"]["z"]) for k, _ in lex_order]
@@ -661,8 +664,9 @@ def build_fig4() -> None:
     t4 = s8b1["tier4_automated_dedr_tamil_dict"]
     prak = s8b1["prakrit_loan_control"]["key8a_272_lipi_ge2"]
 
+    n_t2_pure = s8b1["lexicon_sizes"]["tier2_expanded_pure_dravidian"]
     cats = [
-        ("T2 Dravidian\n(220 headwords)", t2["key8a_272_full_lipi_ge2"]["obs_words"], t2["key8a_272_full_lipi_ge2"]["perm_words"]["mean"], t2["key8a_272_full_lipi_ge2"]["perm_words"]["z"], t2["key8a_272_full_lipi_ge2"]["perm_words"]["p"], NAVY),
+        (f"T2 Pure Dravidian\n({n_t2_pure} headwords)", t2["key8a_272_full_lipi_ge2"]["obs_words"], t2["key8a_272_full_lipi_ge2"]["perm_words"]["mean"], t2["key8a_272_full_lipi_ge2"]["perm_words"]["z"], t2["key8a_272_full_lipi_ge2"]["perm_words"]["p"], NAVY),
         ("T1 Frozen Drav\n(170 headwords)", t1["key8a_272_full_lipi_ge2"]["obs_words"], t1["key8a_272_full_lipi_ge2"]["perm_words"]["mean"], t1["key8a_272_full_lipi_ge2"]["perm_words"]["z"], t1["key8a_272_full_lipi_ge2"]["perm_words"]["p"], "#2E5984"),
         ("T2 Quarantined\nPrakrit (30)", prak["words"], 0.0, 0.0, 1.0, CRIMSON),
         ("T2 MW-IA Rival\n(140 headwords)", t2["rival_ia_272"]["obs_words"], t2["rival_ia_272"]["perm_words"]["mean"], t2["rival_ia_272"]["perm_words"]["z"], t2["rival_ia_272"]["perm_words"]["p"], AMBER),
@@ -670,7 +674,7 @@ def build_fig4() -> None:
         ("T3 Lexical-Only\nDravidian", t3["key8a_272_expanded"]["obs_words"], t3["key8a_272_expanded"]["perm_words"]["mean"], t3["key8a_272_expanded"]["perm_words"]["z"], t3["key8a_272_expanded"]["perm_words"]["p"], TEAL),
         ("T3 Lexical-Only\nMW-IA Rival", t3["rival_ia_272_lexonly"]["obs_words"], t3["rival_ia_272_lexonly"]["perm_words"]["mean"], t3["rival_ia_272_lexonly"]["perm_words"]["z"], t3["rival_ia_272_lexonly"]["perm_words"]["p"], "#E59866"),
         ("T3 Lexical-Only\nUr III Sum", t3["rival_sumerian_272_lexonly"]["obs_words"], t3["rival_sumerian_272_lexonly"]["perm_words"]["mean"], t3["rival_sumerian_272_lexonly"]["perm_words"]["z"], t3["rival_sumerian_272_lexonly"]["perm_words"]["p"], "#99A3A4"),
-        ("T4 Uncurated\nDEDR (14,206)", t4["key8a_272_exact_phoneme"]["obs_words"], t4["key8a_272_exact_phoneme"]["perm_words"]["mean"], t4["key8a_272_exact_phoneme"]["perm_words"]["z"], t4["key8a_272_exact_phoneme"]["perm_words"]["p"], PURPLE),
+        ("T4 Uncurated\nDEDR+Wikt (14,206)", t4["key8a_272_exact_phoneme"]["obs_words"], t4["key8a_272_exact_phoneme"]["perm_words"]["mean"], t4["key8a_272_exact_phoneme"]["perm_words"]["z"], t4["key8a_272_exact_phoneme"]["perm_words"]["p"], PURPLE),
     ]
 
     ya = np.arange(len(cats))
@@ -750,7 +754,7 @@ def build_fig4() -> None:
     axB1.set_xticklabels([t[0] for t in tiers_mf], fontsize=7.8)
     axB1.set_ylim(0, 680)
     axB1.set_ylabel("100%-Decoded Objects")
-    axB1.set_title("B1. Multi-Face 100%-Decoded Progression (n = 606)", fontsize=9.8)
+    axB1.set_title(f"B1. Wholly Intact Multi-Face Progression (n = {n_intact_mf})", fontsize=9.8)
     axB1.grid(True, axis="y", alpha=0.5)
 
     # --- Panel B2: Recipient Rank -> Partner Face Class (chi2=67.12, P=0.0008) ---
@@ -929,33 +933,38 @@ def build_fig5() -> None:
     axA.set_title(f"A. Carved Square-Seal Area Tracks Decoded Rank (n = {n_sq:,})", fontsize=9.8, pad=10)
     axA.grid(True, axis="x", alpha=0.5)
 
-    # --- Panel B1: Key #8A/8B/8D Blind Physical & External Bridge Odds Ratios ---
+    # --- Panel B1: Strictly Non-Circular Blind Physical & External Bridge Locks ---
     obj_by_sub = lambda sub: next(r for r in s8b2["object_site_rows"] if sub in r["prediction"])
-    r_824 = obj_by_sub("824a vs 824b")
+    n_w56_conf = sum(1 for r in s8b2["object_site_rows"] if r.get("status") == "CONFIRMED")
+    n_w56_tot = len(s8b2["object_site_rows"])
     r_167 = obj_by_sub("167/868")
     r_391 = obj_by_sub("391 *toṇṭu")
     r_924 = obj_by_sub("924 *vari-tiṅkaḷ")
     r_890 = obj_by_sub("Kalibangan")
     r_095 = obj_by_sub("095 *āḷ")
+    r_243 = obj_by_sub("243 *katir")
     r_621 = obj_by_sub("621 *aṟai")
-    r_923 = k8d["copper_bilinguals"]["test6b_bilingual_locks"]["lock2_923_elephant"]
+    r_880 = obj_by_sub("880 *kāṇam")
+    r_407 = k8d["copper_bilinguals"]["test6b_bilingual_locks"]["dedup_family_permutation"]["individual_family_fishers"]["407_x_PLANT_VESSEL_PF"]
     r_405 = k8d["animal_standletter_227"]["test8b4_unicorn_stand_letters"]["w_workshop_sign_proof"]["405"]
     r_meg = k8d["megalithic_graffiti"]["freq_matched_tests"]["union_megalithic_28"]["metrics"]["comb_potg_rate"]["freq_matched"]
 
-    # Compute Haldane-corrected OR for 100% pure 2x2 tables (923->Elephant 11/2 vs 0/176, 405->W 22/0 vs 307/496)
-    or_923_haldane = ((11 + 0.5) * (176 + 0.5)) / ((2 + 0.5) * (0 + 0.5))
+    # Compute Haldane-corrected OR for 100% pure 2x2 tables (405->W 22/0 vs 307/496; 407->PlantVessel 3/2 vs 0/22)
     or_405_haldane = ((22 + 0.5) * (496 + 0.5)) / ((0 + 0.5) * (307 + 0.5))
+    t407 = r_407["table"]
+    or_407_haldane = ((t407[0][0] + 0.5) * (t407[1][1] + 0.5)) / ((t407[0][1] + 0.5) * (t407[1][0] + 0.5))
 
     bridge_items = [
-        ("824a/b Seals vs Harappa Tabs", float(r_824["odds_ratio"]), f"OR={r_824['odds_ratio']:.0f}×, P={r_824['p_strat_5000']:.4f}", NAVY),
-        ("923 *maruppu ↔ Elephant C-Tab", or_923_haldane, f"11/11 (∞), P={r_923['lipi_fisher_p_1sided']:.2e}", CRIMSON),
         ("167/868 → Harappa Tablets", float(r_167["odds_ratio"]), f"OR={r_167['odds_ratio']:.1f}×, P={r_167['p_strat_5000']:.4f}", TEAL),
         ("391 *toṇṭu → Bronze Tools", float(r_391["odds_ratio"]), f"OR={r_391['odds_ratio']:.1f}×, P={r_391['p_strat_5000']:.4f}", TEAL),
         ("405 *tai → Unicorn W-Stand", or_405_haldane, f"22/22 (∞), P={r_405['overall_fisher_p_2sided']:.2e}", PURPLE),
+        ("407 *kōṭi ↔ Plant C-Tab", or_407_haldane, f"3/3 fams (∞), P={r_407['p_1sided']:.4f}", CRIMSON),
         ("924 *vari-tiṅkaḷ → Foreign", float(r_924["odds_ratio"]), f"OR={r_924['odds_ratio']:.1f}×, P={r_924['p_strat_5000']:.4f}", TEAL),
         ("890 *vil → Kalibangan", float(r_890["odds_ratio"]), f"OR={r_890['odds_ratio']:.1f}×, P={r_890['p_strat_5000']:.4f}", TEAL),
         ("095 → MD Copper Tablets", float(r_095["odds_ratio"]), f"OR={r_095['odds_ratio']:.1f}×, P={r_095['p_strat_5000']:.4f}", TEAL),
+        ("243 Hatched Fish → Seals", float(r_243["odds_ratio"]), f"OR={r_243['odds_ratio']:.1f}×, P={r_243['p_strat_5000']:.4f}", TEAL),
         ("621 *aṟai → Seals (25/26)", float(r_621["odds_ratio"]), f"OR={r_621['odds_ratio']:.1f}×, P={r_621['p_strat_5000']:.4f}", TEAL),
+        ("880 → Package Sealings", float(r_880["odds_ratio"]), f"OR={r_880['odds_ratio']:.1f}×, P={r_880['p_strat_5000']:.4f}", TEAL),
         ("Megalithic Graffiti → Pottery", float(r_meg["ratio"]), f"{r_meg['ratio']:.2f}× (freq-m), P={r_meg['p']:.4f}", EMERALD),
     ]
 
@@ -966,14 +975,14 @@ def build_fig5() -> None:
     axB1.axvline(1.0, color=DARK_TEXT, linewidth=0.8, linestyle=":")
 
     for i, (_, orv, ann, col) in enumerate(bridge_items):
-        axB1.text(orv * 1.15, yb[i], ann, va="center", ha="left", fontsize=6.7, fontweight="bold" if col in (NAVY, CRIMSON, PURPLE, EMERALD) else "normal", color=col if col != TEAL else DARK_TEXT)
+        axB1.text(orv * 1.15, yb[i], ann, va="center", ha="left", fontsize=6.5, fontweight="bold" if col in (NAVY, CRIMSON, PURPLE, EMERALD) else "normal", color=col if col != TEAL else DARK_TEXT)
 
     axB1.set_yticks(yb)
-    axB1.set_yticklabels([b[0] for b in bridge_items], fontsize=7.2)
+    axB1.set_yticklabels([b[0] for b in bridge_items], fontsize=7.0)
     axB1.invert_yaxis()
-    axB1.set_xlim(0.8, 45000)
-    axB1.set_xlabel("Enrichment Odds / Rate Ratio (Log Scale; 19/32 W5/6 Obj/Site P<0.05)")
-    axB1.set_title("B1. Blind Archaeology & Key #8D External Bridge Locks", fontsize=9.8)
+    axB1.set_xlim(0.8, 25000)
+    axB1.set_xlabel(f"Enrichment Odds / Rate Ratio (Log Scale; {n_w56_conf}/{n_w56_tot} Non-Circular W5/6 P<0.05)")
+    axB1.set_title("B1. Blind Archaeology & Independent Key #8D Locks", fontsize=9.8)
     axB1.grid(True, axis="x", alpha=0.45)
 
     # --- Panel B2: 600-Year Stratigraphic Stability (2,589 Dated Events) ---

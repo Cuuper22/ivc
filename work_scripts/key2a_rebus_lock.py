@@ -106,9 +106,16 @@ def norm_ascii(w):
     return re.sub(r'[^a-z]', '', w)
 
 
+LONG_VOWEL_MAP = {
+    'ā': 'A', 'ī': 'I', 'ū': 'U', 'ē': 'E', 'ō': 'O',
+    'â': 'A', 'î': 'I', 'û': 'U', 'ê': 'E', 'ô': 'O',
+}
+
+
 def norm_phon(w):
-    """Phoneme-preserving normalizer: keeps consonant place/manner diacritics distinct (ṭ->T, ḷ->L,
-    ḻ/r̤->Z, ṟ->R, ṇ->N, ṉ->Q, ś->C, ṣ/š->S, ḫ->H), folds vowel length (ā->a, ī->i, etc.)."""
+    """Phoneme-preserving normalizer (consonant-place exact, vowel-length folded): keeps consonant
+    place/manner diacritics distinct (ṭ->T, ḷ->L, ḻ/r̤->Z, ṟ->R, ṇ->N, ṉ->Q, ś->C, ṣ/š->S, ḫ->H),
+    folds vowel length (ā->a, ī->i, etc.)."""
     w = unicodedata.normalize('NFC', str(w).lower().strip().lstrip('*'))
     # Decomposed multi-codepoint DEDR consonants (e.g., r + combining diaeresis below \u0324 = r̤)
     w = (w.replace('r\u0324', 'Z').replace('r\u0323', 'R').replace('n\u0331', 'Q')
@@ -116,6 +123,22 @@ def norm_phon(w):
           .replace('d\u0323', 'D').replace('n\u0323', 'N').replace('s\u0323', 'S')
           .replace('s\u0301', 'C').replace('s\u030c', 'S').replace('h\u032e', 'H'))
     w = ''.join(PHON_MAP.get(c, c) for c in w)
+    w = unicodedata.normalize('NFD', w)
+    w = ''.join(c for c in w if not unicodedata.combining(c))
+    return re.sub(r'[^a-zA-Z]', '', w)
+
+
+def norm_phon_vl(w):
+    """Strict phoneme-preserving normalizer keeping BOTH consonant place/manner AND vowel length
+    distinct (ā/â->A, ī/î->I, ū/û->U, ē/ê->E, ō/ô->O)."""
+    w = unicodedata.normalize('NFC', str(w).lower().strip().lstrip('*'))
+    w = (w.replace('r\u0324', 'Z').replace('r\u0323', 'R').replace('n\u0331', 'Q')
+          .replace('r\u0331', 'R').replace('l\u0323', 'L').replace('t\u0323', 'T')
+          .replace('d\u0323', 'D').replace('n\u0323', 'N').replace('s\u0323', 'S')
+          .replace('s\u0301', 'C').replace('s\u030c', 'S').replace('h\u032e', 'H')
+          .replace('a\u0304', 'A').replace('i\u0304', 'I').replace('u\u0304', 'U')
+          .replace('e\u0304', 'E').replace('o\u0304', 'O'))
+    w = ''.join(LONG_VOWEL_MAP.get(c, PHON_MAP.get(c, c)) for c in w)
     w = unicodedata.normalize('NFD', w)
     w = ''.join(c for c in w if not unicodedata.combining(c))
     return re.sub(r'[^a-zA-Z]', '', w)
@@ -354,10 +377,12 @@ class CleanCognateLex:
     """Zero-artifact cognate lexicon with precomputed exact static homophone edge arrays for
     5,000x vectorized cluster-preserving sound shuffling."""
 
-    def __init__(self, fam_label, dict_name, is_de=False):
+    def __init__(self, fam_label, dict_name, is_de=False, keep_vowel_len=False):
         self.fam = fam_label
         self.dict_name = dict_name
         self.is_de = is_de
+        self.keep_vowel_len = keep_vowel_len
+        phon_fn = norm_phon_vl if keep_vowel_len else norm_phon
         path = os.path.join(TMP_LEX, f"{dict_name}.tsv")
 
         eid_data = collections.OrderedDict()
@@ -373,7 +398,7 @@ class CleanCognateLex:
                     dropped['allcaps_header'] += 1
                     continue
                 nf = norm_ascii(hw)
-                ph = norm_phon(hw)
+                ph = phon_fn(hw)
                 hw_lo = hw.strip().lower().strip('*-.,;() ')
                 if len(nf) < 2 or nf in BAD_HEADWORDS or hw_lo in BAD_HEADWORDS:
                     dropped['meta_hw'] += 1
@@ -432,6 +457,7 @@ class CleanCognateLex:
 
         # Precompute EXACT static undirected homophone edge lists (u < v) for all 4 resolutions!
         self.edges = {}
+        self.eligible_edge_counts = {}
         self.key_maps = {}
         for mode, key_lists in (
             ('phon_exact', self.phons),
@@ -459,7 +485,12 @@ class CleanCognateLex:
                             seen_pair.add(pair)
                             us.append(pair[0])
                             vs.append(pair[1])
-            self.edges[mode] = (np.array(us, dtype=np.int32), np.array(vs, dtype=np.int32))
+            u_arr = np.array(us, dtype=np.int32)
+            v_arr = np.array(vs, dtype=np.int32)
+            self.edges[mode] = (u_arr, v_arr)
+            self.eligible_edge_counts[mode] = (
+                int(np.sum(self.cid_int[u_arr] != self.cid_int[v_arr])) if len(u_arr) > 0 else 0
+            )
 
     def make_cluster_perm(self, rng):
         """Return cluster-preserving bijection inv[0..E-1] mapping form-slot u -> etymon inv[u]."""
