@@ -441,6 +441,9 @@ def build_fig3() -> None:
 
     img_draw_p = ROOT / "work_data/key7d/dholavira_pdf_imgs/img_011.jpg"
     img_photo_p = ROOT / "work_data/key7d/dholavira_pdf_imgs/img_012.jpg"
+    if (not img_draw_p.is_file() or not img_photo_p.is_file()) and (FIG_DIR / "fig3.pdf").is_file():
+        print("[SKIP] fig3: dholavira_pdf_imgs not present locally; preserving existing paper/figures/fig3.*")
+        return
 
     fig = plt.figure(figsize=(12.8, 6.6))
     gs = GridSpec(4, 1, figure=fig, height_ratios=[1.15, 1.05, 1.85, 1.05], hspace=0.22)
