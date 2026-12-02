@@ -27,6 +27,18 @@
       .replace(/"/g, "&quot;");
   }
 
+  function uiIcon(name) {
+    const paths = {
+      search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/>',
+      camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+      flip: '<path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>',
+      play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+      pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
+      close: '<path d="M18 6L6 18M6 6l12 12"/>',
+    };
+    return `<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ""}</svg>`;
+  }
+
   function fmtP(p) {
     if (p == null || Number.isNaN(Number(p))) return "-";
     const v = Number(p);
@@ -261,7 +273,7 @@
       const on = document.body.classList.toggle("expert-mode");
       expertToggle.setAttribute("aria-pressed", String(on));
       expertToggle.classList.toggle("on", on);
-      expertToggle.textContent = on ? "Expert Stats: ON" : "Expert Stats: OFF";
+      expertToggle.textContent = on ? "Expert stats: on" : "Expert stats: off";
     });
   }
 
@@ -272,11 +284,11 @@
   if (heroKpis) {
     const m = D.meta || {};
     const kpis = [
-      { v: `${m.locked_signs || 272}`, l: "Locked Signs (All Vector Glyphs)" },
-      { v: `${m.token_coverage_pct || 93.29}%`, l: "Intact Token Coverage" },
-      { v: `${m.unseen_token_pct || 96.44}%`, l: "Unseen Holdout Coverage" },
-      { v: "2.13×10⁻¹⁰", l: "6-Wave Disjoint Fisher P" },
-      { v: `${m.sangam_compounds || 50}`, l: "Pure-Dravidian Sangam Words" },
+      { v: `${m.locked_signs || 272}`, l: "Locked signs (vector glyphs)" },
+      { v: `${m.token_coverage_pct || 93.29}%`, l: "Intact token coverage" },
+      { v: `${m.unseen_token_pct || 96.44}%`, l: "Unseen holdout coverage" },
+      { v: "2.13×10⁻¹⁰", l: "6-wave disjoint Fisher P" },
+      { v: `${m.sangam_compounds || 50}`, l: "Old Tamil Sangam words" },
     ];
     heroKpis.innerHTML = kpis
       .map(
@@ -455,11 +467,11 @@
     }
 
     $("#sealModeLabel").textContent = stamped
-      ? "CLAY IMPRESSION · READS RIGHT → LEFT"
-      : "CARVED STONE · MIRRORED LEFT → RIGHT";
+      ? "Clay impression · Reads right to left"
+      : "Carved stone · Mirrored left to right";
     $("#sealIdLabel").textContent = p.id;
     $("#sealSiteLabel").textContent = p.site;
-    $("#sealDirLabel").textContent = stamped ? "← Hover any glyph below" : "Click to stamp into clay";
+    $("#sealDirLabel").textContent = stamped ? "Hover any glyph below" : "Click to stamp into clay";
     $("#sealCredit").textContent = photoMeta ? `Photo source: ${photoMeta.credit}` : "";
 
     // Position each overlay box directly over its exact pixel-measured carved sign
@@ -476,8 +488,8 @@
     $("#stampTitle").textContent = p.title;
     $("#stampExplain").textContent = p.explain;
     $("#stampStatus").textContent = stamped
-      ? "Stamped Clay Impression · Reading Right → Left"
-      : "Carved Mirror Stone · Press into Clay to Flip";
+      ? "Stamped clay impression · Reading right to left"
+      : "Carved mirror stone · Press into clay to flip";
     $("#stampStatus").className = stamped ? "pill ok" : "pill warn";
 
     const strip = $("#decodeStrip");
@@ -496,7 +508,7 @@
     const transEl = $("#stampTranslation");
     if (stamped) {
       if (reducedMotion) {
-        transEl.innerHTML = `<strong class="patina">English Reading:</strong> ${esc(p.translation)}`;
+        transEl.innerHTML = `<strong class="patina">English reading:</strong> ${esc(p.translation)}`;
       } else {
         transEl.innerHTML = `<span class="mono" style="color:var(--muted)">Reading right-to-left off the clay impression…</span>`;
         p.signs.forEach((_, i) => {
@@ -504,7 +516,7 @@
             const tile = strip.querySelector(`[data-step="${i}"]`);
             if (tile) tile.classList.add("lit");
             if (i === p.signs.length - 1) {
-              transEl.innerHTML = `<strong class="patina">English Reading:</strong> ${esc(p.translation)}`;
+              transEl.innerHTML = `<strong class="patina">English reading:</strong> ${esc(p.translation)}`;
             }
           }, 140 + i * 130);
           stampTimers.push(t);
@@ -512,7 +524,7 @@
       }
     } else {
       $$(".decode-tile", strip).forEach((t) => t.classList.add("lit"));
-      transEl.innerHTML = `<span style="color:var(--muted)">Press <strong>Stamp into Clay</strong> to flip this carved soapstone seal into its upright clay impression.</span>`;
+      transEl.innerHTML = `<span style="color:var(--muted)">Select <strong>Clay impression</strong> to flip this carved soapstone seal into its upright clay impression.</span>`;
     }
   }
 
@@ -534,7 +546,7 @@
     $("#xrayBtn")?.addEventListener("click", (e) => {
       isXray = !isXray;
       e.currentTarget.setAttribute("aria-pressed", String(isXray));
-      e.currentTarget.textContent = isXray ? "X-Ray Glyphs: ON" : "X-Ray Glyphs: OFF";
+      e.currentTarget.textContent = isXray ? "X-ray glyphs: on" : "X-ray glyphs: off";
       $("#sealPhotoCard")?.classList.toggle("xray", isXray);
     });
     $("#zoomSealBtn")?.addEventListener("click", () => {
@@ -639,19 +651,19 @@
      ACT 2B: 12-CUP VESSEL METROLOGY LADDER + REAL CUP TABLET PHOTOS
      ========================================================================= */
   const CUP_DATA = {
-    1: { pct: 8.33, l: "9.24 L", frac: "1/12 kalam (1 aḷa-cup)", attest: "Attested on cup-measure tablets · Divisor of 12 ✓" },
-    2: { pct: 16.67, l: "18.48 L", frac: "1/6 kalam (2 aḷa-cups)", attest: "Attested on cup-measure tablets · Divisor of 12 ✓" },
-    3: { pct: 25.0, l: "27.72 L", frac: "1/4 kalam (3 aḷa-cups · measured pot 27.30 L)", attest: "Most common quarter-vessel measure · Divisor of 12 ✓" },
-    4: { pct: 33.33, l: "36.96 L", frac: "1/3 kalam (4 aḷa-cups)", attest: "Attested on multi-face ration tablets · Divisor of 12 ✓" },
-    5: { pct: 41.67, l: "46.20 L", frac: "NOT A DIVISOR OF 12 (0 / 438 tablets!)", attest: "FORBIDDEN: 5 does not divide a 12-cup kalam. Harappan scribes wrote 437/438 (99.77%) strictly from {1, 2, 3, 4, 6}." },
-    6: { pct: 50.0, l: "55.44 L", frac: "1/2 kalam (6 aḷa-cups · measured pot 55.56 L)", attest: "Half-kalam standard · Matches Old Tamil (8,4,3) ladder (z = +5.30, P = 0.00040) ✓" },
+    1: { pct: 8.33, l: "9.24 L", frac: "1/12 kalam (1 aḷa-cup)", attest: "Attested on cup-measure tablets · Divisor of 12" },
+    2: { pct: 16.67, l: "18.48 L", frac: "1/6 kalam (2 aḷa-cups)", attest: "Attested on cup-measure tablets · Divisor of 12" },
+    3: { pct: 25.0, l: "27.72 L", frac: "1/4 kalam (3 aḷa-cups · measured pot 27.30 L)", attest: "Most common quarter-vessel measure · Divisor of 12" },
+    4: { pct: 33.33, l: "36.96 L", frac: "1/3 kalam (4 aḷa-cups)", attest: "Attested on multi-face ration tablets · Divisor of 12" },
+    5: { pct: 41.67, l: "46.20 L", frac: "Not a divisor of 12 (0 / 438 tablets)", attest: "Not valid: 5 does not divide a 12-cup kalam. Harappan scribes wrote 437/438 (99.77%) strictly from {1, 2, 3, 4, 6}." },
+    6: { pct: 50.0, l: "55.44 L", frac: "1/2 kalam (6 aḷa-cups · measured pot 55.56 L)", attest: "Half-kalam standard · Matches Old Tamil (8,4,3) ladder (z = +5.30, P = 0.00040)" },
   };
 
   // Inject real numeral + U-cup vector glyphs into the cup buttons
   $$("#cupButtons .cup-btn").forEach((btn) => {
     const n = Number(btn.dataset.cups);
     const code = btn.dataset.cupCode;
-    btn.innerHTML = `${glyphSvg(code, "sm")}${glyphSvg("700", "sm")}<span>${n === 5 ? "5 ✕" : n}</span>`;
+    btn.innerHTML = `${glyphSvg(code, "sm")}${glyphSvg("700", "sm")}<span>${n}</span>${n === 5 ? uiIcon("close") : ""}`;
   });
 
   function selectCups(n) {
@@ -708,9 +720,9 @@
       <button type="button" class="mini-photo-card" data-mi="${i}">
         <img src="${PHOTOS[x.key].src}" alt="${esc(x.title)}" loading="lazy" />
         <div>
-          <div style="font-weight:700;font-size:0.8rem">${esc(x.title)}</div>
-          <div style="font-size:0.72rem;color:var(--patina)">${esc(x.sub)}</div>
-          <div style="font-size:0.65rem;color:var(--muted)">Click to inspect real tablet</div>
+          <div style="font-weight:500;font-size:13px">${esc(x.title)}</div>
+          <div style="font-size:12px;color:var(--patina)">${esc(x.sub)}</div>
+          <div style="font-size:11px;color:var(--muted)">Click to inspect real tablet</div>
         </div>
       </button>`
       )
@@ -720,7 +732,7 @@
       if (!btn) return;
       const item = metroExamples[Number(btn.dataset.mi)];
       openLightbox({
-        title: `${item.title}: Real Cup-Measure Tablet`,
+        title: `${item.title}: Real cup-measure tablet`,
         photoKeys: [item.key],
         signs: item.signs,
       });
@@ -750,14 +762,14 @@
           <div class="rebus-glyph-badge">${glyphSvg(c.code, "lg")}</div>
           <div style="text-align:right">
             <div class="rebus-root">${esc(c.root)}</div>
-            <div class="mono" style="font-size:0.66rem;color:var(--muted)">${esc(c.dedr)}</div>
+            <div class="mono" style="font-size:11px;color:var(--muted)">${esc(c.dedr)}</div>
           </div>
         </div>
         <div class="rebus-stage">
-          <strong class="rebus-label" style="color:var(--clay)">DRAWN:</strong>
+          <strong class="rebus-label" style="color:var(--clay);font-weight:500">Drawn:</strong>
           <span class="rebus-val">${esc(c.pic)}</span>
         </div>
-        <div class="rebus-hint">Click glyph to reveal grammar slot →</div>
+        <div class="rebus-hint">Click glyph to reveal grammar slot</div>
       </button>`
     ).join("");
 
@@ -772,15 +784,15 @@
       const val = card.querySelector(".rebus-val");
       const hint = card.querySelector(".rebus-hint");
       if (flipped) {
-        lbl.textContent = "GRAMMAR SLOT:";
+        lbl.textContent = "Grammar slot:";
         lbl.style.color = "var(--patina)";
         val.textContent = c.slot;
-        hint.textContent = `Exact homophone in Proto-Dravidian (${c.root})! Click to flip back`;
+        hint.textContent = `Exact homophone in Proto-Dravidian (${c.root}). Click to flip back`;
       } else {
-        lbl.textContent = "DRAWN:";
+        lbl.textContent = "Drawn:";
         lbl.style.color = "var(--clay)";
         val.textContent = c.pic;
-        hint.textContent = "Click glyph to reveal grammar slot →";
+        hint.textContent = "Click glyph to reveal grammar slot";
       }
     });
   }
@@ -858,12 +870,12 @@
       ctx.fillText(String(v), x, H - 14);
     }
 
-    ctx.fillStyle = "rgba(200,196,188,0.85)";
+    ctx.fillStyle = "rgba(178, 171, 160, 0.85)";
     ctx.textAlign = "left";
-    ctx.fillText("LANGUAGE / LEXICON", 16, 20);
-    ctx.fillText("5,000-SHUFFLE NULL BELL CURVE vs. OBSERVED HITS (115 DISJOINT SIGNS)", padL, 20);
+    ctx.fillText("Language / lexicon", 16, 20);
+    ctx.fillText("5,000-shuffle null bell curve vs. observed hits (115 disjoint signs)", padL, 20);
     ctx.textAlign = "right";
-    ctx.fillText("OBS · Z-SCORE · P", W - 16, 20);
+    ctx.fillText("Obs · Z-score · P", W - 16, 20);
 
     const ease = 1 - Math.pow(1 - Math.min(1, t), 3);
 
@@ -872,13 +884,13 @@
       const barH = Math.min(14, rowH * 0.34);
 
       if (r.is_drav) {
-        ctx.fillStyle = "rgba(74, 198, 178, 0.09)";
+        ctx.fillStyle = "rgba(86, 203, 184, 0.08)";
         ctx.fillRect(6, padTop + idx * rowH + 2, W - 12, rowH - 4);
       }
 
       ctx.textAlign = "left";
-      ctx.font = r.is_drav ? '700 12.5px "Space Grotesk", sans-serif' : '500 12px "Space Grotesk", sans-serif';
-      ctx.fillStyle = r.is_drav ? "#6be3cf" : "#c7c3b8";
+      ctx.font = r.is_drav ? '500 13px "Space Grotesk", sans-serif' : '400 12.5px "Space Grotesk", sans-serif';
+      ctx.fillStyle = r.is_drav ? "#efe9de" : "#b2aba0";
       ctx.fillText(r.label, 16, yMid + 4);
 
       const sd = Math.max(0.5, r.null_sd);
@@ -895,13 +907,13 @@
       }
       ctx.lineTo(xOf(maxB), yMid + barH * 0.5);
       ctx.closePath();
-      ctx.fillStyle = r.is_drav ? "rgba(107, 227, 207, 0.22)" : "rgba(180, 175, 168, 0.17)";
+      ctx.fillStyle = r.is_drav ? "rgba(86, 203, 184, 0.18)" : "rgba(178, 171, 160, 0.14)";
       ctx.fill();
-      ctx.strokeStyle = r.is_drav ? "rgba(107, 227, 207, 0.55)" : "rgba(180, 175, 168, 0.4)";
+      ctx.strokeStyle = r.is_drav ? "rgba(86, 203, 184, 0.48)" : "rgba(178, 171, 160, 0.32)";
       ctx.stroke();
 
       const xNull = xOf(r.null_mean);
-      ctx.strokeStyle = "rgba(225, 185, 100, 0.85)";
+      ctx.strokeStyle = "#d9b36c";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(xNull, yMid - bellH * 0.9);
@@ -910,34 +922,26 @@
       ctx.lineWidth = 1;
 
       const xObs = xOf(r.obs * ease);
-      const barGrad = ctx.createLinearGradient(padL, 0, Math.max(padL + 10, xObs), 0);
-      if (r.is_drav) {
-        barGrad.addColorStop(0, "rgba(62, 168, 152, 0.5)");
-        barGrad.addColorStop(1, "#59dec8");
-      } else {
-        barGrad.addColorStop(0, "rgba(180, 128, 102, 0.28)");
-        barGrad.addColorStop(1, "rgba(205, 134, 102, 0.72)");
-      }
-      ctx.fillStyle = barGrad;
+      ctx.fillStyle = r.is_drav ? "#56cbb8" : "rgba(201, 131, 91, 0.62)";
       ctx.fillRect(padL, yMid - barH * 0.35, Math.max(2, xObs - padL), barH * 0.78);
 
       ctx.beginPath();
-      ctx.arc(xObs, yMid + barH * 0.04, r.is_drav ? 5 : 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = r.is_drav ? "#a7fff0" : "#e3a07e";
+      ctx.arc(xObs, yMid + barH * 0.04, r.is_drav ? 4.5 : 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = r.is_drav ? "#efe9de" : "#c9835b";
       ctx.fill();
 
       ctx.textAlign = "right";
       ctx.font = '11.5px "Space Mono", monospace';
-      ctx.fillStyle = r.is_drav ? "#6be3cf" : "#a8a49c";
+      ctx.fillStyle = r.is_drav ? "#56cbb8" : "#8a847a";
       const zStr = `${r.z >= 0 ? "+" : ""}${Number(r.z).toFixed(2)}σ`;
       const pTxt = r.fisher_p != null && r.is_drav ? `P=${fmtPText(r.fisher_p)}` : `P=${fmtPText(r.p)}`;
       ctx.fillText(`${r.obs} (${zStr} · ${pTxt})`, W - 16, yMid + 4);
     });
 
     ctx.textAlign = "left";
-    ctx.font = '10.5px "Space Mono", monospace';
-    ctx.fillStyle = "rgba(225, 185, 100, 0.9)";
-    ctx.fillText("│ Gold tick = 5,000-shuffle null mean   ░ Bell = null distribution   ● Solid dot = real observed hits", padL, H - 14);
+    ctx.font = '11px "Space Mono", monospace';
+    ctx.fillStyle = "#b2aba0";
+    ctx.fillText("Gold tick: 5,000-shuffle null mean · Shaded curve: null distribution · Dot: real observed hits", padL, H - 14);
   }
 
   function runRaceAnimation(mode) {
@@ -1053,12 +1057,12 @@
     ctx.font = '11px "Space Mono", monospace';
     for (let p = 40; p <= 100; p += 10) {
       const y = yOf(p);
-      ctx.strokeStyle = p === 90 ? "rgba(107, 227, 207, 0.22)" : "rgba(255,255,255,0.07)";
+      ctx.strokeStyle = p === 90 ? "rgba(86, 203, 184, 0.22)" : "rgba(239, 233, 222, 0.07)";
       ctx.beginPath();
       ctx.moveTo(padL, y);
       ctx.lineTo(W - padR, y);
       ctx.stroke();
-      ctx.fillStyle = "rgba(180,175,165,0.75)";
+      ctx.fillStyle = "rgba(178, 171, 160, 0.75)";
       ctx.textAlign = "right";
       ctx.fillText(`${p}%`, padL - 10, y + 4);
     }
@@ -1066,12 +1070,12 @@
     pts.forEach((pt, i) => {
       const x = xOf(i);
       ctx.textAlign = "center";
-      ctx.fillStyle = i === idx ? "#6be3cf" : "rgba(180,175,165,0.65)";
+      ctx.fillStyle = i === idx ? "#56cbb8" : "rgba(178, 171, 160, 0.65)";
       ctx.fillText(`${pt.signs}`, x, H - 16);
     });
-    ctx.fillStyle = "rgba(180,175,165,0.55)";
+    ctx.fillStyle = "rgba(178, 171, 160, 0.6)";
     ctx.textAlign = "left";
-    ctx.fillText("LOCKED SIGNS →", padL, H - 2);
+    ctx.fillText("Locked signs", padL, H - 2);
 
     if (idx > 0) {
       ctx.beginPath();
@@ -1081,7 +1085,7 @@
       }
       for (let i = idx; i >= 0; i--) ctx.lineTo(xOf(i), yOf(pts[i].lipi_pct));
       ctx.closePath();
-      ctx.fillStyle = "rgba(107, 227, 207, 0.16)";
+      ctx.fillStyle = "rgba(86, 203, 184, 0.14)";
       ctx.fill();
     }
 
@@ -1090,7 +1094,7 @@
       const x = xOf(i), y = yOf(pts[i].lipi_pct);
       i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "#d4845a";
+    ctx.strokeStyle = "#c9835b";
     ctx.lineWidth = 2.5;
     ctx.stroke();
 
@@ -1099,37 +1103,39 @@
       const x = xOf(i), y = yOf(pts[i].unseen_pct);
       i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "#59dec8";
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#56cbb8";
+    ctx.lineWidth = 2.5;
     ctx.stroke();
 
     for (let i = 0; i <= idx; i++) {
       const x = xOf(i);
       ctx.beginPath();
-      ctx.arc(x, yOf(pts[i].lipi_pct), i === idx ? 5.5 : 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = "#d4845a";
+      ctx.arc(x, yOf(pts[i].lipi_pct), i === idx ? 5 : 3, 0, Math.PI * 2);
+      ctx.fillStyle = "#c9835b";
       ctx.fill();
 
       ctx.beginPath();
-      ctx.arc(x, yOf(pts[i].unseen_pct), i === idx ? 6 : 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#6be3cf";
+      ctx.arc(x, yOf(pts[i].unseen_pct), i === idx ? 5.5 : 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#56cbb8";
       ctx.fill();
     }
 
     ctx.font = '11.5px "Space Mono", monospace';
     ctx.textAlign = "left";
-    ctx.fillStyle = "#6be3cf";
-    ctx.fillText("● Unseen Mahadevan Holdout (563 intact faces)", padL + 8, 18);
-    ctx.fillStyle = "#d4845a";
-    ctx.fillText("● Lipi Training Corpus (3,600 intact faces)", padL + 380, 18);
+    ctx.fillStyle = "#56cbb8";
+    ctx.fillText("Unseen Mahadevan holdout (563 intact faces)", padL + 8, 18);
+    ctx.fillStyle = "#c9835b";
+    ctx.fillText("Lipi training corpus (3,600 intact faces)", padL + 370, 18);
   }
 
   if (parityCanvas && D.parity) {
+    const playLabel = `${uiIcon("play")}Play growth`;
+    const pauseLabel = `${uiIcon("pause")}Pause`;
     paritySlider?.addEventListener("input", () => {
       if (parityTimer) {
         clearInterval(parityTimer);
         parityTimer = null;
-        if (playParityBtn) playParityBtn.textContent = "▶ Play Growth Animation";
+        if (playParityBtn) playParityBtn.innerHTML = playLabel;
       }
       drawParity(Number(paritySlider.value));
     });
@@ -1137,18 +1143,18 @@
       if (parityTimer) {
         clearInterval(parityTimer);
         parityTimer = null;
-        playParityBtn.textContent = "▶ Play Growth Animation";
+        playParityBtn.innerHTML = playLabel;
         return;
       }
       let cur = 0;
-      playParityBtn.textContent = "❚❚ Pause";
+      playParityBtn.innerHTML = pauseLabel;
       drawParity(cur);
       parityTimer = setInterval(() => {
         cur += 1;
         if (cur >= D.parity.length) {
           clearInterval(parityTimer);
           parityTimer = null;
-          playParityBtn.textContent = "▶ Play Growth Animation";
+          playParityBtn.innerHTML = playLabel;
           return;
         }
         drawParity(cur);
@@ -1281,16 +1287,16 @@
           ${photoMeta ? `<img src="${photoMeta.src}" alt="${esc(obj.ref)} ${side}" loading="lazy" />` : `<div style="padding:1rem;font-size:0.7rem;color:var(--muted)">${esc(obj.ref)}</div>`}
         </div>
         <div>
-          <div class="mono" style="font-size:0.68rem;color:${color};letter-spacing:0.08em;text-transform:uppercase">${side} · ${esc(f.cls)} · ${esc(obj.ref)} (${esc(obj.site)})</div>
+          <div class="mono" style="font-size:11px;color:${color}">${side} · ${esc(f.cls)} · ${esc(obj.ref)} (${esc(obj.site)})</div>
           <div class="tablet-glyph-row">${glyphStrip}</div>
-          <div style="font-style:italic;color:var(--gold);font-size:0.9rem">${esc(f.proto)}</div>
-          <div style="color:var(--ink-soft);font-size:0.86rem;margin-top:0.2rem">${esc(f.eng)}</div>
+          <div style="font-style:italic;color:var(--gold);font-size:14px">${esc(f.proto)}</div>
+          <div style="color:var(--ink-soft);font-size:14px;margin-top:4px">${esc(f.eng)}</div>
         </div>
       </div>`;
     };
 
-    if (tabletFront) tabletFront.innerHTML = fmtFace("FACE A (OBVERSE)", f0, "var(--patina)", photoA);
-    if (tabletBack) tabletBack.innerHTML = fmtFace("FACE B (REVERSE)", f1, "var(--clay)", photoB);
+    if (tabletFront) tabletFront.innerHTML = fmtFace("Face A (Obverse)", f0, "var(--patina)", photoA);
+    if (tabletBack) tabletBack.innerHTML = fmtFace("Face B (Reverse)", f1, "var(--clay)", photoB);
   }
 
   if (tabletSelector && mfList.length) {
@@ -1312,7 +1318,7 @@
       if (!obj || !obj.photo_a) return;
       const f0 = obj.faces.find((f) => /WHO/i.test(f.cls)) || obj.faces[0];
       openLightbox({
-        title: `Two-Sided Harappan Tablet ${obj.ref} (${obj.site})`,
+        title: `Two-sided Harappan tablet ${obj.ref} (${obj.site})`,
         photoKeys: [obj.photo_a, obj.photo_b].filter(Boolean),
         labels: ["Face A (WHO / Office)", "Face B (MEASURE / Ration)"],
         signs: String(f0.signs || "").split("-").filter(Boolean),
@@ -1331,8 +1337,7 @@
   const dholSigns = (D.dholavira && D.dholavira.signs) || [];
 
   if (dholPhotoStage && PHOTOS.dholavira_drawing && PHOTOS.dholavira_insitu) {
-    // Note: Bisht Fig 8.4 drawing shows the 10 signs left-to-right in physical reading order #10..#1 OR #1..#10:
-    // On img_011.jpg, left-to-right is: wheel(820) - portal(611) - leaf(388) - wheel(820) - diamond(850) - inverted-V(645?) - stroke(031) - wheel(820) - wheel(820) - crab/shell(798) -> literally #1 to #10 left-to-right!
+    // Note: Bisht Fig 8.4 drawing shows the 10 signs left-to-right in physical reading order #1 to #10
     dholPhotoStage.innerHTML = `
       <div class="dhol-plate-wrap">
         <div class="dhol-plate-stage">
@@ -1346,14 +1351,14 @@
               .join("")}
           </div>
         </div>
-        <div class="dhol-insitu-cap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.4rem">
+        <div class="dhol-insitu-cap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
           <span>Bisht (2015) ASI Fig. 8.4: Click directly on any of the 10 gypsum-inlay signs above</span>
           <span>300 × 37 cm · North Gate</span>
         </div>
       </div>
       <div class="dhol-insitu-box" id="dholInsituBtn" title="Click to zoom real in-situ excavation photograph">
         <img src="${PHOTOS.dholavira_insitu.src}" alt="Dholavira signboard in situ as excavated (Bisht 2015 ASI)" />
-        <div class="dhol-insitu-cap">📸 Real in-situ color excavation photo (Bisht 2015 ASI). Click to zoom</div>
+        <div class="dhol-insitu-cap" style="display:flex;align-items:center;gap:6px">${uiIcon("camera")}<span>In-situ excavation photo (Bisht 2015 ASI). Click to zoom</span></div>
       </div>
     `;
     $("#dholHotspots")?.addEventListener("click", (e) => {
@@ -1362,9 +1367,9 @@
     });
     $("#dholInsituBtn")?.addEventListener("click", () => {
       openLightbox({
-        title: "Dholavira 3-Meter North Gate Signboard (Bisht 2015 ASI)",
+        title: "Dholavira 3-meter North Gate signboard (Bisht 2015 ASI)",
         photoKeys: ["dholavira_insitu", "dholavira_drawing", "L-116_A"],
-        labels: ["In-Situ Excavation Photo", "Fig. 8.4 Full 10-Sign Survey", "Lothal L-116 Opening Bigram Parallel"],
+        labels: ["In-situ excavation photo", "Fig. 8.4 full 10-sign survey", "Lothal L-116 opening bigram parallel"],
         signs: dholSigns.map((s) => String(s.sign).replace(/\?+$/, "")),
         caption: D.dholavira.full_gloss_reading,
       });
@@ -1381,25 +1386,25 @@
     const lothalPhoto = PHOTOS["L-116_A"];
 
     dholDetailBox.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between">
-        <div style="display:flex;gap:0.9rem;align-items:center;flex:1;min-width:240px">
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+        <div style="display:flex;gap:12px;align-items:center;flex:1;min-width:240px">
           <div class="rebus-glyph-badge" style="flex-shrink:0">${glyphSvg(cleanSign, "lg")}</div>
           <div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center">
-              <span class="mono" style="font-size:0.74rem;color:var(--patina)">SIGN #${s.pos} / 10</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <span class="mono" style="font-size:12px;color:var(--patina)">Sign #${s.pos} / 10</span>
               <span class="pill ${isCaveat ? "warn" : "ok"}">${esc(s.status)}</span>
             </div>
-            <h4 style="margin-top:0.35rem;font-size:1.12rem;color:var(--gold)">${esc(s.reading)}</h4>
-            <p style="margin-top:0.25rem;font-size:0.9rem;color:var(--ink-soft)">${esc(s.gloss)}</p>
+            <h4 style="margin-top:6px;font-size:18px;color:var(--gold)">${esc(s.reading)}</h4>
+            <p style="margin-top:4px;font-size:14px;color:var(--ink-soft)">${esc(s.gloss)}</p>
           </div>
         </div>
         ${
           lothalPhoto
-            ? `<button type="button" class="mini-photo-card" id="lothalParallelBtn" style="max-width:255px">
+            ? `<button type="button" class="mini-photo-card" id="lothalParallelBtn" style="max-width:260px">
                  <img src="${lothalPhoto.src}" alt="Lothal L-116 parallel" />
                  <div>
-                   <div style="font-size:0.74rem;font-weight:700;color:var(--patina)">Lothal L-116 Parallel</div>
-                   <div style="font-size:0.68rem;color:var(--muted)">Opens with exact ${glyphSvg("820", "sm")}${glyphSvg("611", "sm")} bigram (OR=23.2, P=0.0013)</div>
+                   <div style="font-size:12px;font-weight:500;color:var(--patina)">Lothal L-116 parallel</div>
+                   <div style="font-size:11px;color:var(--muted)">Opens with exact ${glyphSvg("820", "sm")}${glyphSvg("611", "sm")} bigram (OR=23.2, P=0.0013)</div>
                  </div>
                </button>`
             : ""
@@ -1408,7 +1413,7 @@
     `;
     $("#lothalParallelBtn")?.addEventListener("click", () => {
       openLightbox({
-        title: "Lothal L-116: Exact Opening Bigram Parallel to Dholavira North Gate",
+        title: "Lothal L-116: Opening bigram parallel to Dholavira North Gate",
         photoKeys: ["L-116_A", "dholavira_drawing"],
         labels: ["Lothal L-116 (CISI Vol. 1)", "Dholavira Signboard Fig. 8.4"],
         signs: ["820", "611"],
@@ -1432,7 +1437,7 @@
 
   const dholFullBar = $("#dholFullBar");
   if (dholFullBar) {
-    dholFullBar.innerHTML = `<strong class="patina">Full Signboard Translation:</strong> “<strong>Quarter Gate-Lintel · Royal Pipal Emblem</strong> | <strong>Quarter of the Copper/Jewel Precinct · Passage-Toll (1) · Twin-Quarters Bound House-Guild.</strong>”`;
+    dholFullBar.innerHTML = `<strong class="patina" style="font-weight:500">Full signboard translation:</strong> “Quarter Gate-Lintel · Royal Pipal Emblem | Quarter of the Copper/Jewel Precinct · Passage-Toll (1) · Twin-Quarters Bound House-Guild.”`;
   }
 
   if (dholStrip && dholSigns.length) {
@@ -1531,17 +1536,17 @@
         const pA = PHOTOS[a.photoA];
         return `
         <div class="bridge-card" data-bi="${i}" data-side="A">
-          <div class="bridge-thumb" data-action="flip" title="${a.photoB ? "Click to flip Obverse ↔ Reverse" : "Click to zoom"}">
+          <div class="bridge-thumb" data-action="flip" title="${a.photoB ? "Click to flip obverse and reverse" : "Click to zoom"}">
             ${pA ? `<img src="${pA.src}" alt="${esc(a.title)}" loading="lazy" />` : ""}
-            <span class="bridge-flip-badge">${a.photoB ? "⇅ Flip" : "🔍 Zoom"}</span>
+            <span class="bridge-flip-badge">${a.photoB ? "Flip" : "Zoom"}</span>
           </div>
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
               <span class="pill ${a.pill}">${esc(a.tag)}</span>
-              <button type="button" class="btn btn-sm" data-action="zoom" style="padding:0.2rem 0.5rem;font-size:0.66rem">🔍 Inspect</button>
+              <button type="button" class="btn btn-sm" data-action="zoom" style="height:26px;padding:0 8px;font-size:12px">${uiIcon("search")}Inspect</button>
             </div>
-            <div style="font-family:var(--font-display);font-weight:700;font-size:0.95rem;margin-top:0.32rem">${esc(a.title)}</div>
-            <div style="font-size:0.84rem;color:var(--muted);margin-top:0.2rem">${a.desc}</div>
+            <div style="font-family:var(--font-display);font-weight:500;font-size:15px;margin-top:6px;color:var(--ink)">${esc(a.title)}</div>
+            <div style="font-size:14px;color:var(--muted);margin-top:4px">${a.desc}</div>
           </div>
         </div>`;
       })
@@ -1567,13 +1572,13 @@
         const img = card.querySelector("img");
         const badge = card.querySelector(".bridge-flip-badge");
         if (img && pm) img.src = pm.src;
-        if (badge) badge.textContent = nextSide === "A" ? "⇅ Flip to Text" : "⇅ Flip to Art";
+        if (badge) badge.textContent = nextSide === "A" ? "Flip to text" : "Flip to art";
       }
     });
   }
 
   /* =========================================================================
-     ACT 6: 4-TAB INTERACTIVE AUDIT LAB (ACTUAL GLYPHS IN EVERY ROW!)
+     ACT 6: 4-TAB INTERACTIVE AUDIT LAB (ACTUAL GLYPHS IN EVERY ROW)
      ========================================================================= */
   const labTabs = $("#labTabs");
   if (labTabs) {
@@ -1588,7 +1593,7 @@
     });
   }
 
-  // Tab 1: 360 Inscriptions (every sign is an actual vector glyph!)
+  // Tab 1: 360 Inscriptions (every sign is an actual vector glyph)
   const inscSearch = $("#inscSearch");
   const inscFilter = $("#inscFilter");
   const inscCount = $("#inscCount");
@@ -1616,7 +1621,7 @@
     inscTableWrap.innerHTML = `
       <table>
         <thead>
-          <tr><th>Artifact</th><th>Site · Object</th><th>Indus Script (click any glyph)</th><th>Proto-Dravidian</th><th>English Gloss</th></tr>
+          <tr><th>Artifact</th><th>Site · Object</th><th>Indus script (click any glyph)</th><th>Proto-Dravidian</th><th>English gloss</th></tr>
         </thead>
         <tbody>
           ${slice
@@ -1625,10 +1630,10 @@
             <tr>
               <td class="mono" style="white-space:nowrap">
                 <strong>${esc(r.ref)}</strong><br/>
-                <span class="pill ${r.src === "N" ? "ok" : ""}" style="margin-top:3px">${r.src === "N" ? "UNSEEN" : "LIPI"}</span>
-                ${r.photo ? `<br/><button type="button" class="btn btn-sm" data-open-photo="${esc(r.photo)}" data-row-idx="${ri}" style="margin-top:4px;padding:0.15rem 0.45rem;font-size:0.65rem">📸 Photo</button>` : ""}
+                <span class="pill ${r.src === "N" ? "ok" : ""}" style="margin-top:4px">${r.src === "N" ? "Unseen" : "Lipi"}</span>
+                ${r.photo ? `<br/><button type="button" class="btn btn-sm" data-open-photo="${esc(r.photo)}" data-row-idx="${ri}" style="margin-top:4px;height:26px;padding:0 8px;font-size:12px">${uiIcon("camera")}Photo</button>` : ""}
               </td>
-              <td><strong>${esc(r.site)}</strong><br/><span style="color:var(--muted);font-size:0.8rem">${esc(r.obj)}${r.area ? ` · ${r.area} mm²` : ""}</span></td>
+              <td><strong>${esc(r.site)}</strong><br/><span style="color:var(--muted);font-size:13px">${esc(r.obj)}${r.area ? ` · ${r.area} mm²` : ""}</span></td>
               <td style="min-width:190px">${(r.signs || [])
                 .map((s) => {
                   const g = SIGN_MAP.get(String(s)) || SIGN_MAP.get(normSignCode(s));
@@ -1642,7 +1647,7 @@
             .join("")}
         </tbody>
       </table>
-      ${rows.length > 120 ? `<div class="mono" style="padding:0.65rem;font-size:0.74rem;color:var(--muted)">Showing first 120 of ${rows.length} matching inscriptions: type to narrow results.</div>` : ""}
+      ${rows.length > 120 ? `<div class="mono" style="padding:12px;font-size:12px;color:var(--muted)">Showing first 120 of ${rows.length} matching inscriptions: type to narrow results.</div>` : ""}
     `;
     inscTableWrap._rows = slice;
   }
@@ -1668,12 +1673,12 @@
       const g = SIGN_MAP.get(code) || SIGN_MAP.get(normSignCode(code));
       signInspector.style.display = "flex";
       signInspector.style.alignItems = "center";
-      signInspector.style.gap = "0.9rem";
+      signInspector.style.gap = "12px";
       if (g) {
         signInspector.innerHTML = `
           <div style="color:var(--patina)">${glyphSvg(code, "lg")}</div>
           <div>
-            <strong style="color:var(--gold);font-size:1rem">${esc(g.sound)}</strong> · Meaning: <strong>${esc(g.gloss)}</strong><br/>
+            <strong style="color:var(--gold);font-size:15px">${esc(g.sound)}</strong> · Meaning: <strong>${esc(g.gloss)}</strong><br/>
             <span style="color:var(--muted)">Domain: ${esc(g.dom)} · Wave: ${esc(g.wave)} · Corpus freq: ${g.n} · Catalogue: ICIT ${esc(g.id)} / ${esc(g.m77)}</span>
           </div>`;
       } else {
@@ -1685,7 +1690,7 @@
     renderInscriptions();
   }
 
-  // Tab 2: 272-Sign Visual Glossary (actual glyph front and center!)
+  // Tab 2: 272-Sign Visual Glossary (actual glyph front and center)
   const glossSearch = $("#glossSearch");
   const glossCount = $("#glossCount");
   const glossTableWrap = $("#glossTableWrap");
@@ -1709,10 +1714,10 @@
               (g) => `
             <tr>
               <td style="text-align:center;color:var(--patina)">${glyphSvg(g.id, "md")}</td>
-              <td style="font-style:italic;color:var(--gold);font-weight:600">${esc(g.sound)}</td>
+              <td style="font-style:italic;color:var(--gold);font-weight:500">${esc(g.sound)}</td>
               <td>${esc(g.gloss)}</td>
               <td><span class="pill">${esc(g.dom)}</span></td>
-              <td class="mono" style="font-size:0.72rem;color:var(--muted)">ICIT ${esc(g.id)} · ${esc(g.m77)}<br/>${esc(g.wave)}</td>
+              <td class="mono" style="font-size:11px;color:var(--muted)">ICIT ${esc(g.id)} · ${esc(g.m77)}<br/>${esc(g.wave)}</td>
               <td class="mono">${g.n}</td>
             </tr>`
             )
