@@ -28,7 +28,7 @@
   }
 
   function fmtP(p) {
-    if (p == null || Number.isNaN(Number(p))) return "—";
+    if (p == null || Number.isNaN(Number(p))) return "-";
     const v = Number(p);
     if (v === 0) return "< 0.0002";
     if (v < 0.0001) {
@@ -40,7 +40,7 @@
   }
 
   function fmtPText(p) {
-    if (p == null || Number.isNaN(Number(p))) return "—";
+    if (p == null || Number.isNaN(Number(p))) return "-";
     const v = Number(p);
     if (v < 0.0001) return v.toExponential(2);
     if (v < 0.01) return v.toFixed(4);
@@ -73,7 +73,7 @@
     const dPath = G[key];
     const g = SIGN_MAP.get(String(code).replace(/\?+$/, "")) || SIGN_MAP.get(key);
     const title = g
-      ? `${g.sound} — ${g.gloss} (ICIT ${code})`
+      ? `${g.sound}: ${g.gloss} (ICIT ${code})`
       : `Indus sign ${code}`;
     if (!dPath) {
       return `<span class="mono" title="${esc(title)}" style="font-size:0.75em;opacity:0.8">[${esc(code)}]</span>`;
@@ -207,7 +207,7 @@
         <div style="color:var(--patina)">${glyphSvg(code, "lg")}</div>
         <div>
           <strong style="color:var(--gold)">${esc(g.sound)}</strong> · Meaning: <strong>${esc(g.gloss)}</strong><br/>
-          <span style="color:var(--muted)">Domain: ${esc(g.dom)} · Wave: ${esc(g.wave)} · Corpus freq: ${g.n || "—"} · Catalogue: ICIT ${esc(g.id)} / ${esc(g.m77 || "—")}</span>
+          <span style="color:var(--muted)">Domain: ${esc(g.dom)} · Wave: ${esc(g.wave)} · Corpus freq: ${g.n || "-"} · Catalogue: ICIT ${esc(g.id)} / ${esc(g.m77 || "-")}</span>
         </div>`;
     }
   });
@@ -309,15 +309,15 @@
         { code: "740", root: "*kuṭi", gloss: "House / Lineage" },
       ],
       translation:
-        "“2 quarter-shares — Of the Rayed-Star, Star-Clan Foundational House (*aṭikkuṭi).”",
+        "“2 quarter-shares: Of the Rayed-Star, Star-Clan Foundational House (*aṭikkuṭi).”",
     },
     {
       label: "Harappa H-134 (Orion Weaving Bar Seal)",
       id: "H-134",
       site: "Harappa · Steatite Bar Seal",
-      title: "Harappa Bar Seal H-134 — Three-Star (Orion) Weaving House",
+      title: "Harappa Bar Seal H-134: Three-Star (Orion) Weaving House",
       explain:
-        "One of the sharpest carved Harappan inscriptions ever excavated: read the seven glyphs right-to-left straight off the photograph — Diamond-Share, 2, 3, Fish (Star), Tied Sack (Bale), Weaving Comb, and Handled Jar (House).",
+        "One of the sharpest carved Harappan inscriptions ever excavated. Read the seven glyphs right-to-left straight off the photograph: Diamond-Share, 2, 3, Fish (Star), Tied Sack (Bale), Weaving Comb, and Handled Jar (House).",
       stoneKey: "H-134_stone",
       clayKey: "H-134_clay",
       wide: true,
@@ -331,15 +331,15 @@
         { code: "740", root: "*kuṭi", gloss: "House / Lineage" },
       ],
       translation:
-        "“2 kāṇam-shares — Of the Three-Star (Orion / *mummīṉ) Bale-Weaving House.”",
+        "“2 kāṇam-shares: Of the Three-Star (Orion / *mummīṉ) Bale-Weaving House.”",
     },
     {
       label: "Harappa H-408 (Elite 778 mm² Unicorn)",
       id: "H-408",
       site: "Harappa · 778.4 mm² (Exact Elite Median)",
-      title: "Harappa Elite Unicorn Seal H-408 — Tribute House",
+      title: "Harappa Elite Unicorn Seal H-408: Tribute House",
       explain:
-        "Carved at the exact median area of Elite Harappan seals (778.4 mm²). Press into clay to view the razor-sharp embossed impression showing the six signs above the unicorn and ritual stand.",
+        "Carved at the exact median area of Elite Harappan seals (778.4 mm²). Switch to the clay impression to view the crisp embossed signs above the unicorn and ritual stand.",
       stoneKey: "H-408_stone",
       clayKey: "H-408_clay",
       wide: false,
@@ -352,13 +352,13 @@
         { code: "740", root: "*kuṭi", gloss: "House (*iṟaikkuṭi)" },
       ],
       translation:
-        "“Of the Garland/Bead-Strand, 2×2-cup measures — Rayed-Star Tribute-House (*iṟaikkuṭi).”",
+        "“Of the Garland/Bead-Strand, 2×2-cup measures: Rayed-Star Tribute-House (*iṟaikkuṭi).”",
     },
     {
       label: "Lothal L-45 (Dockyard Bull Seal)",
       id: "L-45",
       site: "Lothal (Gujarat) · 1,011 mm² steatite",
-      title: "Lothal Short-Horned Bull Seal L-45 — Granary Depot",
+      title: "Lothal Short-Horned Bull Seal L-45: Granary Depot",
       explain:
         "Excavated at the maritime port of Lothal: original carved stone (bull facing left) vs. embossed clay impression (bull facing right) naming a Star-Clan granary house.",
       stoneKey: "L-45_stone",
@@ -373,7 +373,7 @@
         { code: "411", root: "*kōtumai", gloss: "Wheat-Pot" },
       ],
       translation:
-        "“Granary-Depot Single-House — Star / Bright-Star Goblet Wheat-Pot.”",
+        "“Granary-Depot Single-House: Star / Bright-Star Goblet Wheat-Pot.”",
     },
   ];
 
@@ -624,7 +624,7 @@
     2: { pct: 16.67, l: "18.48 L", frac: "1/6 kalam (2 aḷa-cups)", attest: "Attested on cup-measure tablets · Divisor of 12 ✓" },
     3: { pct: 25.0, l: "27.72 L", frac: "1/4 kalam (3 aḷa-cups · measured pot 27.30 L)", attest: "Most common quarter-vessel measure · Divisor of 12 ✓" },
     4: { pct: 33.33, l: "36.96 L", frac: "1/3 kalam (4 aḷa-cups)", attest: "Attested on multi-face ration tablets · Divisor of 12 ✓" },
-    5: { pct: 41.67, l: "46.20 L", frac: "NOT A DIVISOR OF 12 — 0 / 438 tablets!", attest: "FORBIDDEN! 5 does not divide a 12-cup kalam. Harappan scribes wrote 437/438 (99.77%) strictly from {1, 2, 3, 4, 6}." },
+    5: { pct: 41.67, l: "46.20 L", frac: "NOT A DIVISOR OF 12 (0 / 438 tablets!)", attest: "FORBIDDEN: 5 does not divide a 12-cup kalam. Harappan scribes wrote 437/438 (99.77%) strictly from {1, 2, 3, 4, 6}." },
     6: { pct: 50.0, l: "55.44 L", frac: "1/2 kalam (6 aḷa-cups · measured pot 55.56 L)", attest: "Half-kalam standard · Matches Old Tamil (8,4,3) ladder (z = +5.30, P = 0.00040) ✓" },
   };
 
@@ -653,7 +653,7 @@
 
     const readout = $("#cupReadout");
     readout.style.color = n === 5 ? "var(--crimson)" : "var(--patina)";
-    readout.textContent = `${n} cup${n > 1 ? "s" : ""} = ${info.l} · ${info.frac} — ${info.attest}`;
+    readout.textContent = `${n} cup${n > 1 ? "s" : ""} = ${info.l} · ${info.frac}. ${info.attest}`;
   }
 
   const cupButtons = $("#cupButtons");
@@ -701,7 +701,7 @@
       if (!btn) return;
       const item = metroExamples[Number(btn.dataset.mi)];
       openLightbox({
-        title: `${item.title} — Real Cup-Measure Tablet`,
+        title: `${item.title}: Real Cup-Measure Tablet`,
         photoKeys: [item.key],
         signs: item.signs,
       });
@@ -1149,7 +1149,9 @@
       cls: "sub",
       photoKey: "M-1224_a",
       signs: ["840", "032", "740", "090", "400"],
-      info: "Mohenjo-daro M-1224 (524.4 mm²) — Pair/Pact Two-House Manager, Junior (*cikka). Matches Subordinate median 531.2 mm² (len+site P = 0.00020).",
+      shortProto: "*iṇai *iru *kuṭi *āḷ *cikka",
+      shortTrans: "“Two-House Manager, Junior”",
+      info: "Mohenjo-daro M-1224 (524.4 mm²): Pair/Pact Two-House Manager, Junior (*cikka). Matches Subordinate median 531.2 mm² (len+site P = 0.00020).",
     },
     {
       label: "Corpus Median",
@@ -1158,7 +1160,9 @@
       cls: "",
       photoKey: "M-118_a",
       signs: ["861", "002", "803", "233", "705", "033", "772", "740"],
-      info: "Mohenjo-daro M-118 (645.2 mm²) — 2 kāṇam-shares · Millet Dawn-Star 3-kalam House. Exact baseline median across 1,070 square seals.",
+      shortProto: "*iru-kāṇam *kampu *mīṉ 3-kalam *kuṭi",
+      shortTrans: "“2 Shares: Millet Dawn-Star 3-Kalam House”",
+      info: "Mohenjo-daro M-118 (645.2 mm²): 2 kāṇam-shares, Millet Dawn-Star 3-kalam House. Exact baseline median across 1,070 square seals.",
     },
     {
       label: "Elite Median",
@@ -1167,7 +1171,9 @@
       cls: "elite",
       photoKey: "H-408_clay",
       signs: ["503", "702", "002", "240", "176", "740"],
-      info: "Harappa H-408 (778.4 mm²) — Exact Elite median (+46.5% larger than Subordinate seals, P = 0.00020). Rayed-Star Tribute-House (*iṟaikkuṭi).",
+      shortProto: "*mālai 2×2-aḷa *cūṭu-mīṉ *iṟaikkuṭi",
+      shortTrans: "“Garland Rayed-Star Tribute-House”",
+      info: "Harappa H-408 (778.4 mm²): Exact Elite median (+46.5% larger than Subordinate seals, P = 0.00020). Rayed-Star Tribute-House (*iṟaikkuṭi).",
     },
     {
       label: "Precinct Giant",
@@ -1176,7 +1182,9 @@
       cls: "elite",
       photoKey: "M-739_A",
       signs: ["692", "550", "350", "031", "002", "415", "100", "740", "090"],
-      info: "Mohenjo-daro M-739 (976.5 mm²) — Precinct-Header District Cattle-Enclosure Manager (OR = 1.95 on seals, P = 0.0030).",
+      shortProto: "[Precinct] *nāṭu *toḻu *kavar *kuṭi *āḷ",
+      shortTrans: "“Precinct District Enclosure Manager”",
+      info: "Mohenjo-daro M-739 (976.5 mm²): Precinct-Header District Cattle-Enclosure Manager (OR = 1.95 on seals, P = 0.0030).",
     },
   ];
 
@@ -1192,7 +1200,11 @@
           ${pm ? `<img src="${pm.src}" alt="${esc(s.ref)}" loading="lazy" />` : ""}
           <span class="scale-area-tag">${s.area.toFixed(0)} mm²</span>
         </div>
-        <span class="lbl"><strong>${esc(s.label)}</strong><br/>${esc(s.ref)}</span>
+        <span class="lbl"><strong>${esc(s.label)}</strong> · ${esc(s.ref)}</span>
+        <div class="scale-trans">
+          <span>${esc(s.shortTrans)}</span>
+          <em>${esc(s.shortProto)}</em>
+        </div>
       </div>`;
     }).join("");
 
@@ -1316,13 +1328,13 @@
           </div>
         </div>
         <div class="dhol-insitu-cap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.4rem">
-          <span>Bisht (2015) ASI Fig. 8.4 — Click directly on any of the 10 gypsum-inlay signs above</span>
+          <span>Bisht (2015) ASI Fig. 8.4: Click directly on any of the 10 gypsum-inlay signs above</span>
           <span>300 × 37 cm · North Gate</span>
         </div>
       </div>
       <div class="dhol-insitu-box" id="dholInsituBtn" title="Click to zoom real in-situ excavation photograph">
         <img src="${PHOTOS.dholavira_insitu.src}" alt="Dholavira signboard in situ as excavated (Bisht 2015 ASI)" />
-        <div class="dhol-insitu-cap">📸 Real in-situ color excavation photo (Bisht 2015 ASI) — click to zoom</div>
+        <div class="dhol-insitu-cap">📸 Real in-situ color excavation photo (Bisht 2015 ASI). Click to zoom</div>
       </div>
     `;
     $("#dholHotspots")?.addEventListener("click", (e) => {
@@ -1377,13 +1389,31 @@
     `;
     $("#lothalParallelBtn")?.addEventListener("click", () => {
       openLightbox({
-        title: "Lothal L-116 — Exact Opening Bigram Parallel to Dholavira North Gate",
+        title: "Lothal L-116: Exact Opening Bigram Parallel to Dholavira North Gate",
         photoKeys: ["L-116_A", "dholavira_drawing"],
         labels: ["Lothal L-116 (CISI Vol. 1)", "Dholavira Signboard Fig. 8.4"],
         signs: ["820", "611"],
         caption: D.dholavira.lothal_L116_parallel,
       });
     });
+  }
+
+  const DHOL_SHORT = [
+    "Quarter",
+    "Gate-Lintel",
+    "Royal Pipal",
+    "Quarter",
+    "Copper / Eye",
+    "Passage-Toll?",
+    "One (1)",
+    "Quarter",
+    "Quarter",
+    "House-Guild",
+  ];
+
+  const dholFullBar = $("#dholFullBar");
+  if (dholFullBar) {
+    dholFullBar.innerHTML = `<strong class="patina">Full Signboard Translation:</strong> “<strong>Quarter Gate-Lintel · Royal Pipal Emblem</strong> | <strong>Quarter of the Copper/Jewel Precinct · Passage-Toll (1) · Twin-Quarters Bound House-Guild.</strong>”`;
   }
 
   if (dholStrip && dholSigns.length) {
@@ -1396,6 +1426,7 @@
           <span class="pos">#${s.pos}</span>
           <div class="glyph-slot">${glyphSvg(cleanSign, "md")}</div>
           <span class="rt">${esc(s.reading.split(" ")[0])}</span>
+          <span class="gl-short">${esc(DHOL_SHORT[i] || "")}</span>
         </button>`;
       })
       .join("");
@@ -1592,7 +1623,7 @@
             .join("")}
         </tbody>
       </table>
-      ${rows.length > 120 ? `<div class="mono" style="padding:0.65rem;font-size:0.74rem;color:var(--muted)">Showing first 120 of ${rows.length} matching inscriptions — type to narrow results.</div>` : ""}
+      ${rows.length > 120 ? `<div class="mono" style="padding:0.65rem;font-size:0.74rem;color:var(--muted)">Showing first 120 of ${rows.length} matching inscriptions: type to narrow results.</div>` : ""}
     `;
     inscTableWrap._rows = slice;
   }
@@ -1607,7 +1638,7 @@
             title: `${rec.ref} · ${rec.site} (${rec.obj})`,
             photoKeys: [rec.photo],
             signs: rec.signs,
-            caption: `${rec.proto} — ${rec.eng}`,
+            caption: `${rec.proto}: ${rec.eng}`,
           });
         }
         return;
@@ -1627,7 +1658,7 @@
             <span style="color:var(--muted)">Domain: ${esc(g.dom)} · Wave: ${esc(g.wave)} · Corpus freq: ${g.n} · Catalogue: ICIT ${esc(g.id)} / ${esc(g.m77)}</span>
           </div>`;
       } else {
-        signInspector.textContent = `Sign ${code} — not in 272-sign glossary.`;
+        signInspector.textContent = `Sign ${code}: not in 272-sign glossary.`;
       }
     });
     inscSearch?.addEventListener("input", renderInscriptions);
@@ -1721,7 +1752,7 @@
             <tr>
               <td>${enhanceInlineSignCodes(a.name)}</td>
               <td class="mono" style="font-size:0.73rem">${esc(a.domain)}</td>
-              <td class="mono">${a.or_val != null ? Number(a.or_val).toFixed(2) : "—"}</td>
+              <td class="mono">${a.or_val != null ? Number(a.or_val).toFixed(2) : "-"}</td>
               <td class="mono">${fmtP(a.p)}</td>
               <td class="mono">${esc(a.hits)}</td>
             </tr>`
@@ -1771,4 +1802,13 @@
     nullSearch?.addEventListener("input", renderNulls);
     renderNulls();
   }
+
+  // Tap-to-toggle hover glossary definitions on touch screens
+  document.addEventListener("click", (e) => {
+    const tip = e.target.closest(".term-tip");
+    $$(".term-tip.open").forEach((el) => {
+      if (el !== tip) el.classList.remove("open");
+    });
+    if (tip) tip.classList.toggle("open");
+  });
 })();

@@ -706,3 +706,110 @@ footer { padding: 2.5rem var(--pad-x); border-top: 1px solid var(--line); font-f
   font-size: 0.82rem; color: var(--muted); line-height: 1.55;
 }
 .credits-box strong { color: var(--ink-soft); }
+
+/* =========================================================================
+   READER FEEDBACK POLISH: TL;DR BOX, HOVER GLOSSARY TOOLTIPS, INLINE READINGS
+   ========================================================================= */
+.tldr-box {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: 14px;
+  background: oklch(0.17 0.02 178 / 0.58);
+  border: 1px solid oklch(0.55 0.09 178 / 0.5);
+  max-width: 820px;
+}
+.tldr-head {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--patina);
+  margin-bottom: 0.55rem;
+}
+.tldr-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.tldr-list strong { color: var(--ink); }
+
+/* Interactive Hover Glossary Terms */
+.term-tip {
+  position: relative;
+  display: inline;
+  border-bottom: 1.5px dotted var(--patina);
+  color: var(--ink);
+  cursor: help;
+  padding-bottom: 1px;
+  transition: color 0.16s, border-color 0.16s;
+}
+.term-tip:hover, .term-tip:focus, .term-tip.open {
+  color: var(--patina);
+  border-bottom-color: var(--gold);
+  outline: none;
+}
+.term-tip::after {
+  content: attr(data-def);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: min(300px, 82vw);
+  padding: 0.55rem 0.78rem;
+  border-radius: 9px;
+  background: oklch(0.14 0.015 48 / 0.98);
+  border: 1px solid var(--patina);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  text-align: left;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 60;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+}
+.term-tip:hover::after, .term-tip:focus::after, .term-tip.open::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Always-visible translations under Act 5A Proportional Seals */
+.scale-item { max-width: 170px; }
+.scale-trans {
+  font-size: 0.74rem;
+  line-height: 1.32;
+  color: var(--ink-soft);
+  margin-top: 0.15rem;
+}
+.scale-trans em { color: var(--gold); font-style: italic; display: block; font-size: 0.72rem; }
+
+/* Always-visible gloss inside Dholavira tiles & full-signboard summary bar */
+.dhol-tile .gl-short {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--ink-soft);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+.dhol-full-bar {
+  margin-top: 0.85rem;
+  padding: 0.78rem 1rem;
+  border-radius: 10px;
+  background: oklch(0.18 0.025 178 / 0.42);
+  border: 1px solid oklch(0.45 0.08 178 / 0.45);
+  font-size: 0.93rem;
+  color: var(--ink);
+  line-height: 1.5;
+}

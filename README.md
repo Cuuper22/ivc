@@ -1,4 +1,4 @@
-# The Indus Valley Script — Decipherment Pipeline & Open Audit
+# The Indus Valley Script: Decipherment Pipeline & Open Audit
 
 > **Interactive Visual Guide (Real Artifacts & Actual Indus Glyphs):** **[cuuper22.github.io/ivc](https://cuuper22.github.io/ivc/)**
 > **20-Page Manuscript:** [`paper/manuscript.pdf`](paper/manuscript.pdf) · **129-Node Proof DAG:** [`docs/explorer.html`](https://cuuper22.github.io/ivc/explorer.html) · **1-Page Referee Audit Map:** [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md)
@@ -9,7 +9,7 @@ For a century, the 4,000-year-old seals of the Indus Valley Civilization (Mohenj
 
 ## 1. Read a Real 4,200-Year-Old Harappan Seal Right Now
 
-No catalogue numbers to memorize — look directly at **Harappa Bar Seal `H-134`** (CISI Vol. 1¹) and read its seven carved signs **right-to-left** straight off the stone:
+No catalogue numbers to memorize: look directly at **Harappa Bar Seal `H-134`** (CISI Vol. 1¹) and read its seven carved signs **right-to-left** straight off the stone:
 
 <p align="center">
   <img src="docs/assets/photos/H-134_clay.jpg" width="460" alt="Excavated Harappa bar seal H-134 (CISI Vol. 1)" />
@@ -27,7 +27,7 @@ No catalogue numbers to memorize — look directly at **Harappa Bar Seal `H-134`
 | **6** | <img src="docs/assets/glyphs/405.svg" width="32" height="32" alt="weaving comb glyph"/> | Weaving Comb | `*tai` | Weaving / Cloth |
 | **7** | <img src="docs/assets/glyphs/740.svg" width="32" height="32" alt="handled jar house glyph"/> | Handled Jar | `*kuṭi` *(jar `*kuṭam` = house `*kuṭi`)* | House / Lineage |
 
-> **Reading:** *“2 kāṇam-shares — Of the Three-Star (Orion / `*mummīṉ`) Bale-Weaving House.”*
+> **Reading:** *“2 kāṇam-shares: Of the Three-Star (Orion / `*mummīṉ`) Bale-Weaving House.”*
 > Want to flip real carved stone seals into wet clay, flip 2-sided Harappan ration tablets, and click every sign on the 3-meter Dholavira monument? Open **[cuuper22.github.io/ivc](https://cuuper22.github.io/ivc/)**.
 
 ---
@@ -104,7 +104,7 @@ Everything at root belongs strictly to the active Key #1–#8 decipherment pipel
 
 ```text
 ivc/
-├── README.md               # You are here — visual front door with real artifacts & glyphs
+├── README.md               # You are here: visual front door with real artifacts & glyphs
 ├── REVIEWER_GUIDE.md       # 1-page claim → script → JSON → command audit map
 ├── paper/                  # 20-page LaTeX manuscript, bibliography, PDF & Figures 1–5
 ├── docs/                   # Animated Visual Guide, 273 vector SVGs, 38 CISI/ASI photos & Audit Lab (GitHub Pages)
@@ -125,4 +125,4 @@ ivc/
 - **¹ Seal & Tablet Photographs:** *Corpus of Indus Seals and Inscriptions* (CISI) Vol. 1 (J. P. Joshi & A. Parpola 1987, ASI / Suomalainen Tiedeakatemia), Vol. 2 (S. G. M. Shah & A. Parpola 1991), and Vol. 3 (A. Parpola, B. M. Pande & P. Koskikallio 2010).
 - **² Dholavira North Gate Signboard:** R. S. Bisht (2015), *Excavations at Dholavira (1989–90 to 2004–2005)*, Archaeological Survey of India.
 - **Indus Vector Glyphs:** Standardized outlines extracted from the open ICIT/Wells sign-list font (`indus-font.woff2`), cross-referenced against B. K. Wells (2015) and I. Mahadevan (1977).
-- **Citation:** See [`CITATION.cff`](CITATION.cff) — Cúper (Yousef) Anas (2026), *A Computational Decipherment of the Indus Valley Script*.
+- **Citation:** See [`CITATION.cff`](CITATION.cff): Cúper (Yousef) Anas (2026), *A Computational Decipherment of the Indus Valley Script*.
