@@ -283,12 +283,13 @@
   const heroKpis = $("#heroKpis");
   if (heroKpis) {
     const m = D.meta || {};
+    const t1 = D.tiers?.tier1 || {};
     const kpis = [
-      { v: `${m.locked_signs || 272}`, l: "Locked signs (vector glyphs)" },
+      { v: `${t1.n_signs || 89} / ${m.locked_signs || 272}`, l: "Tier-1 core / total locked signs" },
       { v: `${m.token_coverage_pct || 93.29}%`, l: "Intact token coverage" },
       { v: `${m.unseen_token_pct || 96.44}%`, l: "Unseen holdout coverage" },
       { v: "2.13×10⁻¹⁰", l: "6-wave disjoint Fisher P" },
-      { v: `${m.sangam_compounds || 50}`, l: "Old Tamil Sangam words" },
+      { v: "r = +0.986", l: "Blade mass & jar vol (+0.987)" },
     ];
     heroKpis.innerHTML = kpis
       .map(
@@ -954,6 +955,8 @@
         "PhonSt (Primary 6-Wave Stem Match): Proto-Dravidian scores 72/115 (null 38.9, z=+6.08, pooled P=0.00020, 6-wave Fisher P=2.13e-10, Bonf-7 P=1.49e-9). All 6 rival families sit inside their shuffled null bells (0/6 pass Bonf-7).",
       phon_exact:
         "PhonEx (Consonant-Frame Exact): Proto-Dravidian scores 45/115 (null 19.7, z=+5.53, pooled P=0.00020, 6-wave Fisher P=2.74e-8, Bonf-7 P=1.92e-7). Every rival family has >0 eligible pairs and fails Bonf-7.",
+      blind_svg_stem:
+        "Blinded Raw-SVG Iconography (G001–G115, zero catalogue IDs or glosses shown): Proto-Dravidian scores 79/115 (null 50.0, z=+4.93, pooled P=0.00020, Bonf-7 P=0.0014, 6-wave Fisher P=3.85e-8); PhonEx 54/115 (z=+4.90, Fisher P=1.03e-7). 0/6 rival families pass Bonf-7.",
       phon_exact_vl:
         "Strict Vowel-Length-Preserving Exact (PhonEx_VL): Retaining short vs. long vowels (a ≠ ā, i ≠ ī, u ≠ ū, e ≠ ē, o ≠ ō), Dravidian still wins cleanly: 31/115 (null 14.3, z=+4.36, pooled P=0.00060, 6-wave Fisher P=1.86e-5, Bonf-7 P=1.30e-4; 6/6 jackknife drops pass Bonf-7).",
       phon_stem_vl:
@@ -984,6 +987,76 @@
     });
     $("#replayRaceBtn")?.addEventListener("click", () => runRaceAnimation(raceMode));
     runRaceAnimation("phon_stem");
+  }
+
+  /* =========================================================================
+     ACT 3C: CODER-INDEPENDENT ICONOGRAPHY, ANTI-ELASTICITY & MORPHOSYNTAX
+     ========================================================================= */
+  const robustnessGrid = $("#robustnessGrid");
+  if (robustnessGrid && D.blind_ablations && D.elasticity && D.morphosyntax) {
+    const ba = D.blind_ablations;
+    const el = D.elasticity;
+    const mo = D.morphosyntax;
+    robustnessGrid.innerHTML = `
+      <div class="card">
+        <span class="pill ok">Coder-independent iconography · 0/6 rivals pass</span>
+        <h3 style="margin-top:12px">Blinded raw-SVG, verified-63 &amp; 1-word ablations</h3>
+        <p style="font-size:15px;color:var(--muted);margin-top:8px">
+          Stripping sign IDs, glosses, and multi-word synonyms leaves the Dravidian rebus lock intact across blinded raw vector outlines, externally attested visual catalogues, and strict 1-word primary nouns.
+        </p>
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="mk">Blinded raw SVG (G001–G115) · PhonSt</span>
+            <span class="mv">${ba.blind_svg_115.ps_obs}/115 (z=+${ba.blind_svg_115.ps_z}, Fisher P=${fmtP(ba.blind_svg_115.ps_fisher_p)})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Blinded raw SVG (G001–G115) · PhonEx</span>
+            <span class="mv">${ba.blind_svg_115.pe_obs}/115 (z=+${ba.blind_svg_115.pe_z}, Bonf-7=${fmtPText(ba.blind_svg_115.pe_bonf7)})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Externally verified iconography only (63 signs)</span>
+            <span class="mv">${ba.verified_63.ps_obs}/63 (z=+${ba.verified_63.ps_z}, Bonf-7=${fmtPText(ba.verified_63.ps_bonf7)})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">1-word primary noun (original · PhonEx / VL)</span>
+            <span class="mv">${ba.one_word_orig.pe_obs}/115 (z=+${ba.one_word_orig.pe_z} / +${ba.one_word_orig.pe_vl_z})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">1-word primary noun (blinded SVG · PhonEx)</span>
+            <span class="mv">${ba.one_word_blind.pe_obs}/115 (z=+${ba.one_word_blind.pe_z}, Bonf-7=${fmtPText(ba.one_word_blind.pe_bonf7)})</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill ok">Anti-gloss-elasticity · 1,000 within-slot shuffles</span>
+        <h3 style="margin-top:12px">Shuffle collapse, homophone locks &amp; WALS syntax</h3>
+        <p style="font-size:15px;color:var(--muted);margin-top:8px">
+          Permuting decoded labels strictly inside their own grammatical slots collapses every downstream benchmark by 84% to 111%. Meanwhile unrelated pictographs sharing a Proto-Dravidian root converge on the exact same Sangam compounds.
+        </p>
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="mk">Sangam compounds &amp; uncurated DEDR+Wikt collapse</span>
+            <span class="mv">-${el.sangam_t2_words.collapse_drop_pct.toFixed(1)}% / -${el.uncurated_t4_words.collapse_drop_pct.toFixed(1)}% (P=${fmtPText(el.sangam_t2_words.p)})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Seal area, 10-anchor arch &amp; morphosyntax collapse</span>
+            <span class="mv">-${el.seal_area_z.collapse_drop_pct.toFixed(1)}% / -${el.arch_logodds.collapse_drop_pct.toFixed(1)}% / -${el.morph_logodds.collapse_drop_pct.toFixed(1)}%</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Unrelated homophones → exact same Sangam word</span>
+            <span class="mv">${mo.homophone_identical.obs}/10 (z=+${mo.homophone_identical.z.toFixed(2)}, P=${fmtPText(mo.homophone_identical.p)})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">5-language WALS syntax (Unseen holdout rank #1)</span>
+            <span class="mv">${mo.wals_unseen_drav.weighted_agreement.toFixed(3)} (z=+${mo.wals_unseen_drav.perm_z.toFixed(2)}, P=${fmtPText(mo.wals_unseen_drav.perm_p)})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Script typology: phonetic-complement echoing</span>
+            <span class="mv muted">Null (P=0.22–0.37 · morpho-logographic)</span>
+          </div>
+        </div>
+      </div>`;
   }
 
   /* =========================================================================
@@ -1462,6 +1535,104 @@
   }
 
   /* =========================================================================
+     ACT 5C-2: DIRECT PHYSICAL HARDWARE & OVERSEAS PACKAGING LOCKS
+     ========================================================================= */
+  const hardwareLocksGrid = $("#hardwareLocksGrid");
+  if (hardwareLocksGrid && D.hardware) {
+    const hw = D.hardware;
+    const bl = hw.blades;
+    const vs = hw.vessels;
+    const sl = hw.sealings;
+    const ov = hw.overseas;
+    hardwareLocksGrid.innerHTML = `
+      <div class="card">
+        <span class="pill ok">Hardware lock · Copper &amp; bronze blades</span>
+        <h3 style="margin-top:12px">Inscribed numerals track physical metal mass</h3>
+        <p style="font-size:14px;color:var(--muted);margin-top:8px">
+          Across ${bl.n} weighed Harappan copper/bronze blades, chiseled numerals scale linearly with physical mass near the ${bl.harappan_double_g} g double-unit standard, while non-Harappan Copper Hoard dot counts show no mass lock.
+        </p>
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="mk">Numeral vs. mass (n=${bl.n})</span>
+            <span class="mv">r=+${bl.pearson_r}, ρ=+${bl.spearman_rho} (P=${fmtPText(bl.perm_p)})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Tens-arch copper exclusivity</span>
+            <span class="mv">${bl.tens_arch_pct.toFixed(0)}% (6/6, P=${fmtP(bl.tens_arch_p)})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">OLS mass slope vs. double-unit</span>
+            <span class="mv">${bl.ols_g_per_u} vs. ${bl.harappan_double_g} g/u</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Hansi incised axes (na₄ Tilmun mina)</span>
+            <span class="mv gold">${bl.hansi_mean_g} g (${bl.hansi_mina_pct}%)</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Yule Copper Hoard control (n=${bl.yule_n})</span>
+            <span class="mv muted">Null (P=${bl.yule_p})</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill ok">Hardware lock · Out-of-sample storage jars</span>
+        <h3 style="margin-top:12px">Mackay 1938 jars confirm 9.24 L per cup</h3>
+        <p style="font-size:14px;color:var(--muted);margin-top:8px">
+          Calibrated only on Harappa vessels, the 9.24 L/cup ruler predicts unpublished internal capacities of Mohenjo-daro inscribed storage jars from Mackay's 1:12 scale section drawings.
+        </p>
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="mk">Clean complete jars (n=${vs.n_clean})</span>
+            <span class="mv">r=+${vs.pearson_r}, ρ=+${vs.spearman_rho}</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Pooled OLS capacity &amp; MAE</span>
+            <span class="mv">${vs.ols_l_per_cup} L/cup (MAE=${vs.mae_l} L, P=${vs.mae_p})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">M-2060 (4 strokes) pred vs. traced</span>
+            <span class="mv gold">36.96 L vs. 36.72 L (-0.65%)</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Black-Slipped Transport Jars</span>
+            <span class="mv">${vs.bsj_mean_l} L (Oman/Bagasra 30–40 L)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill ok">Hardware lock · Clay reverses &amp; sea trade</span>
+        <h3 style="margin-top:12px">Woven-cloth backs predict textile &amp; export signs</h3>
+        <p style="font-size:14px;color:var(--muted);margin-top:8px">
+          Across ${sl.dedup_n} stamp-deduplicated clay sealings, woven-cloth impressions on the reverse predict front-face cargo/export signs while granary terms invert; overseas seals confirm the same textile trade.
+        </p>
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="mk">Cloth backs → cargo/export signs</span>
+            <span class="mv">${sl.cloth_hits}/${sl.cloth_n} vs. ${sl.ctrl_hits}/${sl.ctrl_n} (OR=${sl.cloth_or}, P=${sl.cloth_p})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Granary terms on cloth backs</span>
+            <span class="mv muted">Inverted (${sl.granary_cloth_pct}% vs. ${sl.granary_ctrl_pct}%)</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Lothal #1 bulk stamp (*kalam *pāy)</span>
+            <span class="mv">11/12 corpus (dedup P=${sl.sea_voyage_p})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Overseas *tai (Tell Umma 4/4 Tier 1)</span>
+            <span class="mv">${ov.abroad_tai_hits}/${ov.abroad_tai_n} (OR=${ov.abroad_tai_or}, P=${fmtP(ov.abroad_tai_p)})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Gulf round seals *āḷ calque</span>
+            <span class="mv gold">${ov.gulf_al_hits}/${ov.gulf_al_n} (OR=${ov.gulf_al_or}, P=${fmtP(ov.gulf_al_p)})</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /* =========================================================================
      ACT 5D: SANGAM BARS + REAL FLIPPABLE COPPER TABLET & W-STAND ARTIFACTS
      ========================================================================= */
   const sangamBarsEl = $("#sangamBars");
@@ -1641,7 +1812,7 @@
                 })
                 .join("")}</td>
               <td style="font-style:italic;color:var(--gold)">${esc(r.proto)}</td>
-              <td>${esc(r.eng)}</td>
+              <td>${esc(String(r.eng || "").replace(/\s*—\s*/g, ": "))}</td>
             </tr>`
             )
             .join("")}
@@ -1692,35 +1863,39 @@
 
   // Tab 2: 272-Sign Visual Glossary (actual glyph front and center)
   const glossSearch = $("#glossSearch");
+  const glossTierFilter = $("#glossTierFilter");
   const glossCount = $("#glossCount");
   const glossTableWrap = $("#glossTableWrap");
 
   function renderGlossary() {
     if (!glossTableWrap) return;
     const q = (glossSearch?.value || "").trim().toLowerCase();
+    const tf = glossTierFilter?.value || "all";
     const rows = (D.glossary || []).filter((g) => {
+      if (tf !== "all" && g.tier !== tf) return false;
       if (!q) return true;
-      return `${g.id} ${g.m77} ${g.sound} ${g.gloss} ${g.dom} ${g.wave}`.toLowerCase().includes(q);
+      return `${g.id} ${g.m77} ${g.sound} ${g.gloss} ${g.dom} ${g.wave} ${g.tier || ""}`.toLowerCase().includes(q);
     });
     if (glossCount) glossCount.textContent = `${rows.length} shown`;
     glossTableWrap.innerHTML = `
       <table>
         <thead>
-          <tr><th>Glyph</th><th>Proto-Dravidian</th><th>Meaning</th><th>Domain</th><th>Catalogue</th><th>Freq</th></tr>
+          <tr><th>Glyph</th><th>Proto-Dravidian</th><th>Meaning</th><th>Tier · Domain</th><th>Catalogue</th><th>Freq</th></tr>
         </thead>
         <tbody>
           ${rows
-            .map(
-              (g) => `
+            .map((g) => {
+              const tCls = g.tier === "Tier 1" ? "ok" : g.tier === "Tier 3" ? "warn" : "";
+              return `
             <tr>
               <td style="text-align:center;color:var(--patina)">${glyphSvg(g.id, "md")}</td>
               <td style="font-style:italic;color:var(--gold);font-weight:500">${esc(g.sound)}</td>
               <td>${esc(g.gloss)}</td>
-              <td><span class="pill">${esc(g.dom)}</span></td>
+              <td style="white-space:nowrap"><span class="pill ${tCls}" style="margin-right:4px">${esc(g.tier || "Tier 3")}</span><span class="pill">${esc(g.dom)}</span></td>
               <td class="mono" style="font-size:11px;color:var(--muted)">ICIT ${esc(g.id)} · ${esc(g.m77)}<br/>${esc(g.wave)}</td>
               <td class="mono">${g.n}</td>
-            </tr>`
-            )
+            </tr>`;
+            })
             .join("")}
         </tbody>
       </table>
@@ -1728,6 +1903,7 @@
   }
   if (glossTableWrap) {
     glossSearch?.addEventListener("input", renderGlossary);
+    glossTierFilter?.addEventListener("change", renderGlossary);
     renderGlossary();
   }
 

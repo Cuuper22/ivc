@@ -524,20 +524,219 @@ def main() -> None:
         else:
             multiface_out.append(rec)
 
+    # Load tiered 272-sign lexicon metadata (Tier 1 Ironclad 89 / Tier 2 Strong 101 / Tier 3 Provisional 82)
+    tier_by_sign: dict[str, dict] = {}
+    tier_csv = REPO_ROOT / "work_data/gap3/gap3a_tiered_lexicon_272.csv"
+    if tier_csv.is_file():
+        with tier_csv.open(encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                sid = str(row.get("sign", "")).strip()
+                tcode = str(row.get("tier", "")).strip()
+                if tcode.startswith("Tier1"):
+                    tlabel = "Tier 1"
+                elif tcode.startswith("Tier2"):
+                    tlabel = "Tier 2"
+                else:
+                    tlabel = "Tier 3"
+                tier_by_sign[sid] = {
+                    "tier_code": tcode,
+                    "tier": tlabel,
+                    "cross_locks": row.get("cross_locks", ""),
+                }
+
+    # Load blinded raw-SVG showdown, hardware metrology, clay-sealing reverses, phonetics/anti-elasticity, overseas bridge
+    g1 = load_json("work_data/gap1/gap1_blind_showdown_results.json")
+    g2a = load_json("work_data/gap2/gap2a_hardware_results.json")
+    g2b = load_json("work_data/gap2/gap2b_lothal_results.json")
+    g3a = load_json("work_data/gap3/gap3a_phonetics_results.json")
+    g3b = load_json("work_data/gap3/gap3b_cuneiform_results.json")
+
+    def build_blind_svg_rows(mode_key: str) -> list[dict]:
+        reg = g1["regimes"]["RegimeC1_BlindSVG_115"]["standard"]
+        rows = []
+        for fk, label in fam_order:
+            fam_d = reg[fk]
+            m = fam_d[mode_key]
+            rows.append({
+                "key": fk,
+                "label": label,
+                "is_drav": fk == "Dravidian",
+                "n_etyma": int(fam_d["n_etyma"]),
+                "obs": int(m["obs"]),
+                "K": int(m["K"]),
+                "null_mean": round(float(m["null_mean"]), 2),
+                "null_sd": round(float(m["null_sd"]), 2),
+                "z_pool": round(float(m["z"]), 2),
+                "p_pool": float(m["p"]),
+                "fisher_p": float(m["fisher_6wave_p"]),
+                "bonf7_p": float(m["p_bonf7"]),
+                "fisher_bonf7_p": float(m["fisher_6wave_p_bonf7"]),
+            })
+        return rows
+
+    def _ab_summary(regime_key: str) -> dict:
+        d = g1["regimes"][regime_key]["standard"]["Dravidian"]
+        ps = d["phon_stem"]
+        pe = d["phon_exact"]
+        out = {
+            "K": int(d["K"]),
+            "ps_obs": int(ps["obs"]),
+            "ps_null": round(float(ps["null_mean"]), 2),
+            "ps_z": round(float(ps["z"]), 2),
+            "ps_p": float(ps["p"]),
+            "ps_bonf7": float(ps["p_bonf7"]),
+            "ps_fisher_p": float(ps["fisher_6wave_p"]) if ps.get("fisher_6wave_p") is not None else None,
+            "pe_obs": int(pe["obs"]),
+            "pe_null": round(float(pe["null_mean"]), 2),
+            "pe_z": round(float(pe["z"]), 2),
+            "pe_p": float(pe["p"]),
+            "pe_bonf7": float(pe["p_bonf7"]),
+            "pe_fisher_p": float(pe["fisher_6wave_p"]) if pe.get("fisher_6wave_p") is not None else None,
+        }
+        vl_reg = g1["regimes"][regime_key].get("vowel_len_preserved", {}).get("Dravidian")
+        if vl_reg:
+            out["pe_vl_obs"] = int(vl_reg["phon_exact"]["obs"])
+            out["pe_vl_z"] = round(float(vl_reg["phon_exact"]["z"]), 2)
+            out["pe_vl_p"] = float(vl_reg["phon_exact"]["p"])
+        return out
+
+    blind_ablations = {
+        "blind_svg_115": _ab_summary("RegimeC1_BlindSVG_115"),
+        "verified_63": _ab_summary("Ablation_Provenance_Verified63"),
+        "one_word_orig": _ab_summary("Ablation_1Word_Original"),
+        "one_word_blind": _ab_summary("Ablation_1Word_BlindSVG"),
+    }
+
+    tier_cov = g3a["test_3a3_anti_elasticity_and_tiered_audit"]["tier_cumulative_coverage"]
+    tiers_summary = {
+        "tier1": {
+            "n_signs": int(tier_cov["Tier1_Only"]["n_signs"]),
+            "comb_pct": float(tier_cov["Tier1_Only"]["comb_token_pct"]),
+            "unseen_pct": float(tier_cov["Tier1_Only"]["unseen_token_pct"]),
+            "comb_faces": int(tier_cov["Tier1_Only"]["comb_100pct_faces"]),
+            "unseen_faces": int(tier_cov["Tier1_Only"]["unseen_100pct_faces"]),
+        },
+        "tier12": {
+            "n_signs": int(tier_cov["Tier1_Plus_Tier2"]["n_signs"]),
+            "comb_pct": float(tier_cov["Tier1_Plus_Tier2"]["comb_token_pct"]),
+            "unseen_pct": float(tier_cov["Tier1_Plus_Tier2"]["unseen_token_pct"]),
+            "comb_faces": int(tier_cov["Tier1_Plus_Tier2"]["comb_100pct_faces"]),
+            "unseen_faces": int(tier_cov["Tier1_Plus_Tier2"]["unseen_100pct_faces"]),
+        },
+        "all272": {
+            "n_signs": int(tier_cov["All_272_Tiers123"]["n_signs"]),
+            "comb_pct": float(tier_cov["All_272_Tiers123"]["comb_token_pct"]),
+            "unseen_pct": float(tier_cov["All_272_Tiers123"]["unseen_token_pct"]),
+            "comb_faces": int(tier_cov["All_272_Tiers123"]["comb_100pct_faces"]),
+            "unseen_faces": int(tier_cov["All_272_Tiers123"]["unseen_100pct_faces"]),
+        },
+    }
+
+    anti = g3a["test_3a3_anti_elasticity_and_tiered_audit"]["anti_elasticity_1000perm"]["coarse_3slot_within_slot"]
+    conv = g3a["test_3a1_homophones_decompositions_complements"]["cross_sign_compound_convergence_5000perm"]
+    m6_wals = g3a["test_3a2_morphosyntax_and_typology"]["M6_five_language_typological_showdown"]
+
+    elasticity = {
+        "sangam_t2_words": anti["E1_sangam_tier2_words"],
+        "sangam_t2_mass": anti["E1_sangam_tier2_lipi_mass"],
+        "uncurated_t4_words": anti["E1_uncurated_tier4_words"],
+        "seal_area_z": anti["E2_seal_area_mw_z"],
+        "arch_logodds": anti["E3_physical_arch_sum_logodds"],
+        "morph_logodds": anti["E4_morphosyntax_sum_logodds"],
+    }
+    morphosyntax = {
+        "homophone_both_sangam": conv["both_pictographs_form_sangam"],
+        "homophone_identical": conv["identical_compound_produced_by_both"],
+        "wals_unseen_drav": m6_wals["Unseen"]["language_scores"]["Proto-Dravidian"],
+        "wals_combined_drav": m6_wals["Combined"]["language_scores"]["Proto-Dravidian"],
+    }
+
+    cb = g2a["copper_blades"]
+    pv = g2a["pottery_vessels"]
+    cloth_dedup = g2b["test1_cloth_vs_noncloth"]["all_sites_strict_dedup"]["CARGO_EXPORT"]
+    granary_ctrl = g2b["test7_robustness_and_rivals"]["negative_control_domains_on_cloth_dedup"]["Granary/Measure"]
+    sea_voyage = g2b["test6_out_of_sample_corpus_benchmark"]["sea_voyage_705_500_dedup_corpus"]
+    g3b_tests = g3b["module1_dual_script_and_gulf"]["enrichment_tests"]
+    abroad_tai = g3b_tests[0]
+    gulf_al = g3b_tests[4]
+
+    hardware = {
+        "blades": {
+            "n": int(cb["harappan_numeral_vs_mass_primary_n9"]["n"]),
+            "pearson_r": round(float(cb["harappan_numeral_vs_mass_primary_n9"]["pearson_r"]), 3),
+            "spearman_rho": round(float(cb["harappan_numeral_vs_mass_primary_n9"]["spearman_rho"]), 3),
+            "perm_p": float(cb["harappan_numeral_vs_mass_primary_n9"]["perm_p_one_sided"]),
+            "tens_arch_pct": float(cb["tens_arch_909_911_913_copper_exclusivity"]["exclusivity_pct"]),
+            "tens_arch_p": float(cb["tens_arch_909_911_913_copper_exclusivity"]["fisher_p"]),
+            "ols_g_per_u": float(cb["harappan_unit_alignment_27_3g"]["tens_arch_ols_slope_g_per_unit"]),
+            "harappan_double_g": float(cb["harappan_unit_alignment_27_3g"]["harappan_double_unit_g"]),
+            "yule_n": int(cb["yule1985_copper_hoard_control"]["complete_dot_marked_weighed"]["n"]),
+            "yule_p": round(float(cb["yule1985_copper_hoard_control"]["complete_dot_marked_weighed"]["perm_p_one_sided"]), 3),
+            "hansi_mean_g": float(cb["yule1985_copper_hoard_control"]["hansi_sign_incised_4axes"]["mean_g"]),
+            "hansi_mina_pct": round(float(cb["yule1985_copper_hoard_control"]["hansi_sign_incised_4axes"]["ratio_to_100x13_65g"]) * 100.0, 2),
+        },
+        "vessels": {
+            "n_clean": int(pv["complete_capacity_jars_clean_n6"]["n"]),
+            "pearson_r": round(float(pv["complete_capacity_jars_clean_n6"]["pearson_r"]), 3),
+            "spearman_rho": round(float(pv["complete_capacity_jars_clean_n6"]["spearman_rho"]), 3),
+            "ols_l_per_cup": float(pv["key8_9_24L_oos_validation"]["pooled_clean_n6_ols_L_per_cup"]),
+            "mae_l": float(pv["key8_9_24L_oos_validation"]["pooled_clean_n6_mae_L"]),
+            "mae_p": round(float(pv["key8_9_24L_oos_validation"]["pooled_clean_n6_mae_perm_p"]), 4),
+            "bsj_mean_l": float(pv["bsj_transport_jar_vs_vallam_36_96L"]["mohenjodaro_bsj_mean_L"]),
+        },
+        "sealings": {
+            "dedup_n": int(g2b["dataset_summary"]["all_sites_doc_inscribed_strict_dedup_n"]),
+            "cloth_hits": int(cloth_dedup["group_hits"]),
+            "cloth_n": int(cloth_dedup["group_n"]),
+            "ctrl_hits": int(cloth_dedup["ctrl_hits"]),
+            "ctrl_n": int(cloth_dedup["ctrl_n"]),
+            "cloth_or": round(float(cloth_dedup["odds_ratio"]), 2),
+            "cloth_p": round(float(cloth_dedup["fisher_p_greater"]), 5),
+            "granary_cloth_pct": round(float(granary_ctrl["group_rate"]) * 100.0, 1),
+            "granary_ctrl_pct": round(float(granary_ctrl["ctrl_rate"]) * 100.0, 1),
+            "sea_voyage_p": round(float(sea_voyage["fisher_p_greater"]), 4),
+        },
+        "overseas": {
+            "abroad_tai_hits": int(abroad_tai["cohort_hits"]),
+            "abroad_tai_n": int(abroad_tai["cohort_n"]),
+            "abroad_tai_or": round(float(abroad_tai["odds_ratio"]), 2),
+            "abroad_tai_p": float(abroad_tai["fisher_p_greater"]),
+            "gulf_al_hits": int(gulf_al["cohort_hits"]),
+            "gulf_al_n": int(gulf_al["cohort_n"]),
+            "gulf_al_or": round(float(gulf_al["odds_ratio"]), 2),
+            "gulf_al_p": float(gulf_al["fisher_p_greater"]),
+        },
+    }
+
+    glossary_out = []
+    for g in ex["glossary"]:
+        rec = dict(g)
+        ti = tier_by_sign.get(str(g["id"]), {})
+        rec["tier"] = ti.get("tier", "Tier 3")
+        rec["tier_code"] = ti.get("tier_code", "Tier3_Provisional")
+        glossary_out.append(rec)
+
     vl = meta6["vowel_length_preserved_sensitivity"]
     payload = {
         "meta": ex["meta"],
+        "tiers": tiers_summary,
         "multiface_stats": ex["multiface_stats"],
         "dholavira": ex["dholavira_signboard"],
         "showdown": {
             "phon_stem": build_mode_rows("phon_stem", False),
             "phon_exact": build_mode_rows("phon_exact", False),
+            "blind_svg_stem": build_blind_svg_rows("phon_stem"),
+            "blind_svg_exact": build_blind_svg_rows("phon_exact"),
             "phon_stem_vl": build_mode_rows("phon_stem", True),
             "phon_exact_vl": build_mode_rows("phon_exact", True),
             "daughters": daughters,
             "jackknife_vl_ex_max_b7": round(float(vl["jackknife_6drops"]["phon_exact"]["max_dravidian_bonf7_p"]), 5),
             "jackknife_vl_st_max_b7": float(vl["jackknife_6drops"]["phon_stem"]["max_dravidian_bonf7_p"]),
         },
+        "blind_ablations": blind_ablations,
+        "elasticity": elasticity,
+        "morphosyntax": morphosyntax,
+        "hardware": hardware,
         "parity": parity,
         "sangam_bars": sangam_bars,
         "sangam_compounds": ex["sangam_compounds"]["top_compounds"],
@@ -561,7 +760,7 @@ def main() -> None:
         },
         "photos": photos_manifest,
         "multiface_top": multiface_out[:18],
-        "glossary": ex["glossary"],
+        "glossary": glossary_out,
         "inscriptions": inscriptions_out,
         "honest_nulls": nulls,
     }

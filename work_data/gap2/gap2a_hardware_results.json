@@ -1,0 +1,432 @@
+{
+  "meta": {
+    "n_permutations": 5000,
+    "seed": 20261203,
+    "frozen_standards": {
+      "harappan_base_weight_g": 13.65,
+      "harappan_double_weight_g": 27.3,
+      "harappan_quad_weight_g": 54.6,
+      "key8_cup_700_ala_L": 9.24,
+      "key8_vallam_711_4cup_L": 36.96,
+      "key8_kalam_705_12cup_L": 110.88
+    }
+  },
+  "copper_blades": {
+    "tens_arch_909_911_913_copper_exclusivity": {
+      "copper_impl_with_tens_arch": 6,
+      "non_copper_with_tens_arch": 0,
+      "copper_impl_total": 18,
+      "non_copper_total": 4676,
+      "exclusivity_pct": 100.0,
+      "odds_ratio": "inf",
+      "fisher_p": 1.2535276121871663e-15
+    },
+    "sign_480_hardware_enrichment": {
+      "copper_impl_with_480": 3,
+      "total_480_objects": 42,
+      "copper_only_or": 23.78,
+      "copper_only_fisher_p": 0.0004951729659011153,
+      "copper_or_pot_with_480": 20,
+      "copper_or_pot_share_pct": 47.62,
+      "copper_or_pot_or": 5.84,
+      "copper_or_pot_fisher_p": 1.211045706527663e-07
+    },
+    "harappan_numeral_vs_mass_primary_n9": {
+      "n": 9,
+      "spearman_rho": 0.9205,
+      "spearman_p_asymptotic_2s": 0.000431,
+      "perm_p_one_sided": 0.0004,
+      "perm_null_mean": -0.0081,
+      "perm_null_sd": 0.3519,
+      "pearson_r": 0.9861,
+      "pearson_p_2s": 1e-06
+    },
+    "harappan_complete_only_mass_n7": {
+      "n": 7,
+      "spearman_rho": 0.8829,
+      "spearman_p_asymptotic_2s": 0.00845,
+      "perm_p_one_sided": 0.007998,
+      "perm_null_mean": 0.0002,
+      "perm_null_sd": 0.4094,
+      "pearson_r": 0.9892,
+      "pearson_p_2s": 2.3e-05
+    },
+    "harappan_complete_only_bbox_vol_n7": {
+      "n": 7,
+      "spearman_rho": 0.8829,
+      "spearman_p_asymptotic_2s": 0.00845,
+      "perm_p_one_sided": 0.007598,
+      "perm_null_mean": -0.0069,
+      "perm_null_sd": 0.4061,
+      "pearson_r": 0.9859,
+      "pearson_p_2s": 4.5e-05
+    },
+    "harappan_tens_arch_only_mass_n6": {
+      "n": 6,
+      "spearman_rho": 0.8986,
+      "spearman_p_asymptotic_2s": 0.014889,
+      "perm_p_one_sided": 0.011598,
+      "perm_null_mean": -0.009,
+      "perm_null_sd": 0.4467,
+      "pearson_r": 0.99,
+      "pearson_p_2s": 0.00015
+    },
+    "harappan_all_numerals_inclusive_n11": {
+      "n": 11,
+      "spearman_rho": 0.8383,
+      "spearman_p_asymptotic_2s": 0.001268,
+      "perm_p_one_sided": 0.0016,
+      "perm_null_mean": 0.0029,
+      "perm_null_sd": 0.3173,
+      "pearson_r": 0.9833,
+      "pearson_p_2s": 0.0
+    },
+    "harappan_unit_alignment_27_3g": {
+      "items": [
+        {
+          "excavation_id": "DK 7535",
+          "cisi_id": "M-2121",
+          "site": "Mohenjo-daro",
+          "preservation": "complete (acid-cleaned)",
+          "numeral": 76,
+          "published_weight_g": 1910.03,
+          "intact_mass_g": 1910.0,
+          "g_per_numeral": 25.13,
+          "pred_at_27_3g": 2074.8,
+          "rel_err_vs_27_3g_pct": -7.9
+        },
+        {
+          "excavation_id": "DK 7856",
+          "cisi_id": "M-2118",
+          "site": "Mohenjo-daro",
+          "preservation": "broken_tang",
+          "numeral": 19,
+          "published_weight_g": 165.343,
+          "intact_mass_g": 350.0,
+          "g_per_numeral": 18.42,
+          "pred_at_27_3g": 518.7,
+          "rel_err_vs_27_3g_pct": -32.5
+        },
+        {
+          "excavation_id": "DK 7857",
+          "cisi_id": "M-2124",
+          "site": "Mohenjo-daro",
+          "preservation": "complete_oxidized_folded",
+          "numeral": 11,
+          "published_weight_g": null,
+          "intact_mass_g": 284.0,
+          "g_per_numeral": 25.82,
+          "pred_at_27_3g": 300.3,
+          "rel_err_vs_27_3g_pct": -5.4
+        },
+        {
+          "excavation_id": "DK 7800",
+          "cisi_id": "M-2123",
+          "site": "Mohenjo-daro",
+          "preservation": "corroded_partial",
+          "numeral": 8,
+          "published_weight_g": null,
+          "intact_mass_g": 85.0,
+          "g_per_numeral": 10.62,
+          "pred_at_27_3g": 218.4,
+          "rel_err_vs_27_3g_pct": -61.1
+        },
+        {
+          "excavation_id": "CH 2596A",
+          "cisi_id": "C-40",
+          "site": "Chanhu-daro",
+          "preservation": "broken_butt_half",
+          "numeral": 35,
+          "published_weight_g": null,
+          "intact_mass_g": 880.0,
+          "g_per_numeral": 25.14,
+          "pred_at_27_3g": 955.5,
+          "rel_err_vs_27_3g_pct": -7.9
+        },
+        {
+          "excavation_id": "CH 2529G",
+          "cisi_id": "C-94",
+          "site": "Chanhu-daro",
+          "preservation": "complete",
+          "numeral": 30,
+          "published_weight_g": null,
+          "intact_mass_g": 773.4,
+          "g_per_numeral": 25.78,
+          "pred_at_27_3g": 819.0,
+          "rel_err_vs_27_3g_pct": -5.6
+        },
+        {
+          "excavation_id": "CH 2529H",
+          "cisi_id": "C-39",
+          "site": "Chanhu-daro",
+          "preservation": "complete",
+          "numeral": 30,
+          "published_weight_g": null,
+          "intact_mass_g": 892.3,
+          "g_per_numeral": 29.74,
+          "pred_at_27_3g": 819.0,
+          "rel_err_vs_27_3g_pct": 8.9
+        },
+        {
+          "excavation_id": "KLB2 16948",
+          "cisi_id": "K-121",
+          "site": "Kalibangan",
+          "preservation": "complete",
+          "numeral": 10,
+          "published_weight_g": null,
+          "intact_mass_g": 200.3,
+          "g_per_numeral": 20.03,
+          "pred_at_27_3g": 273.0,
+          "rel_err_vs_27_3g_pct": -26.6
+        },
+        {
+          "excavation_id": "KLB 14983",
+          "cisi_id": "K-122",
+          "site": "Kalibangan",
+          "preservation": "complete",
+          "numeral": 5,
+          "published_weight_g": null,
+          "intact_mass_g": 268.1,
+          "g_per_numeral": 53.62,
+          "pred_at_27_3g": 136.5,
+          "rel_err_vs_27_3g_pct": 96.4
+        }
+      ],
+      "tens_arch_median_g_per_unit": 25.13,
+      "tens_arch_mean_g_per_unit": 24.04,
+      "tens_arch_ols_slope_g_per_unit": 25.33,
+      "harappan_double_unit_g": 27.3,
+      "tens_arch_mape_vs_27_3g_pct": 14.9,
+      "tens_arch_mape_perm_p": 0.005799,
+      "dk7535_direct_weighed_note": "DK 7535 (1910.03g post-acid cleaning) / 76 = 25.13g (-7.9% vs 27.30g); 1910.03g / 27.30g = 69.96 (70.0 double-units) or 139.93 (140 single 13.65g units)!"
+    },
+    "yule1985_copper_hoard_control": {
+      "all_dot_marked_weighed": {
+        "n": 22,
+        "spearman_rho": 0.2898,
+        "spearman_p_asymptotic_2s": 0.190789,
+        "perm_p_one_sided": 0.09818,
+        "perm_null_mean": 0.0015,
+        "perm_null_sd": 0.2216,
+        "pearson_r": 0.232,
+        "pearson_p_2s": 0.298919
+      },
+      "complete_dot_marked_weighed": {
+        "n": 21,
+        "spearman_rho": 0.2709,
+        "spearman_p_asymptotic_2s": 0.234896,
+        "perm_p_one_sided": 0.111178,
+        "perm_null_mean": 0.0007,
+        "perm_null_sd": 0.2222,
+        "pearson_r": 0.2395,
+        "pearson_p_2s": 0.295648
+      },
+      "type_III_only": {
+        "n": 10,
+        "spearman_rho": 0.2724,
+        "spearman_p_asymptotic_2s": 0.446373,
+        "perm_p_one_sided": 0.217756,
+        "perm_null_mean": -0.0005,
+        "perm_null_sd": 0.33,
+        "pearson_r": 0.0998,
+        "pearson_p_2s": 0.78383
+      },
+      "type_IVa_only": {
+        "n": 6,
+        "spearman_rho": -0.2648,
+        "spearman_p_asymptotic_2s": 0.612055,
+        "perm_p_one_sided": 0.734453,
+        "perm_null_mean": -0.0044,
+        "perm_null_sd": 0.449,
+        "pearson_r": -0.7628,
+        "pearson_p_2s": 0.077748
+      },
+      "type_IVb_only": {
+        "n": 4,
+        "spearman_rho": 0.3162,
+        "spearman_p_asymptotic_2s": 0.683772,
+        "perm_p_one_sided": 0.334733,
+        "perm_null_mean": -0.0038,
+        "perm_null_sd": 0.5741,
+        "pearson_r": 0.5493,
+        "pearson_p_2s": 0.45075
+      },
+      "hansi_sign_incised_4axes": {
+        "weights_g": [
+          1390.0,
+          1300.0,
+          1380.0,
+          1385.0
+        ],
+        "mean_g": 1363.75,
+        "sd_g": 42.7,
+        "cv_pct": 3.13,
+        "ratio_to_100x13_65g": 0.9991,
+        "note": "All 4 Hansi (E. Harappan zone) incised Type IVb axes cluster tightly around 1365 g (100x13.65g, CV=3.1%, error=-0.09%)"
+      }
+    }
+  },
+  "pottery_vessels": {
+    "complete_capacity_jars_all_n7": {
+      "n": 7,
+      "spearman_rho": 0.9543,
+      "spearman_p_asymptotic_2s": 0.000836,
+      "perm_p_one_sided": 0.002799,
+      "perm_null_mean": 0.004,
+      "perm_null_sd": 0.4098,
+      "pearson_r": 0.9289,
+      "pearson_p_2s": 0.00249
+    },
+    "complete_capacity_jars_clean_n6": {
+      "n": 6,
+      "spearman_rho": 0.9411,
+      "spearman_p_asymptotic_2s": 0.005098,
+      "perm_p_one_sided": 0.010798,
+      "perm_null_mean": 0.0043,
+      "perm_null_sd": 0.4555,
+      "pearson_r": 0.9874,
+      "pearson_p_2s": 0.000236
+    },
+    "key8_9_24L_oos_validation": {
+      "in_sample_harappa_anchors_n": 3,
+      "oos_mohenjodaro_jars": [
+        {
+          "excavation_id": "DK 12585",
+          "cisi_id": "M-2060",
+          "site": "Mohenjo-daro",
+          "inscribed_cup_count": 4,
+          "measured_volume_L": 38.93,
+          "key8_pred_L": 36.96,
+          "error_L": 1.97,
+          "error_pct": 5.33,
+          "implied_L_per_cup": 9.73
+        },
+        {
+          "excavation_id": "DK 12403",
+          "cisi_id": "M-2064",
+          "site": "Mohenjo-daro",
+          "inscribed_cup_count": 3,
+          "measured_volume_L": 31.36,
+          "key8_pred_L": 27.72,
+          "error_L": 3.64,
+          "error_pct": 13.13,
+          "implied_L_per_cup": 10.45
+        },
+        {
+          "excavation_id": "DK 6720",
+          "cisi_id": "M-2062",
+          "site": "Mohenjo-daro",
+          "inscribed_cup_count": 3,
+          "measured_volume_L": 34.59,
+          "key8_pred_L": 27.72,
+          "error_L": 6.87,
+          "error_pct": 24.78,
+          "implied_L_per_cup": 11.53
+        },
+        {
+          "excavation_id": "DK 8554",
+          "cisi_id": "M-2066",
+          "site": "Mohenjo-daro",
+          "inscribed_cup_count": 7,
+          "measured_volume_L": 90.75,
+          "key8_pred_L": 64.68,
+          "error_L": 26.07,
+          "error_pct": 40.31,
+          "implied_L_per_cup": 12.96
+        }
+      ],
+      "oos_clean_n3_mape_pct": 14.41,
+      "oos_all_n4_mape_pct": 20.89,
+      "pooled_clean_n6_ols_L_per_cup": 9.61,
+      "pooled_all_n7_ols_L_per_cup": 10.54,
+      "pooled_clean_n6_mae_L": 2.37,
+      "pooled_clean_n6_mae_perm_p": 0.007798,
+      "m2060_headline": "DK 12585 (M-2060, rim 034=4 tall strokes): Key #8 predicts 4x9.24L = 36.96L; Mackay 1:12 section measures 38.93L flood-fill / 36.72L wall-trace (+5.3% / -0.65% error!)"
+    },
+    "bsj_transport_jar_vs_vallam_36_96L": {
+      "mohenjodaro_bsj_volumes_L": [
+        38.93,
+        34.59,
+        43.99
+      ],
+      "mohenjodaro_bsj_mean_L": 39.17,
+      "mohenjodaro_bsj_sd_L": 4.7,
+      "oman_masirah_published_range_L": [
+        30.0,
+        40.0
+      ],
+      "key8_vallam_711_4cups_L": 36.96,
+      "ratio_md_mean_to_vallam": 1.0598
+    },
+    "large_storage_vs_small_vessels_n15": {
+      "n_a": 10,
+      "n_b": 5,
+      "median_a": 46.955,
+      "median_b": 0.4,
+      "median_diff": 46.555,
+      "mwu_p_one_sided": 0.000333000333000333,
+      "perm_p_one_sided": 0.004199
+    },
+    "unit_480_complete_vessels": {
+      "cisi_ids": [
+        "M-2063",
+        "M-2061"
+      ],
+      "volumes_L": [
+        43.99,
+        59.21
+      ],
+      "mean_L": 51.6,
+      "cup_equivs": [
+        4.76,
+        6.41
+      ],
+      "note": "Both complete Mohenjo-daro jars bearing sign 480 (*tutai) are large pointed-base storage/transport jars (43.99 L and 59.21 L, ~5-6 cups)."
+    },
+    "sherd_wall_thickness_all_n12": {
+      "n": 12,
+      "spearman_rho": 0.5177,
+      "spearman_p_asymptotic_2s": 0.084684,
+      "perm_p_one_sided": 0.046391,
+      "perm_null_mean": -0.0041,
+      "perm_null_sd": 0.3014,
+      "pearson_r": 0.6117,
+      "pearson_p_2s": 0.034534
+    },
+    "sherd_wall_thickness_kalibangan_n11": {
+      "n": 11,
+      "spearman_rho": 0.7067,
+      "spearman_p_asymptotic_2s": 0.015037,
+      "perm_p_one_sided": 0.008598,
+      "perm_null_mean": -0.0007,
+      "perm_null_sd": 0.3139,
+      "pearson_r": 0.6893,
+      "pearson_p_2s": 0.018949
+    },
+    "combined_wall_thickness_sherds_plus_mackay_n16": {
+      "n": 16,
+      "spearman_rho": 0.4652,
+      "spearman_p_asymptotic_2s": 0.069432,
+      "perm_p_one_sided": 0.033593,
+      "perm_null_mean": -0.0006,
+      "perm_null_sd": 0.2554,
+      "pearson_r": 0.534,
+      "pearson_p_2s": 0.033121
+    },
+    "bagasra_bsj_wall_benchmark": {
+      "inscribed_bsj_walls_mm": [
+        12.0,
+        10.0,
+        11.0,
+        8.0
+      ],
+      "mean_mm": 10.25,
+      "all_bagasra_bsj_rims_range_mm": [
+        8.0,
+        15.0
+      ],
+      "kalibangan_4cup_sherd_K176_mm": 11.5,
+      "note": "Bagasra inscribed BSJ rims (mean 10.25 mm, full assemblage 8-15 mm) match Kalibangan 4-cup sherd K-176 (11.5 mm) and Mohenjo-daro BSJ sections (13.7-16.8 mm)."
+    }
+  }
+}

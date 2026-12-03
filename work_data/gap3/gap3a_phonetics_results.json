@@ -1,0 +1,3508 @@
+{
+  "meta": {
+    "script": "work_scripts/gap3_internal_phonetics.py",
+    "rng_seed": 20261203,
+    "n_perm_3a1_3a2": 5000,
+    "n_perm_3a3": 1000,
+    "intact_faces_total": 4163,
+    "lipi_intact_faces": 3600,
+    "unseen_intact_faces": 563,
+    "total_intact_tokens": 15203,
+    "lexicon_signs_total": 272
+  },
+  "test_3a1_homophones_decompositions_complements": {
+    "locus_pairs_md": {
+      "same_house_pairs": 3204,
+      "same_room_3ft_pairs": 458
+    },
+    "homophone_pair_table": [
+      {
+        "s1": "820",
+        "s2": "061",
+        "n1": 210,
+        "n2": 82,
+        "slot1": "INITIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M391",
+        "m77_2": "M124",
+        "root_label": "*kāl",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Wheel with 6 spokes with even angles",
+        "shape2": "Simple lambda but reversed horizontally, and the leg may not be quite connected to the long stem",
+        "shape_contrast": "6-spoked wheel (M391) vs reversed-lambda bent leg (M124)",
+        "cosL_full": 0.6383,
+        "cosR_full": 0.0218,
+        "cosM_full": 0.3301,
+        "cosL_lex": 0.1598,
+        "cosR_lex": 0.0227,
+        "cosM_lex": 0.0913,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 7,
+        "shared_R_lex": 5,
+        "same_house_coocc": 23,
+        "same_room_coocc": 2
+      },
+      {
+        "s1": "630",
+        "s2": "267",
+        "n1": 25,
+        "n2": 11,
+        "slot1": "INITIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M244",
+        "m77_2": "M81",
+        "root_label": "*kūṭu",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Rectangle, taller than wide, with vertical strokes for teeth inside on top and bottom",
+        "shape2": "Large left and right parentheses surrounding an upward-pointing bird with no wings",
+        "shape_contrast": "Tall toothed granary rectangle (M244) vs bird enclosed in parentheses (M81)",
+        "cosL_full": 0.0,
+        "cosR_full": 0.4149,
+        "cosM_full": 0.2074,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.5489,
+        "cosM_lex": 0.2744,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 1,
+        "same_house_coocc": 0,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "632",
+        "s2": "267",
+        "n1": 22,
+        "n2": 11,
+        "slot1": "MEDIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M244",
+        "m77_2": "M81",
+        "root_label": "*kūṭu",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Rectangle, taller than wide, with vertical strokes for teeth inside on top and bottom",
+        "shape2": "Large left and right parentheses surrounding an upward-pointing bird with no wings",
+        "shape_contrast": "Toothed rectangle variant (M244) vs bird in parentheses (M81)",
+        "cosL_full": 0.0,
+        "cosR_full": 0.138,
+        "cosM_full": 0.069,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.1826,
+        "cosM_lex": 0.0913,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 1,
+        "same_house_coocc": 0,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "636",
+        "s2": "267",
+        "n1": 15,
+        "n2": 11,
+        "slot1": "MEDIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M244",
+        "m77_2": "M81",
+        "root_label": "*kūṭu",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Rectangle, taller than wide, with vertical strokes for teeth inside on top and bottom",
+        "shape2": "Large left and right parentheses surrounding an upward-pointing bird with no wings",
+        "shape_contrast": "Toothed granary-var (M244) vs bird in parentheses (M81)",
+        "cosL_full": 0.0,
+        "cosR_full": 0.4234,
+        "cosM_full": 0.2117,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.5601,
+        "cosM_lex": 0.2801,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 1,
+        "same_house_coocc": 0,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "630",
+        "s2": "269",
+        "n1": 25,
+        "n2": 7,
+        "slot1": "INITIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M244",
+        "m77_2": "M81",
+        "root_label": "*kūṭu",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Rectangle, taller than wide, with vertical strokes for teeth inside on top and bottom",
+        "shape2": "Large left and right parentheses surrounding an upward-pointing bird with no wings",
+        "shape_contrast": "Tall toothed granary rectangle (M244) vs bird-in-parentheses twin (M81)",
+        "cosL_full": 0.0,
+        "cosR_full": 0.791,
+        "cosM_full": 0.3955,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.8233,
+        "cosM_lex": 0.4116,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 1,
+        "same_house_coocc": 1,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "590",
+        "s2": "336",
+        "n1": 194,
+        "n2": 10,
+        "slot1": "MEDIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M249",
+        "m77_2": "M193",
+        "root_label": "*mūṭai",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Square at bottom with vertical bar coming off top middle",
+        "shape2": "M with the bottom of the legs connected by horizontal lines, and vertical line decoration",
+        "shape_contrast": "Square chest with vertical top bar (M249) vs closed-base M-bin (M193)",
+        "cosL_full": 0.028,
+        "cosR_full": 0.0805,
+        "cosM_full": 0.0543,
+        "cosL_lex": 0.0471,
+        "cosR_lex": 0.0827,
+        "cosM_lex": 0.0649,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 1,
+        "shared_R_lex": 2,
+        "same_house_coocc": 1,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "590",
+        "s2": "337",
+        "n1": 194,
+        "n2": 10,
+        "slot1": "MEDIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M249",
+        "m77_2": "M193",
+        "root_label": "*mūṭai",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Square at bottom with vertical bar coming off top middle",
+        "shape2": "M with the bottom of the legs connected by horizontal lines, and vertical line decoration",
+        "shape_contrast": "Square chest with vertical top bar (M249) vs closed-base M-bin twin (M193)",
+        "cosL_full": 0.1116,
+        "cosR_full": 0.0815,
+        "cosM_full": 0.0965,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0837,
+        "cosM_lex": 0.0418,
+        "lr_all": 1,
+        "lr_nonbe": 1,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 2,
+        "same_house_coocc": 1,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "503",
+        "s2": "776",
+        "n1": 79,
+        "n2": 8,
+        "slot1": "INITIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M204",
+        "m77_2": "M367",
+        "root_label": "*malai/*mālai",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Tall isoceles triangle with horizontal stripes",
+        "shape2": "Flowering plant with three stems that meet at the bottom",
+        "shape_contrast": "Horizontally striped triangle hill (M204) vs 3-stemmed flowering plant (M367)",
+        "cosL_full": 0.2653,
+        "cosR_full": 0.0291,
+        "cosM_full": 0.1472,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0202,
+        "cosM_lex": 0.0101,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 1,
+        "same_house_coocc": 0,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "495",
+        "s2": "776",
+        "n1": 21,
+        "n2": 8,
+        "slot1": "INITIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M205",
+        "m77_2": "M367",
+        "root_label": "*malai/*mālai",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "?",
+        "shape2": "Flowering plant with three stems that meet at the bottom",
+        "shape_contrast": "Striped triangle hill variant (M205) vs 3-stemmed flowering plant (M367)",
+        "cosL_full": 0.2497,
+        "cosR_full": 0.0,
+        "cosM_full": 0.1248,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 0,
+        "same_house_coocc": 0,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "440",
+        "s2": "167",
+        "n1": 63,
+        "n2": 16,
+        "slot1": "MEDIAL",
+        "slot2": "FINAL",
+        "m77_1": "M127",
+        "m77_2": "M321",
+        "root_label": "*mukku",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Rectangle, but with bottom line missing, and bottom-half of left line missing (like backward greek capital gamma with a prominent serif)",
+        "shape2": "The 'headphones' motif. Upside down U with small cirles on each end",
+        "shape_contrast": "Open corner/gamma vessel mark (M127) vs 'headphones' arch-ring (M321)",
+        "cosL_full": 0.2087,
+        "cosR_full": 0.8668,
+        "cosM_full": 0.5377,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 0,
+        "same_house_coocc": 0,
+        "same_room_coocc": 1
+      },
+      {
+        "s1": "440",
+        "s2": "868",
+        "n1": 63,
+        "n2": 10,
+        "slot1": "MEDIAL",
+        "slot2": "FINAL",
+        "m77_1": "M127",
+        "m77_2": "M275",
+        "root_label": "*mukku",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Rectangle, but with bottom line missing, and bottom-half of left line missing (like backward greek capital gamma with a prominent serif)",
+        "shape2": "Diamond with a small diamond attached to the top, lower left edge has a doubling parallel line inside the diamond",
+        "shape_contrast": "Open corner/gamma vessel mark (M127) vs double-edged diamond (M275)",
+        "cosL_full": 0.0,
+        "cosR_full": 0.8712,
+        "cosM_full": 0.4356,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 0,
+        "same_house_coocc": 0,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "892",
+        "s2": "921",
+        "n1": 90,
+        "n2": 13,
+        "slot1": "MEDIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M307",
+        "m77_2": "M301",
+        "root_label": "*vil",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "PARTIAL_CURVE",
+        "shape1": "Bow and arrow",
+        "shape2": "Left parenthesis with small semicircle against the very middle",
+        "shape_contrast": "Bow and arrow (M307) vs left crescent arc with central semicircle (M301)",
+        "cosL_full": 0.5473,
+        "cosR_full": 0.2132,
+        "cosM_full": 0.3802,
+        "cosL_lex": 0.0299,
+        "cosR_lex": 0.1071,
+        "cosM_lex": 0.0685,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 2,
+        "shared_R_lex": 2,
+        "same_house_coocc": 1,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "740",
+        "s2": "111",
+        "n1": 1499,
+        "n2": 8,
+        "slot1": "FINAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M342",
+        "m77_2": "M32",
+        "root_label": "*kuṭam/*kuṭi",
+        "group": "A_SAME_WORD_REBUS",
+        "visual_strictness": "PARTIAL_MOTIF",
+        "shape1": "Classic jar symbol with two horizontal handles at the top of each arm pointed outward",
+        "shape2": "Person with U",
+        "shape_contrast": "Two-handled jar (M342) vs standing person holding U-vessel (M32)",
+        "cosL_full": 0.0448,
+        "cosR_full": 0.7349,
+        "cosM_full": 0.3899,
+        "cosL_lex": 0.0093,
+        "cosR_lex": 0.0086,
+        "cosM_lex": 0.0089,
+        "lr_all": 2,
+        "lr_nonbe": 2,
+        "lr_int": 0,
+        "shared_L_lex": 3,
+        "shared_R_lex": 2,
+        "same_house_coocc": 0,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "032",
+        "s2": "176",
+        "n1": 489,
+        "n2": 180,
+        "slot1": "MEDIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M87",
+        "m77_2": "M48",
+        "root_label": "*iru / *iṟai~*iru",
+        "group": "B_PHONEMIC_OVERLAP",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Two adjacent full-height vertical strokes",
+        "shape2": "Person sitting with bent knees, four small tangent lines coming off the back",
+        "shape_contrast": "Two full-height vertical strokes (M87) vs seated bent-knee person (M48)",
+        "cosL_full": 0.9486,
+        "cosR_full": 0.3381,
+        "cosM_full": 0.6434,
+        "cosL_lex": 0.5362,
+        "cosR_lex": 0.4182,
+        "cosM_lex": 0.4772,
+        "lr_all": 5,
+        "lr_nonbe": 5,
+        "lr_int": 1,
+        "shared_L_lex": 21,
+        "shared_R_lex": 8,
+        "same_house_coocc": 26,
+        "same_room_coocc": 1
+      },
+      {
+        "s1": "002",
+        "s2": "176",
+        "n1": 684,
+        "n2": 180,
+        "slot1": "MEDIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M99",
+        "m77_2": "M48",
+        "root_label": "*iru / *iṟai~*iru",
+        "group": "B_PHONEMIC_OVERLAP",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Two adjacent half-height simple vertical strokes",
+        "shape2": "Person sitting with bent knees, four small tangent lines coming off the back",
+        "shape_contrast": "Two half-height vertical strokes (M99) vs seated bent-knee person (M48)",
+        "cosL_full": 0.134,
+        "cosR_full": 0.0257,
+        "cosM_full": 0.0799,
+        "cosL_lex": 0.054,
+        "cosR_lex": 0.0246,
+        "cosM_lex": 0.0393,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 18,
+        "shared_R_lex": 14,
+        "same_house_coocc": 68,
+        "same_room_coocc": 6
+      },
+      {
+        "s1": "407",
+        "s2": "368",
+        "n1": 123,
+        "n2": 101,
+        "slot1": "FINAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M169",
+        "m77_2": "M402",
+        "root_label": "*kōṭi / *koṭi",
+        "group": "B_PHONEMIC_OVERLAP",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Simple tree with branches at the top",
+        "shape2": "Vertical stroke with a triangular wing attached near the middle",
+        "shape_contrast": "Branching tree (M169) vs vertical pole with triangular wing/banner (M402)",
+        "cosL_full": 0.0416,
+        "cosR_full": 0.7939,
+        "cosM_full": 0.4177,
+        "cosL_lex": 0.0437,
+        "cosR_lex": 0.0671,
+        "cosM_lex": 0.0554,
+        "lr_all": 2,
+        "lr_nonbe": 2,
+        "lr_int": 0,
+        "shared_L_lex": 4,
+        "shared_R_lex": 3,
+        "same_house_coocc": 7,
+        "same_room_coocc": 1
+      },
+      {
+        "s1": "435",
+        "s2": "350",
+        "n1": 62,
+        "n2": 41,
+        "slot1": "MEDIAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M130",
+        "m77_2": "M175",
+        "root_label": "*tōṭṭi / *toṭṭi",
+        "group": "B_PHONEMIC_OVERLAP",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Vertical line with diagonal going down from top right, diagonal going up from bottom left",
+        "shape2": "Horizontal line with multiple lines out the top, lines or U out the bottom",
+        "shape_contrast": "Diagonal-hooked staff/goad (M130) vs horizontal fence with vertical posts (M175)",
+        "cosL_full": 0.0319,
+        "cosR_full": 0.0381,
+        "cosM_full": 0.035,
+        "cosL_lex": 0.0044,
+        "cosR_lex": 0.0159,
+        "cosM_lex": 0.0101,
+        "lr_all": 1,
+        "lr_nonbe": 1,
+        "lr_int": 0,
+        "shared_L_lex": 1,
+        "shared_R_lex": 2,
+        "same_house_coocc": 0,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "540",
+        "s2": "468",
+        "n1": 27,
+        "n2": 12,
+        "slot1": "MEDIAL",
+        "slot2": "INITIAL",
+        "m77_1": "M214",
+        "m77_2": "M178",
+        "root_label": "*paṟai / *pārai",
+        "group": "B_PHONEMIC_OVERLAP",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "A 'Bowtie' motif. Or, an 'X' with vertical line connecting the left points, and same on right",
+        "shape2": "A with right leg only partially formed, possibly with pitchfork foot on right",
+        "shape_contrast": "Hourglass/bowtie drum (M214) vs A-frame plough with comb foot (M178)",
+        "cosL_full": 0.8768,
+        "cosR_full": 0.0,
+        "cosM_full": 0.4384,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 0,
+        "same_house_coocc": 0,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "320",
+        "s2": "621",
+        "n1": 19,
+        "n2": 26,
+        "slot1": "MEDIAL",
+        "slot2": "FINAL",
+        "m77_1": "M182",
+        "m77_2": "M242",
+        "root_label": "*paṭi / *aṟai~*paṭi",
+        "group": "B_PHONEMIC_OVERLAP",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "?",
+        "shape2": "Tall rectangle with vertical full height bar inside, and a horizontal bar across the left or right area",
+        "shape_contrast": "H-shaped ladder with steps (M182) vs tall 3-compartment chamber rectangle (M242)",
+        "cosL_full": 0.4413,
+        "cosR_full": 0.1492,
+        "cosM_full": 0.2952,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0,
+        "lr_all": 0,
+        "lr_nonbe": 0,
+        "lr_int": 0,
+        "shared_L_lex": 0,
+        "shared_R_lex": 0,
+        "same_house_coocc": 2,
+        "same_room_coocc": 0
+      },
+      {
+        "s1": "090",
+        "s2": "700",
+        "n1": 163,
+        "n2": 498,
+        "slot1": "FINAL",
+        "slot2": "FINAL",
+        "m77_1": "M1",
+        "m77_2": "M328",
+        "root_label": "*āḷ / *aḷa",
+        "group": "B_PHONEMIC_OVERLAP",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Person with two arms and two legs, ",
+        "shape2": "Simple U with no other decoration",
+        "shape_contrast": "Standing person (M1) vs plain U-cup (M328)",
+        "cosL_full": 0.1037,
+        "cosR_full": 0.9811,
+        "cosM_full": 0.5424,
+        "cosL_lex": 0.0052,
+        "cosR_lex": 0.0296,
+        "cosM_lex": 0.0174,
+        "lr_all": 4,
+        "lr_nonbe": 3,
+        "lr_int": 0,
+        "shared_L_lex": 5,
+        "shared_R_lex": 4,
+        "same_house_coocc": 0,
+        "same_room_coocc": 1
+      },
+      {
+        "s1": "850",
+        "s2": "861",
+        "n1": 49,
+        "n2": 254,
+        "slot1": "MEDIAL",
+        "slot2": "INITIAL",
+        "m77_1": "M261",
+        "m77_2": "M267",
+        "root_label": "*kaṇ / *kāṇam",
+        "group": "B_PHONEMIC_OVERLAP",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Simple leaf or diamond, possibly rotated 45 degrees",
+        "shape2": "Diamond or leaf shape with a small diamond attached to the top",
+        "shape_contrast": "Eye/leaf (M261) vs double-topped diamond (M267)",
+        "cosL_full": 0.5656,
+        "cosR_full": 0.206,
+        "cosM_full": 0.3858,
+        "cosL_lex": 0.0333,
+        "cosR_lex": 0.1224,
+        "cosM_lex": 0.0778,
+        "lr_all": 3,
+        "lr_nonbe": 2,
+        "lr_int": 0,
+        "shared_L_lex": 4,
+        "shared_R_lex": 3,
+        "same_house_coocc": 16,
+        "same_room_coocc": 1
+      },
+      {
+        "s1": "520",
+        "s2": "892",
+        "n1": 276,
+        "n2": 90,
+        "slot1": "FINAL",
+        "slot2": "MEDIAL",
+        "m77_1": "M211",
+        "m77_2": "M307",
+        "root_label": "*vēḷ / *vil",
+        "group": "B_PHONEMIC_OVERLAP",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "Isocolese triangle on top of vertical line (arrow? spear?)",
+        "shape2": "Bow and arrow",
+        "shape_contrast": "Spear/arrow on staff (M211) vs bow and arrow (M307)",
+        "cosL_full": 0.086,
+        "cosR_full": 0.8557,
+        "cosM_full": 0.4708,
+        "cosL_lex": 0.0879,
+        "cosR_lex": 0.2667,
+        "cosM_lex": 0.1773,
+        "lr_all": 3,
+        "lr_nonbe": 2,
+        "lr_int": 0,
+        "shared_L_lex": 5,
+        "shared_R_lex": 4,
+        "same_house_coocc": 9,
+        "same_room_coocc": 1
+      },
+      {
+        "s1": "167",
+        "s2": "868",
+        "n1": 16,
+        "n2": 10,
+        "slot1": "FINAL",
+        "slot2": "FINAL",
+        "m77_1": "M321",
+        "m77_2": "M275",
+        "root_label": "*mukku [QUARANTINED 7A TWIN]",
+        "group": "QUARANTINED_DIST_LOCK",
+        "visual_strictness": "ZERO_OVERLAP",
+        "shape1": "The 'headphones' motif. Upside down U with small cirles on each end",
+        "shape2": "Diamond with a small diamond attached to the top, lower left edge has a doubling parallel line inside the diamond",
+        "shape_contrast": "Headphones arch-ring (M321) vs double-edged diamond (M275) — locked via slot-twinning in Key 7A",
+        "cosL_full": 0.937,
+        "cosR_full": 0.9949,
+        "cosM_full": 0.966,
+        "cosL_lex": 0.9608,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.4804,
+        "lr_all": 2,
+        "lr_nonbe": 2,
+        "lr_int": 0,
+        "shared_L_lex": 2,
+        "shared_R_lex": 0,
+        "same_house_coocc": 0,
+        "same_room_coocc": 0
+      }
+    ],
+    "homophone_tests_5000perm": {
+      "group_A_same_word_rebus_all": {
+        "label": "GroupA_SameWord_All",
+        "n_pairs": 13,
+        "cosM_full": {
+          "obs": 0.26,
+          "null_mean": 0.2677,
+          "z": -0.152,
+          "p": 0.55369
+        },
+        "cosM_lex_no_boundary": {
+          "obs": 0.1033,
+          "null_mean": 0.1165,
+          "z": -0.345,
+          "p": 0.60988
+        },
+        "lr_swaps_nonBE": {
+          "obs": 3,
+          "null_mean": 5.34,
+          "z": -0.814,
+          "p": 0.85083
+        },
+        "shared_lex_neighbors": {
+          "obs": 31,
+          "null_mean": 30.01,
+          "z": 0.144,
+          "p": 0.44411
+        },
+        "same_house_coocc": {
+          "obs": 27,
+          "null_mean": 13.65,
+          "z": 1.366,
+          "p": 0.10558
+        },
+        "same_room_coocc": {
+          "obs": 3,
+          "null_mean": 2.08,
+          "z": 0.506,
+          "p": 0.32154
+        }
+      },
+      "group_A_same_word_zero_visual": {
+        "label": "GroupA_SameWord_ZeroVis",
+        "n_pairs": 11,
+        "cosM_full": {
+          "obs": 0.2373,
+          "null_mean": 0.2762,
+          "z": -0.692,
+          "p": 0.74605
+        },
+        "cosM_lex_no_boundary": {
+          "obs": 0.115,
+          "null_mean": 0.116,
+          "z": -0.022,
+          "p": 0.47271
+        },
+        "lr_swaps_nonBE": {
+          "obs": 1,
+          "null_mean": 4.66,
+          "z": -1.302,
+          "p": 0.9804
+        },
+        "shared_lex_neighbors": {
+          "obs": 22,
+          "null_mean": 25.07,
+          "z": -0.466,
+          "p": 0.69006
+        },
+        "same_house_coocc": {
+          "obs": 26,
+          "null_mean": 11.26,
+          "z": 1.734,
+          "p": 0.07878
+        },
+        "same_room_coocc": {
+          "obs": 3,
+          "null_mean": 1.63,
+          "z": 0.9,
+          "p": 0.22775
+        }
+      },
+      "group_B_phonemic_overlap": {
+        "label": "GroupB_PhonemicOverlap",
+        "n_pairs": 9,
+        "cosM_full": {
+          "obs": 0.3676,
+          "null_mean": 0.3176,
+          "z": 0.879,
+          "p": 0.18956
+        },
+        "cosM_lex_no_boundary": {
+          "obs": 0.0949,
+          "null_mean": 0.1409,
+          "z": -1.05,
+          "p": 0.85283
+        },
+        "lr_swaps_nonBE": {
+          "obs": 15,
+          "null_mean": 18.66,
+          "z": -0.391,
+          "p": 0.60008
+        },
+        "shared_lex_neighbors": {
+          "obs": 96,
+          "null_mean": 86.28,
+          "z": 0.446,
+          "p": 0.30454
+        },
+        "same_house_coocc": {
+          "obs": 128,
+          "null_mean": 113.4,
+          "z": 0.209,
+          "p": 0.28434
+        },
+        "same_room_coocc": {
+          "obs": 11,
+          "null_mean": 15.72,
+          "z": -0.481,
+          "p": 0.67327
+        }
+      },
+      "combined_AB_all": {
+        "label": "Combined_AB_All",
+        "n_pairs": 22,
+        "cosM_full": {
+          "obs": 0.304,
+          "null_mean": 0.2896,
+          "z": 0.374,
+          "p": 0.34553
+        },
+        "cosM_lex_no_boundary": {
+          "obs": 0.0999,
+          "null_mean": 0.1268,
+          "z": -0.916,
+          "p": 0.81584
+        },
+        "lr_swaps_nonBE": {
+          "obs": 18,
+          "null_mean": 24.18,
+          "z": -0.618,
+          "p": 0.71846
+        },
+        "shared_lex_neighbors": {
+          "obs": 127,
+          "null_mean": 116.15,
+          "z": 0.476,
+          "p": 0.29934
+        },
+        "same_house_coocc": {
+          "obs": 155,
+          "null_mean": 126.63,
+          "z": 0.391,
+          "p": 0.22595
+        },
+        "same_room_coocc": {
+          "obs": 14,
+          "null_mean": 17.85,
+          "z": -0.362,
+          "p": 0.60328
+        }
+      },
+      "combined_AB_zero_visual": {
+        "label": "Combined_AB_ZeroVis",
+        "n_pairs": 20,
+        "cosM_full": {
+          "obs": 0.2959,
+          "null_mean": 0.2948,
+          "z": 0.029,
+          "p": 0.4809
+        },
+        "cosM_lex_no_boundary": {
+          "obs": 0.106,
+          "null_mean": 0.1277,
+          "z": -0.693,
+          "p": 0.74545
+        },
+        "lr_swaps_nonBE": {
+          "obs": 16,
+          "null_mean": 23.64,
+          "z": -0.769,
+          "p": 0.80324
+        },
+        "shared_lex_neighbors": {
+          "obs": 118,
+          "null_mean": 111.9,
+          "z": 0.269,
+          "p": 0.37233
+        },
+        "same_house_coocc": {
+          "obs": 154,
+          "null_mean": 126.75,
+          "z": 0.36,
+          "p": 0.23015
+        },
+        "same_room_coocc": {
+          "obs": 14,
+          "null_mean": 17.67,
+          "z": -0.34,
+          "p": 0.59008
+        }
+      }
+    },
+    "cross_sign_compound_convergence_5000perm": {
+      "n_groups": 10,
+      "both_pictographs_form_sangam": {
+        "obs": 7,
+        "null_mean": 1.48,
+        "z": 5.099,
+        "p": 0.0004
+      },
+      "identical_compound_produced_by_both": {
+        "obs": 3,
+        "null_mean": 0.16,
+        "z": 7.538,
+        "p": 0.0002
+      },
+      "groups": [
+        {
+          "root": "*kāl",
+          "desc": "wheel vs leg",
+          "setA": [
+            "820"
+          ],
+          "setB": [
+            "061",
+            "062"
+          ],
+          "compounds_A": [
+            "kāluḷ",
+            "mukkāl"
+          ],
+          "compounds_B": [
+            "irukāl",
+            "mukkāl",
+            "varikkāl"
+          ],
+          "both_form_sangam_compounds": true,
+          "shared_identical_sangam_compound": [
+            "mukkāl"
+          ]
+        },
+        {
+          "root": "*kūṭu",
+          "desc": "toothed-cage vs caged-bird",
+          "setA": [
+            "630",
+            "632",
+            "636",
+            "637"
+          ],
+          "setB": [
+            "221",
+            "267",
+            "269"
+          ],
+          "compounds_A": [
+            "kūṭṭukkaṭṭu",
+            "kūṭṭukkuṭi"
+          ],
+          "compounds_B": [
+            "kūṭṭukkuṭi"
+          ],
+          "both_form_sangam_compounds": true,
+          "shared_identical_sangam_compound": [
+            "kūṭṭukkuṭi"
+          ]
+        },
+        {
+          "root": "*mūṭai",
+          "desc": "square-chest vs M-bin",
+          "setA": [
+            "590"
+          ],
+          "setB": [
+            "336",
+            "337",
+            "338"
+          ],
+          "compounds_A": [
+            "kaṭṭumūṭai",
+            "mūṭaikkuṭi"
+          ],
+          "compounds_B": [
+            "iṟaimūṭai",
+            "mūṭaikkuṭi"
+          ],
+          "both_form_sangam_compounds": true,
+          "shared_identical_sangam_compound": [
+            "mūṭaikkuṭi"
+          ]
+        },
+        {
+          "root": "*malai/*mālai",
+          "desc": "hill vs flower",
+          "setA": [
+            "491",
+            "495",
+            "503"
+          ],
+          "setB": [
+            "776",
+            "783",
+            "785"
+          ],
+          "compounds_A": [
+            "mālaikkaṇṇi"
+          ],
+          "compounds_B": [
+            "mālaikkuṭi"
+          ],
+          "both_form_sangam_compounds": true,
+          "shared_identical_sangam_compound": []
+        },
+        {
+          "root": "*tōṭṭi/*toṭṭi",
+          "desc": "goad vs fence",
+          "setA": [
+            "435",
+            "436"
+          ],
+          "setB": [
+            "350",
+            "353",
+            "354"
+          ],
+          "compounds_A": [
+            "toṭṭikkaṭṭu"
+          ],
+          "compounds_B": [
+            "toṭṭikkuṭi"
+          ],
+          "both_form_sangam_compounds": true,
+          "shared_identical_sangam_compound": []
+        },
+        {
+          "root": "*iru/*iṟai",
+          "desc": "2-strokes vs seated-person",
+          "setA": [
+            "002",
+            "032"
+          ],
+          "setB": [
+            "175",
+            "176"
+          ],
+          "compounds_A": [
+            "irukalam",
+            "irukuṭi",
+            "irukāl",
+            "irumīṉ",
+            "irupaṟai",
+            "irutiṅkaḷ",
+            "iruviṇai",
+            "vēḷir",
+            "īraṭi"
+          ],
+          "compounds_B": [
+            "iṟaikkuṭi",
+            "iṟaimūṭai",
+            "kuṭiyiṟai"
+          ],
+          "both_form_sangam_compounds": true,
+          "shared_identical_sangam_compound": []
+        },
+        {
+          "root": "*kōṭi/*koṭi",
+          "desc": "branching-tree vs banner",
+          "setA": [
+            "407"
+          ],
+          "setB": [
+            "368"
+          ],
+          "compounds_A": [],
+          "compounds_B": [
+            "koṭikkaṭṭu"
+          ],
+          "both_form_sangam_compounds": false,
+          "shared_identical_sangam_compound": []
+        },
+        {
+          "root": "*mukku",
+          "desc": "corner-goblet vs headphones",
+          "setA": [
+            "440"
+          ],
+          "setB": [
+            "167"
+          ],
+          "compounds_A": [],
+          "compounds_B": [],
+          "both_form_sangam_compounds": false,
+          "shared_identical_sangam_compound": []
+        },
+        {
+          "root": "*paṟai/*pārai",
+          "desc": "bowtie-drum vs A-plough",
+          "setA": [
+            "540"
+          ],
+          "setB": [
+            "465",
+            "467",
+            "468"
+          ],
+          "compounds_A": [
+            "irupaṟai"
+          ],
+          "compounds_B": [],
+          "both_form_sangam_compounds": false,
+          "shared_identical_sangam_compound": []
+        },
+        {
+          "root": "*paṭi",
+          "desc": "H-ladder vs 3-chamber",
+          "setA": [
+            "320",
+            "323"
+          ],
+          "setB": [
+            "621"
+          ],
+          "compounds_A": [
+            "paṭikkaṭṭu"
+          ],
+          "compounds_B": [
+            "kuṭiyaṟai"
+          ],
+          "both_form_sangam_compounds": true,
+          "shared_identical_sangam_compound": []
+        }
+      ]
+    },
+    "spelling_decompositions_table": [
+      {
+        "single_sign": "233",
+        "bigram": "415-220",
+        "kind": "NON_DOUBLE",
+        "n_single": 160,
+        "n_bigram": 76,
+        "cosL_full": 0.753,
+        "cosR_full": 0.7134,
+        "cosM_full": 0.7332,
+        "cosL_lex": 0.491,
+        "cosR_lex": 0.7158,
+        "cosM_lex": 0.6034,
+        "lr_swaps_nonBE": 12,
+        "desc": "*veṭi-mīṉ (barred fish) <-> *kavar + *mīṉ (branch + plain fish)"
+      },
+      {
+        "single_sign": "742",
+        "bigram": "002-740",
+        "kind": "NON_DOUBLE",
+        "n_single": 43,
+        "n_bigram": 2,
+        "cosL_full": 0.085,
+        "cosR_full": 0.8464,
+        "cosM_full": 0.4657,
+        "cosL_lex": 0.1571,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0786,
+        "lr_swaps_nonBE": 1,
+        "desc": "*iru-kuṭi (2-stroke jar) <-> *iru (short 2) + *kuṭi (jar)"
+      },
+      {
+        "single_sign": "742",
+        "bigram": "032-740",
+        "kind": "NON_DOUBLE",
+        "n_single": 43,
+        "n_bigram": 53,
+        "cosL_full": 0.0384,
+        "cosR_full": 0.7803,
+        "cosM_full": 0.4093,
+        "cosL_lex": 0.0237,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0118,
+        "lr_swaps_nonBE": 0,
+        "desc": "*iru-kuṭi (2-stroke jar) <-> *iru (tall 2) + *kuṭi (jar)"
+      },
+      {
+        "single_sign": "741",
+        "bigram": "031-740",
+        "kind": "NON_DOUBLE",
+        "n_single": 190,
+        "n_bigram": 7,
+        "cosL_full": 0.0,
+        "cosR_full": 0.1785,
+        "cosM_full": 0.0892,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0,
+        "lr_swaps_nonBE": 0,
+        "desc": "*oru-kuṭi (1-stroke jar) <-> *oru (tall 1) + *kuṭi (jar)"
+      },
+      {
+        "single_sign": "745",
+        "bigram": "033-740",
+        "kind": "NON_DOUBLE",
+        "n_single": 35,
+        "n_bigram": 3,
+        "cosL_full": 0.0,
+        "cosR_full": 0.1763,
+        "cosM_full": 0.0881,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0,
+        "lr_swaps_nonBE": 0,
+        "desc": "*mū-kuṭi (3-stroke jar) <-> *mū (tall 3) + *kuṭi (jar)"
+      },
+      {
+        "single_sign": "702",
+        "bigram": "032-700",
+        "kind": "NON_DOUBLE",
+        "n_single": 7,
+        "n_bigram": 95,
+        "cosL_full": 0.8316,
+        "cosR_full": 0.378,
+        "cosM_full": 0.6048,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0,
+        "lr_swaps_nonBE": 0,
+        "desc": "*iru-aḷa (2-stroke cup) <-> *iru (tall 2) + *aḷa (cup)"
+      },
+      {
+        "single_sign": "703",
+        "bigram": "033-700",
+        "kind": "NON_DOUBLE",
+        "n_single": 11,
+        "n_bigram": 147,
+        "cosL_full": 0.9592,
+        "cosR_full": 0.0,
+        "cosM_full": 0.4796,
+        "cosL_lex": 0.0466,
+        "cosR_lex": 0.0,
+        "cosM_lex": 0.0233,
+        "lr_swaps_nonBE": 0,
+        "desc": "*mū-aḷa (3-stroke cup) <-> *mū (tall 3) + *aḷa (cup)"
+      },
+      {
+        "single_sign": "231",
+        "bigram": "060-220",
+        "kind": "NON_DOUBLE",
+        "n_single": 76,
+        "n_bigram": 3,
+        "cosL_full": 0.0,
+        "cosR_full": 0.5642,
+        "cosM_full": 0.2821,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.565,
+        "cosM_lex": 0.2825,
+        "lr_swaps_nonBE": 0,
+        "desc": "*uḷ-mīṉ (1-stroke fish) <-> *-uḷ + *mīṉ (plain fish)"
+      },
+      {
+        "single_sign": "231",
+        "bigram": "001-220",
+        "kind": "NON_DOUBLE",
+        "n_single": 76,
+        "n_bigram": 2,
+        "cosL_full": 0.5361,
+        "cosR_full": 0.3273,
+        "cosM_full": 0.4317,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.3278,
+        "cosM_lex": 0.1639,
+        "lr_swaps_nonBE": 0,
+        "desc": "*uḷ-mīṉ (1-stroke fish) <-> *oru (1-stroke) + *mīṉ"
+      },
+      {
+        "single_sign": "821",
+        "bigram": "002-061",
+        "kind": "NON_DOUBLE",
+        "n_single": 12,
+        "n_bigram": 14,
+        "cosL_full": 0.0,
+        "cosR_full": 0.5444,
+        "cosM_full": 0.2722,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.6886,
+        "cosM_lex": 0.3443,
+        "lr_swaps_nonBE": 0,
+        "desc": "*iru-kāl (double wheel) <-> *iru (2) + *kāl (leg sign 061!)"
+      },
+      {
+        "single_sign": "904",
+        "bigram": "002-900",
+        "kind": "NON_DOUBLE",
+        "n_single": 50,
+        "n_bigram": 4,
+        "cosL_full": 0.0657,
+        "cosR_full": 0.0197,
+        "cosM_full": 0.0427,
+        "cosL_lex": 0.0814,
+        "cosR_lex": 0.0197,
+        "cosM_lex": 0.0506,
+        "lr_swaps_nonBE": 0,
+        "desc": "*iru-tiṅkaḷ (dual crescent) <-> *iru (2) + *tiṅkaḷ (crescent)"
+      },
+      {
+        "single_sign": "617",
+        "bigram": "615-615",
+        "kind": "GRAPHIC_DOUBLE",
+        "n_single": 60,
+        "n_bigram": 55,
+        "cosL_full": 0.9721,
+        "cosR_full": 0.9966,
+        "cosM_full": 0.9843,
+        "cosL_lex": 0.9661,
+        "cosR_lex": 0.8832,
+        "cosM_lex": 0.9246,
+        "lr_swaps_nonBE": 15,
+        "desc": "*iru-accu (double-grid) <-> *accu + *accu"
+      },
+      {
+        "single_sign": "821",
+        "bigram": "820-820",
+        "kind": "GRAPHIC_DOUBLE",
+        "n_single": 12,
+        "n_bigram": 8,
+        "cosL_full": 0.9358,
+        "cosR_full": 0.9186,
+        "cosM_full": 0.9272,
+        "cosL_lex": 0.9234,
+        "cosR_lex": 0.8944,
+        "cosM_lex": 0.9089,
+        "lr_swaps_nonBE": 5,
+        "desc": "*iru-kāl (double-wheel) <-> *kāl + *kāl"
+      },
+      {
+        "single_sign": "091",
+        "bigram": "090-090",
+        "kind": "GRAPHIC_DOUBLE",
+        "n_single": 24,
+        "n_bigram": 12,
+        "cosL_full": 0.995,
+        "cosR_full": 0.0514,
+        "cosM_full": 0.5232,
+        "cosL_lex": 0.0,
+        "cosR_lex": 0.0268,
+        "cosM_lex": 0.0134,
+        "lr_swaps_nonBE": 2,
+        "desc": "*iru-āḷ (twin-men) <-> *āḷ + *āḷ"
+      }
+    ],
+    "spelling_decomposition_tests_5000perm": {
+      "non_double_compositional": {
+        "label": "NonDouble_Compositional",
+        "n_decomps": 11,
+        "cosM_full": {
+          "obs": 0.3544,
+          "null_mean": 0.2907,
+          "z": 1.051,
+          "p": 0.15197
+        },
+        "cosM_lex_no_boundary": {
+          "obs": 0.1417,
+          "null_mean": 0.0975,
+          "z": 1.107,
+          "p": 0.14157
+        },
+        "lr_swaps_nonBE": {
+          "obs": 13,
+          "null_mean": 4.52,
+          "z": 1.947,
+          "p": 0.09018
+        }
+      },
+      "graphic_doubles": {
+        "label": "Graphic_Doubles",
+        "n_decomps": 3,
+        "cosM_full": {
+          "obs": 0.8116,
+          "null_mean": 0.2962,
+          "z": 4.093,
+          "p": 0.0002
+        },
+        "cosM_lex_no_boundary": {
+          "obs": 0.6156,
+          "null_mean": 0.0742,
+          "z": 7.139,
+          "p": 0.0002
+        },
+        "lr_swaps_nonBE": {
+          "obs": 22,
+          "null_mean": 0.84,
+          "z": 9.01,
+          "p": 0.0002
+        }
+      },
+      "all_decompositions": {
+        "label": "All_Decompositions",
+        "n_decomps": 14,
+        "cosM_full": {
+          "obs": 0.4524,
+          "null_mean": 0.2903,
+          "z": 3.02,
+          "p": 0.0022
+        },
+        "cosM_lex_no_boundary": {
+          "obs": 0.2432,
+          "null_mean": 0.0915,
+          "z": 4.351,
+          "p": 0.0002
+        },
+        "lr_swaps_nonBE": {
+          "obs": 35,
+          "null_mean": 5.34,
+          "z": 6.118,
+          "p": 0.0002
+        }
+      }
+    },
+    "indiv_233_vs_415_220_5000perm": {
+      "pair": "233 <-> 415-220",
+      "lr_nonBE": {
+        "obs": 12,
+        "null_mean": 2.74,
+        "z": 2.221,
+        "p": 0.07878
+      },
+      "cosM_lex": {
+        "obs": 0.6034,
+        "null_mean": 0.1979,
+        "z": 2.184,
+        "p": 0.07758
+      }
+    },
+    "phonetic_complement_5000perm": {
+      "n_recurring_bigrams_ge3": 660,
+      "total_bigram_tokens": 7280,
+      "init2_tokens": {
+        "obs": 425,
+        "null_mean": 332.95,
+        "z": 0.624,
+        "p": 0.23455
+      },
+      "fin2_tokens": {
+        "obs": 589,
+        "null_mean": 476.86,
+        "z": 0.555,
+        "p": 0.25795
+      },
+      "substring_tokens": {
+        "obs": 369,
+        "null_mean": 268.31,
+        "z": 0.625,
+        "p": 0.22236
+      },
+      "coda_onset_tokens": {
+        "obs": 967,
+        "null_mean": 902.27,
+        "z": 0.264,
+        "p": 0.37033
+      },
+      "init2_types": {
+        "obs": 37,
+        "null_mean": 30.82,
+        "z": 0.699,
+        "p": 0.23295
+      },
+      "fin2_types": {
+        "obs": 62,
+        "null_mean": 42.2,
+        "z": 1.765,
+        "p": 0.05359
+      },
+      "substring_types": {
+        "obs": 39,
+        "null_mean": 22.34,
+        "z": 1.833,
+        "p": 0.05679
+      },
+      "coda_onset_types": {
+        "obs": 65,
+        "null_mean": 79.75,
+        "z": -1.121,
+        "p": 0.88022
+      }
+    },
+    "top_echo_bigrams": [
+      {
+        "bigram": "760-740",
+        "count": 95,
+        "root_a": "*kuruku",
+        "root_b": "*kuṭi",
+        "tags": [
+          "INIT2:ku"
+        ]
+      },
+      {
+        "bigram": "590-390",
+        "count": 61,
+        "root_a": "*mūṭai",
+        "root_b": "*tai",
+        "tags": [
+          "FIN2:ai",
+          "SUBSTR"
+        ]
+      },
+      {
+        "bigram": "752-740",
+        "count": 47,
+        "root_a": "*kuruku",
+        "root_b": "*kuṭi",
+        "tags": [
+          "INIT2:ku"
+        ]
+      },
+      {
+        "bigram": "235-240",
+        "count": 39,
+        "root_a": "*oḷi-mīṉ",
+        "root_b": "*katir-mīṉ",
+        "tags": [
+          "FIN2:in"
+        ]
+      },
+      {
+        "bigram": "590-405",
+        "count": 29,
+        "root_a": "*mūṭai",
+        "root_b": "*tai",
+        "tags": [
+          "FIN2:ai",
+          "SUBSTR"
+        ]
+      },
+      {
+        "bigram": "233-520",
+        "count": 23,
+        "root_a": "*veṭi-mīṉ",
+        "root_b": "*vēḷ",
+        "tags": [
+          "INIT2:ve"
+        ]
+      },
+      {
+        "bigram": "235-233",
+        "count": 21,
+        "root_a": "*oḷi-mīṉ",
+        "root_b": "*veṭi-mīṉ",
+        "tags": [
+          "FIN2:in"
+        ]
+      },
+      {
+        "bigram": "550-527",
+        "count": 20,
+        "root_a": "*nāṭu",
+        "root_b": "*meṭṭu/*uḻalai",
+        "tags": [
+          "FIN2:tu"
+        ]
+      },
+      {
+        "bigram": "240-233",
+        "count": 19,
+        "root_a": "*katir-mīṉ",
+        "root_b": "*veṭi-mīṉ",
+        "tags": [
+          "FIN2:in"
+        ]
+      },
+      {
+        "bigram": "176-100",
+        "count": 19,
+        "root_a": "*iṟai",
+        "root_b": "*talai",
+        "tags": [
+          "FIN2:ai"
+        ]
+      },
+      {
+        "bigram": "156-400",
+        "count": 18,
+        "root_a": "*kā",
+        "root_b": "*cikka",
+        "tags": [
+          "FIN2:ka",
+          "SUBSTR"
+        ]
+      },
+      {
+        "bigram": "806-158",
+        "count": 17,
+        "root_a": "*kampu",
+        "root_b": "*kā",
+        "tags": [
+          "INIT2:ka",
+          "SUBSTR"
+        ]
+      },
+      {
+        "bigram": "407-740",
+        "count": 16,
+        "root_a": "*kōṭi",
+        "root_b": "*kuṭi",
+        "tags": [
+          "FIN2:ti"
+        ]
+      },
+      {
+        "bigram": "575-335",
+        "count": 16,
+        "root_a": "*kōṭṭai",
+        "root_b": "*koḍame",
+        "tags": [
+          "INIT2:ko"
+        ]
+      },
+      {
+        "bigram": "806-154",
+        "count": 16,
+        "root_a": "*kampu",
+        "root_b": "*kā",
+        "tags": [
+          "INIT2:ka",
+          "SUBSTR"
+        ]
+      },
+      {
+        "bigram": "235-220",
+        "count": 16,
+        "root_a": "*oḷi-mīṉ",
+        "root_b": "*mīṉ",
+        "tags": [
+          "FIN2:in",
+          "SUBSTR"
+        ]
+      },
+      {
+        "bigram": "741-001",
+        "count": 16,
+        "root_a": "*oru-kuṭi",
+        "root_b": "*oru",
+        "tags": [
+          "INIT2:or",
+          "SUBSTR"
+        ]
+      },
+      {
+        "bigram": "002-031",
+        "count": 15,
+        "root_a": "*iru",
+        "root_b": "*oru",
+        "tags": [
+          "FIN2:ru"
+        ]
+      },
+      {
+        "bigram": "002-176",
+        "count": 15,
+        "root_a": "*iru",
+        "root_b": "*iṟai",
+        "tags": [
+          "INIT2:ir"
+        ]
+      },
+      {
+        "bigram": "158-400",
+        "count": 15,
+        "root_a": "*kā",
+        "root_b": "*cikka",
+        "tags": [
+          "FIN2:ka",
+          "SUBSTR"
+        ]
+      },
+      {
+        "bigram": "555-527",
+        "count": 15,
+        "root_a": "*nāṭu",
+        "root_b": "*meṭṭu/*uḻalai",
+        "tags": [
+          "FIN2:tu"
+        ]
+      },
+      {
+        "bigram": "001-055",
+        "count": 15,
+        "root_a": "*oru",
+        "root_b": "*paṉṉiru",
+        "tags": [
+          "FIN2:ru"
+        ]
+      },
+      {
+        "bigram": "220-240",
+        "count": 14,
+        "root_a": "*mīṉ",
+        "root_b": "*katir-mīṉ",
+        "tags": [
+          "FIN2:in",
+          "SUBSTR"
+        ]
+      },
+      {
+        "bigram": "803-415",
+        "count": 14,
+        "root_a": "*kampu",
+        "root_b": "*kavar",
+        "tags": [
+          "INIT2:ka"
+        ]
+      },
+      {
+        "bigram": "717-740",
+        "count": 14,
+        "root_a": "*aṭi",
+        "root_b": "*kuṭi",
+        "tags": [
+          "FIN2:ti"
+        ]
+      }
+    ]
+  },
+  "test_3a2_morphosyntax_and_typology": {
+    "M1_postposition_060": {
+      "Lipi": {
+        "head_before_060": {
+          "fwd": 128,
+          "rev": 10,
+          "total": 138,
+          "fwd_pct": 92.75,
+          "binom_p": 1.5368310332537132e-27
+        },
+        "n_060_tokens": 169,
+        "medial_pct": 98.22,
+        "initial_pct": 1.18,
+        "final_pct": 0.59,
+        "doubling_060_060": 0,
+        "place_vs_weight_060_002": {
+          "place_060": 107,
+          "place_002": 10,
+          "weight_060": 1,
+          "weight_002": 267,
+          "odds_ratio": 2856.9,
+          "fisher_p": 3.1448110447123415e-82
+        }
+      },
+      "Unseen": {
+        "head_before_060": {
+          "fwd": 19,
+          "rev": 0,
+          "total": 19,
+          "fwd_pct": 100.0,
+          "binom_p": 1.9073486328125e-06
+        },
+        "n_060_tokens": 27,
+        "medial_pct": 70.37,
+        "initial_pct": 11.11,
+        "final_pct": 18.52,
+        "doubling_060_060": 0,
+        "place_vs_weight_060_002": {
+          "place_060": 16,
+          "place_002": 1,
+          "weight_060": 0,
+          "weight_002": 29,
+          "odds_ratio": "inf",
+          "fisher_p": 1.7145845155562884e-11
+        }
+      },
+      "Combined": {
+        "head_before_060": {
+          "fwd": 147,
+          "rev": 10,
+          "total": 157,
+          "fwd_pct": 93.63,
+          "binom_p": 1.0979952933163774e-32
+        },
+        "n_060_tokens": 196,
+        "medial_pct": 94.39,
+        "initial_pct": 2.55,
+        "final_pct": 3.06,
+        "doubling_060_060": 0,
+        "place_vs_weight_060_002": {
+          "place_060": 123,
+          "place_002": 11,
+          "weight_060": 1,
+          "weight_002": 296,
+          "odds_ratio": 3309.82,
+          "fisher_p": 1.3655417859556874e-93
+        }
+      }
+    },
+    "M2_genitive_possessive_titles": {
+      "Lipi": {
+        "mod_before_740_kuti": {
+          "fwd": 629,
+          "rev": 12,
+          "total": 641,
+          "fwd_pct": 98.13,
+          "binom_p": 1.0117747158023609e-168
+        },
+        "740_before_090_kutiyal": {
+          "fwd": 95,
+          "rev": 1,
+          "total": 96,
+          "fwd_pct": 98.96,
+          "binom_p": 1.2243121249030103e-27
+        },
+        "740_before_agent_subhead": {
+          "fwd": 292,
+          "rev": 15,
+          "total": 307,
+          "fwd_pct": 95.11,
+          "binom_p": 4.427617503338576e-68
+        },
+        "760_scion_before_740": {
+          "fwd": 126,
+          "rev": 1,
+          "total": 127,
+          "fwd_pct": 99.21,
+          "binom_p": 7.52316384526264e-37
+        },
+        "title_final_vs_initial": {
+          "final": 882,
+          "initial": 23,
+          "medial": 150,
+          "final_share_of_edges_pct": 97.46,
+          "binom_p": 1.1150540151131828e-227
+        }
+      },
+      "Unseen": {
+        "mod_before_740_kuti": {
+          "fwd": 72,
+          "rev": 3,
+          "total": 75,
+          "fwd_pct": 96.0,
+          "binom_p": 1.86283720924902e-18
+        },
+        "740_before_090_kutiyal": {
+          "fwd": 9,
+          "rev": 0,
+          "total": 9,
+          "fwd_pct": 100.0,
+          "binom_p": 0.001953125
+        },
+        "740_before_agent_subhead": {
+          "fwd": 31,
+          "rev": 0,
+          "total": 31,
+          "fwd_pct": 100.0,
+          "binom_p": 4.656612873077393e-10
+        },
+        "760_scion_before_740": {
+          "fwd": 16,
+          "rev": 0,
+          "total": 16,
+          "fwd_pct": 100.0,
+          "binom_p": 1.52587890625e-05
+        },
+        "title_final_vs_initial": {
+          "final": 85,
+          "initial": 13,
+          "medial": 41,
+          "final_share_of_edges_pct": 86.73,
+          "binom_p": 1.9923371596175202e-14
+        }
+      },
+      "Combined": {
+        "mod_before_740_kuti": {
+          "fwd": 701,
+          "rev": 15,
+          "total": 716,
+          "fwd_pct": 97.91,
+          "binom_p": 1.303053971995773e-185
+        },
+        "740_before_090_kutiyal": {
+          "fwd": 104,
+          "rev": 1,
+          "total": 105,
+          "fwd_pct": 99.05,
+          "binom_p": 2.6131017485446016e-30
+        },
+        "740_before_agent_subhead": {
+          "fwd": 323,
+          "rev": 15,
+          "total": 338,
+          "fwd_pct": 95.56,
+          "binom_p": 8.968970816058969e-77
+        },
+        "760_scion_before_740": {
+          "fwd": 142,
+          "rev": 1,
+          "total": 143,
+          "fwd_pct": 99.3,
+          "binom_p": 1.2914366647217514e-41
+        },
+        "title_final_vs_initial": {
+          "final": 967,
+          "initial": 36,
+          "medial": 191,
+          "final_share_of_edges_pct": 96.41,
+          "binom_p": 1.92127689071856e-236
+        }
+      }
+    },
+    "M3_modifier_head_compounds": {
+      "Lipi": {
+        "MOD+220_star": {
+          "fwd": 171,
+          "rev": 16,
+          "total": 187,
+          "fwd_pct": 91.44,
+          "binom_p": 3.1017609925160125e-34
+        },
+        "550_natu+527_gate": {
+          "fwd": 58,
+          "rev": 0,
+          "total": 58,
+          "fwd_pct": 100.0,
+          "binom_p": 3.469446951953614e-18
+        },
+        "255_mutal+435_totti": {
+          "fwd": 61,
+          "rev": 0,
+          "total": 61,
+          "fwd_pct": 100.0,
+          "binom_p": 4.336808689942018e-19
+        },
+        "590_mutai+390_cloth": {
+          "fwd": 97,
+          "rev": 5,
+          "total": 102,
+          "fwd_pct": 95.1,
+          "binom_p": 1.7299364466874213e-23
+        },
+        "503_malai+460_kanni": {
+          "fwd": 13,
+          "rev": 0,
+          "total": 13,
+          "fwd_pct": 100.0,
+          "binom_p": 0.0001220703125
+        },
+        "415_kavar+100_talai": {
+          "fwd": 32,
+          "rev": 0,
+          "total": 32,
+          "fwd_pct": 100.0,
+          "binom_p": 2.3283064365386963e-10
+        },
+        "585_palli+095_al": {
+          "fwd": 11,
+          "rev": 0,
+          "total": 11,
+          "fwd_pct": 100.0,
+          "binom_p": 0.00048828125
+        },
+        "468_parai+806_kampu": {
+          "fwd": 28,
+          "rev": 0,
+          "total": 28,
+          "fwd_pct": 100.0,
+          "binom_p": 3.725290298461914e-09
+        },
+        "POOLED_COMPOUNDS": {
+          "fwd": 471,
+          "rev": 21,
+          "total": 492,
+          "fwd_pct": 95.73,
+          "binom_p": 3.5308980778916995e-112
+        }
+      },
+      "Unseen": {
+        "MOD+220_star": {
+          "fwd": 17,
+          "rev": 2,
+          "total": 19,
+          "fwd_pct": 89.47,
+          "binom_p": 0.0003643035888671875
+        },
+        "550_natu+527_gate": {
+          "fwd": 3,
+          "rev": 0,
+          "total": 3,
+          "fwd_pct": 100.0,
+          "binom_p": 0.125
+        },
+        "255_mutal+435_totti": {
+          "fwd": 7,
+          "rev": 0,
+          "total": 7,
+          "fwd_pct": 100.0,
+          "binom_p": 0.0078125
+        },
+        "590_mutai+390_cloth": {
+          "fwd": 13,
+          "rev": 0,
+          "total": 13,
+          "fwd_pct": 100.0,
+          "binom_p": 0.0001220703125
+        },
+        "503_malai+460_kanni": {
+          "fwd": 2,
+          "rev": 0,
+          "total": 2,
+          "fwd_pct": 100.0,
+          "binom_p": 0.25
+        },
+        "415_kavar+100_talai": {
+          "fwd": 3,
+          "rev": 0,
+          "total": 3,
+          "fwd_pct": 100.0,
+          "binom_p": 0.125
+        },
+        "585_palli+095_al": {
+          "fwd": 0,
+          "rev": 0,
+          "total": 0,
+          "fwd_pct": 0.0,
+          "binom_p": 1.0
+        },
+        "468_parai+806_kampu": {
+          "fwd": 3,
+          "rev": 0,
+          "total": 3,
+          "fwd_pct": 100.0,
+          "binom_p": 0.125
+        },
+        "POOLED_COMPOUNDS": {
+          "fwd": 48,
+          "rev": 2,
+          "total": 50,
+          "fwd_pct": 96.0,
+          "binom_p": 1.1333156635373598e-12
+        }
+      },
+      "Combined": {
+        "MOD+220_star": {
+          "fwd": 188,
+          "rev": 18,
+          "total": 206,
+          "fwd_pct": 91.26,
+          "binom_p": 3.4847178665736883e-37
+        },
+        "550_natu+527_gate": {
+          "fwd": 61,
+          "rev": 0,
+          "total": 61,
+          "fwd_pct": 100.0,
+          "binom_p": 4.336808689942018e-19
+        },
+        "255_mutal+435_totti": {
+          "fwd": 68,
+          "rev": 0,
+          "total": 68,
+          "fwd_pct": 100.0,
+          "binom_p": 3.3881317890172014e-21
+        },
+        "590_mutai+390_cloth": {
+          "fwd": 110,
+          "rev": 5,
+          "total": 115,
+          "fwd_pct": 95.65,
+          "binom_p": 3.867341091446439e-27
+        },
+        "503_malai+460_kanni": {
+          "fwd": 15,
+          "rev": 0,
+          "total": 15,
+          "fwd_pct": 100.0,
+          "binom_p": 3.0517578125e-05
+        },
+        "415_kavar+100_talai": {
+          "fwd": 35,
+          "rev": 0,
+          "total": 35,
+          "fwd_pct": 100.0,
+          "binom_p": 2.9103830456733704e-11
+        },
+        "585_palli+095_al": {
+          "fwd": 11,
+          "rev": 0,
+          "total": 11,
+          "fwd_pct": 100.0,
+          "binom_p": 0.00048828125
+        },
+        "468_parai+806_kampu": {
+          "fwd": 31,
+          "rev": 0,
+          "total": 31,
+          "fwd_pct": 100.0,
+          "binom_p": 4.656612873077393e-10
+        },
+        "POOLED_COMPOUNDS": {
+          "fwd": 519,
+          "rev": 23,
+          "total": 542,
+          "fwd_pct": 95.76,
+          "binom_p": 1.3342813776751828e-123
+        }
+      }
+    },
+    "M4_oblique_stems_and_agreement": {
+      "Lipi": {
+        "bare740_vs_oblique741_742_745_final": {
+          "bare740_fin": 919,
+          "bare740_nonfin": 398,
+          "bare740_fin_pct": 69.78,
+          "inf74x_fin": 4,
+          "inf74x_nonfin": 205,
+          "inf74x_fin_pct": 1.91,
+          "odds_ratio": 118.34,
+          "fisher_p": 5.163914030760076e-87
+        },
+        "bare700_vs_inflected702_703_final": {
+          "bare700_fin": 366,
+          "bare700_nonfin": 98,
+          "bare700_fin_pct": 78.88,
+          "inf70x_fin": 0,
+          "inf70x_nonfin": 12,
+          "inf70x_fin_pct": 0.0,
+          "odds_ratio": "inf",
+          "fisher_p": 1.432101931104186e-08
+        },
+        "stroke_height_fish_agreement": {
+          "tall032_plain220": 50,
+          "tall032_marked": 0,
+          "short002_plain220": 10,
+          "short002_marked": 128,
+          "odds_ratio": "inf",
+          "fisher_p": 5.88443189058793e-36
+        },
+        "double_account_reversal": {
+          "num_before_thing": 927,
+          "thing_before_num": 277,
+          "num_thing_pct": 76.99,
+          "meas_before_num": 449,
+          "num_before_meas": 57,
+          "meas_num_pct": 88.74,
+          "odds_ratio": 26.36,
+          "fisher_p": 1.071947137480482e-148
+        }
+      },
+      "Unseen": {
+        "bare740_vs_oblique741_742_745_final": {
+          "bare740_fin": 105,
+          "bare740_nonfin": 58,
+          "bare740_fin_pct": 64.42,
+          "inf74x_fin": 6,
+          "inf74x_nonfin": 43,
+          "inf74x_fin_pct": 12.24,
+          "odds_ratio": 12.97,
+          "fisher_p": 7.19877092712776e-11
+        },
+        "bare700_vs_inflected702_703_final": {
+          "bare700_fin": 4,
+          "bare700_nonfin": 18,
+          "bare700_fin_pct": 18.18,
+          "inf70x_fin": 0,
+          "inf70x_nonfin": 5,
+          "inf70x_fin_pct": 0.0,
+          "odds_ratio": "inf",
+          "fisher_p": 0.5612535612535612
+        },
+        "stroke_height_fish_agreement": {
+          "tall032_plain220": 3,
+          "tall032_marked": 0,
+          "short002_plain220": 3,
+          "short002_marked": 13,
+          "odds_ratio": "inf",
+          "fisher_p": 0.02063983488132095
+        },
+        "double_account_reversal": {
+          "num_before_thing": 68,
+          "thing_before_num": 20,
+          "num_thing_pct": 77.27,
+          "meas_before_num": 49,
+          "num_before_meas": 9,
+          "meas_num_pct": 84.48,
+          "odds_ratio": 18.51,
+          "fisher_p": 1.2696735390504843e-13
+        }
+      },
+      "Combined": {
+        "bare740_vs_oblique741_742_745_final": {
+          "bare740_fin": 1024,
+          "bare740_nonfin": 456,
+          "bare740_fin_pct": 69.19,
+          "inf74x_fin": 10,
+          "inf74x_nonfin": 248,
+          "inf74x_fin_pct": 3.88,
+          "odds_ratio": 55.69,
+          "fisher_p": 1.0003401245679746e-95
+        },
+        "bare700_vs_inflected702_703_final": {
+          "bare700_fin": 370,
+          "bare700_nonfin": 116,
+          "bare700_fin_pct": 76.13,
+          "inf70x_fin": 0,
+          "inf70x_nonfin": 17,
+          "inf70x_fin_pct": 0.0,
+          "odds_ratio": "inf",
+          "fisher_p": 6.821273811944136e-11
+        },
+        "stroke_height_fish_agreement": {
+          "tall032_plain220": 53,
+          "tall032_marked": 0,
+          "short002_plain220": 13,
+          "short002_marked": 141,
+          "odds_ratio": "inf",
+          "fisher_p": 2.3300555329212343e-37
+        },
+        "double_account_reversal": {
+          "num_before_thing": 995,
+          "thing_before_num": 297,
+          "num_thing_pct": 77.01,
+          "meas_before_num": 498,
+          "num_before_meas": 66,
+          "meas_num_pct": 88.3,
+          "odds_ratio": 25.28,
+          "fisher_p": 2.75254001866307e-161
+        }
+      }
+    },
+    "M5_clause_final_predication": {
+      "Lipi": {
+        "n_faces_len_ge3": 2263,
+        "nominal_house_title_final": 1771,
+        "nominal_final_pct": 78.26,
+        "action_verb_final": 45,
+        "action_verb_final_pct": 1.99,
+        "other_final": 447
+      },
+      "Unseen": {
+        "n_faces_len_ge3": 336,
+        "nominal_house_title_final": 234,
+        "nominal_final_pct": 69.64,
+        "action_verb_final": 13,
+        "action_verb_final_pct": 3.87,
+        "other_final": 89
+      },
+      "Combined": {
+        "n_faces_len_ge3": 2599,
+        "nominal_house_title_final": 2005,
+        "nominal_final_pct": 77.15,
+        "action_verb_final": 58,
+        "action_verb_final_pct": 2.23,
+        "other_final": 536
+      }
+    },
+    "M6_five_language_typological_showdown": {
+      "feature_labels": [
+        "F1_Postposition",
+        "F2_Genitive_Noun",
+        "F3_Modifier_Head",
+        "F4_Title_Final",
+        "F5_Num_Before_Thing",
+        "F6_Double_Account_Reversal",
+        "F7_Agglutinative_Oblique_Split",
+        "F8_HeadFinal_Nominal_Seal"
+      ],
+      "profiles": {
+        "Proto-Dravidian": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Early_Indo-Aryan": [
+          0.5,
+          1.0,
+          1.0,
+          0.5,
+          1.0,
+          0.5,
+          0.0,
+          0.5
+        ],
+        "Sumerian": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "Elamite": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "Akkadian": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "Lipi": {
+        "observed_feature_strengths": [
+          0.9275,
+          0.9854,
+          0.9573,
+          0.9746,
+          0.7699,
+          0.7699,
+          0.6787,
+          0.7826
+        ],
+        "language_scores": {
+          "Proto-Dravidian": {
+            "weighted_agreement": 0.8557,
+            "feature_sum_of_8": 8.0,
+            "perm_p": 0.0038,
+            "perm_z": 2.702
+          },
+          "Early_Indo-Aryan": {
+            "weighted_agreement": 0.6292,
+            "feature_sum_of_8": 5.0,
+            "perm_p": 0.16417,
+            "perm_z": 0.98
+          },
+          "Sumerian": {
+            "weighted_agreement": 0.4145,
+            "feature_sum_of_8": 3.0,
+            "perm_p": 0.73705,
+            "perm_z": -0.653
+          },
+          "Elamite": {
+            "weighted_agreement": 0.4145,
+            "feature_sum_of_8": 3.0,
+            "perm_p": 0.73705,
+            "perm_z": -0.653
+          },
+          "Akkadian": {
+            "weighted_agreement": 0.3304,
+            "feature_sum_of_8": 2.0,
+            "perm_p": 0.88242,
+            "perm_z": -1.292
+          }
+        }
+      },
+      "Unseen": {
+        "observed_feature_strengths": [
+          1.0,
+          0.98,
+          0.96,
+          0.8673,
+          0.7727,
+          0.7727,
+          0.5218,
+          0.6964
+        ],
+        "language_scores": {
+          "Proto-Dravidian": {
+            "weighted_agreement": 0.8214,
+            "feature_sum_of_8": 8.0,
+            "perm_p": 0.0002,
+            "perm_z": 2.558
+          },
+          "Early_Indo-Aryan": {
+            "weighted_agreement": 0.6489,
+            "feature_sum_of_8": 5.0,
+            "perm_p": 0.12118,
+            "perm_z": 1.189
+          },
+          "Sumerian": {
+            "weighted_agreement": 0.4009,
+            "feature_sum_of_8": 3.0,
+            "perm_p": 0.77105,
+            "perm_z": -0.779
+          },
+          "Elamite": {
+            "weighted_agreement": 0.4009,
+            "feature_sum_of_8": 3.0,
+            "perm_p": 0.77105,
+            "perm_z": -0.779
+          },
+          "Akkadian": {
+            "weighted_agreement": 0.3386,
+            "feature_sum_of_8": 2.0,
+            "perm_p": 0.90602,
+            "perm_z": -1.273
+          }
+        }
+      },
+      "Combined": {
+        "observed_feature_strengths": [
+          0.9363,
+          0.9848,
+          0.9576,
+          0.9641,
+          0.7701,
+          0.7701,
+          0.6531,
+          0.7715
+        ],
+        "language_scores": {
+          "Proto-Dravidian": {
+            "weighted_agreement": 0.8509,
+            "feature_sum_of_8": 8.0,
+            "perm_p": 0.0038,
+            "perm_z": 2.683
+          },
+          "Early_Indo-Aryan": {
+            "weighted_agreement": 0.6324,
+            "feature_sum_of_8": 5.0,
+            "perm_p": 0.15277,
+            "perm_z": 1.003
+          },
+          "Sumerian": {
+            "weighted_agreement": 0.4124,
+            "feature_sum_of_8": 3.0,
+            "perm_p": 0.74405,
+            "perm_z": -0.69
+          },
+          "Elamite": {
+            "weighted_agreement": 0.4124,
+            "feature_sum_of_8": 3.0,
+            "perm_p": 0.74405,
+            "perm_z": -0.69
+          },
+          "Akkadian": {
+            "weighted_agreement": 0.3326,
+            "feature_sum_of_8": 2.0,
+            "perm_p": 0.89482,
+            "perm_z": -1.303
+          }
+        }
+      }
+    }
+  },
+  "test_3a3_anti_elasticity_and_tiered_audit": {
+    "anti_elasticity_1000perm": {
+      "coarse_3slot_within_slot": {
+        "mode": "COARSE_3SLOT_SHUFFLE",
+        "n_shuffles": 1000,
+        "t4_dict_size": 15686,
+        "slot_sizes": {
+          "FINAL_CLOSER": 20,
+          "INITIAL_OPENER": 39,
+          "MEDIAL": 1,
+          "MEDIAL_NAME": 69
+        },
+        "E1_sangam_tier1_words": {
+          "obs": 35.0,
+          "shuffle_mean": 4.965,
+          "shuffle_std": 3.03,
+          "collapse_drop_pct": 85.81,
+          "z": 9.913,
+          "p": 0.001
+        },
+        "E1_sangam_tier1_lipi_mass": {
+          "obs": 741.0,
+          "shuffle_mean": 68.422,
+          "shuffle_std": 75.078,
+          "collapse_drop_pct": 90.77,
+          "z": 8.958,
+          "p": 0.001
+        },
+        "E1_sangam_tier2_words": {
+          "obs": 47.0,
+          "shuffle_mean": 6.902,
+          "shuffle_std": 3.793,
+          "collapse_drop_pct": 85.31,
+          "z": 10.572,
+          "p": 0.001
+        },
+        "E1_sangam_tier2_lipi_mass": {
+          "obs": 919.0,
+          "shuffle_mean": 94.47,
+          "shuffle_std": 93.677,
+          "collapse_drop_pct": 89.72,
+          "z": 8.802,
+          "p": 0.001
+        },
+        "E1_sangam_tier2_unseen_mass": {
+          "obs": 73.0,
+          "shuffle_mean": 8.91,
+          "shuffle_std": 10.005,
+          "collapse_drop_pct": 87.79,
+          "z": 6.405,
+          "p": 0.001
+        },
+        "E1_uncurated_tier4_words": {
+          "obs": 13.0,
+          "shuffle_mean": 2.055,
+          "shuffle_std": 1.862,
+          "collapse_drop_pct": 84.19,
+          "z": 5.879,
+          "p": 0.002
+        },
+        "E1_uncurated_tier4_lipi_mass": {
+          "obs": 260.0,
+          "shuffle_mean": 23.032,
+          "shuffle_std": 38.943,
+          "collapse_drop_pct": 91.14,
+          "z": 6.085,
+          "p": 0.003
+        },
+        "E2_seal_area_elite_minus_sub_mm2": {
+          "obs": 195.26,
+          "shuffle_mean": 43.981,
+          "shuffle_std": 120.935,
+          "collapse_drop_pct": 77.48,
+          "z": 1.251,
+          "p": 0.10789
+        },
+        "E2_seal_area_mw_z": {
+          "obs": 5.249,
+          "shuffle_mean": 0.837,
+          "shuffle_std": 2.054,
+          "collapse_drop_pct": 84.05,
+          "z": 2.148,
+          "p": 0.02198
+        },
+        "E3_physical_arch_sum_logodds": {
+          "obs": 20.794,
+          "shuffle_mean": -2.318,
+          "shuffle_std": 4.047,
+          "collapse_drop_pct": 111.15,
+          "z": 5.71,
+          "p": 0.001
+        },
+        "E4_morphosyntax_sum_logodds": {
+          "obs": 9.867,
+          "shuffle_mean": 0.344,
+          "shuffle_std": 2.456,
+          "collapse_drop_pct": 96.51,
+          "z": 3.877,
+          "p": 0.001
+        }
+      },
+      "fine_8role_within_slot": {
+        "mode": "FINE_8ROLE_SHUFFLE",
+        "n_shuffles": 1000,
+        "t4_dict_size": 15686,
+        "slot_sizes": {
+          "R1_NUM": 15,
+          "R2_MEAS_ACCT": 26,
+          "R3_TITLE": 18,
+          "R4_HOUSE_CIVIC": 15,
+          "R5_STAR": 7,
+          "R6_TRADE_CRAFT": 27,
+          "R7_TAX_GUILD_KIN": 11,
+          "R8_MOD_GRAM": 10
+        },
+        "E1_sangam_tier1_words": {
+          "obs": 35.0,
+          "shuffle_mean": 5.217,
+          "shuffle_std": 3.308,
+          "collapse_drop_pct": 85.09,
+          "z": 9.002,
+          "p": 0.001
+        },
+        "E1_sangam_tier1_lipi_mass": {
+          "obs": 741.0,
+          "shuffle_mean": 71.041,
+          "shuffle_std": 78.804,
+          "collapse_drop_pct": 90.41,
+          "z": 8.502,
+          "p": 0.001
+        },
+        "E1_sangam_tier2_words": {
+          "obs": 47.0,
+          "shuffle_mean": 6.85,
+          "shuffle_std": 3.984,
+          "collapse_drop_pct": 85.43,
+          "z": 10.079,
+          "p": 0.001
+        },
+        "E1_sangam_tier2_lipi_mass": {
+          "obs": 919.0,
+          "shuffle_mean": 100.376,
+          "shuffle_std": 97.147,
+          "collapse_drop_pct": 89.08,
+          "z": 8.427,
+          "p": 0.001
+        },
+        "E1_sangam_tier2_unseen_mass": {
+          "obs": 73.0,
+          "shuffle_mean": 8.278,
+          "shuffle_std": 9.001,
+          "collapse_drop_pct": 88.66,
+          "z": 7.191,
+          "p": 0.001
+        },
+        "E1_uncurated_tier4_words": {
+          "obs": 13.0,
+          "shuffle_mean": 3.459,
+          "shuffle_std": 2.848,
+          "collapse_drop_pct": 73.39,
+          "z": 3.35,
+          "p": 0.01099
+        },
+        "E1_uncurated_tier4_lipi_mass": {
+          "obs": 260.0,
+          "shuffle_mean": 40.246,
+          "shuffle_std": 65.858,
+          "collapse_drop_pct": 84.52,
+          "z": 3.337,
+          "p": 0.02398
+        },
+        "E2_seal_area_elite_minus_sub_mm2": {
+          "obs": 195.26,
+          "shuffle_mean": 45.346,
+          "shuffle_std": 153.247,
+          "collapse_drop_pct": 76.78,
+          "z": 0.978,
+          "p": 0.15185
+        },
+        "E2_seal_area_mw_z": {
+          "obs": 5.249,
+          "shuffle_mean": 0.865,
+          "shuffle_std": 2.108,
+          "collapse_drop_pct": 83.52,
+          "z": 2.079,
+          "p": 0.01698
+        },
+        "E3_physical_arch_sum_logodds": {
+          "obs": 20.794,
+          "shuffle_mean": -0.302,
+          "shuffle_std": 4.764,
+          "collapse_drop_pct": 101.45,
+          "z": 4.428,
+          "p": 0.001
+        },
+        "E4_morphosyntax_sum_logodds": {
+          "obs": 9.867,
+          "shuffle_mean": 0.62,
+          "shuffle_std": 2.248,
+          "collapse_drop_pct": 93.72,
+          "z": 4.114,
+          "p": 0.001
+        }
+      }
+    },
+    "tier_individual_breakdown": {
+      "Tier1_Ironclad": {
+        "n_signs": 89,
+        "comb_tokens": 11576,
+        "comb_token_pct": 76.14,
+        "lipi_token_pct": 75.27,
+        "unseen_token_pct": 81.95
+      },
+      "Tier2_Strong": {
+        "n_signs": 101,
+        "comb_tokens": 2197,
+        "comb_token_pct": 14.45,
+        "lipi_token_pct": 14.78,
+        "unseen_token_pct": 12.29
+      },
+      "Tier3_Provisional_Tail": {
+        "n_signs": 82,
+        "comb_tokens": 410,
+        "comb_token_pct": 2.7,
+        "lipi_token_pct": 2.77,
+        "unseen_token_pct": 2.21
+      }
+    },
+    "tier_cumulative_coverage": {
+      "Tier1_Only": {
+        "n_signs": 89,
+        "comb_tokens": 11576,
+        "comb_token_pct": 76.14,
+        "lipi_tokens": 9942,
+        "lipi_token_pct": 75.27,
+        "unseen_tokens": 1634,
+        "unseen_token_pct": 81.95,
+        "comb_100pct_faces": 1702,
+        "comb_100pct_faces_pct": 40.88,
+        "lipi_100pct_faces": 1394,
+        "lipi_100pct_faces_pct": 38.72,
+        "unseen_100pct_faces": 308,
+        "unseen_100pct_faces_pct": 54.71
+      },
+      "Tier1_Plus_Tier2": {
+        "n_signs": 190,
+        "comb_tokens": 13773,
+        "comb_token_pct": 90.59,
+        "lipi_tokens": 11894,
+        "lipi_token_pct": 90.04,
+        "unseen_tokens": 1879,
+        "unseen_token_pct": 94.23,
+        "comb_100pct_faces": 3030,
+        "comb_100pct_faces_pct": 72.78,
+        "lipi_100pct_faces": 2561,
+        "lipi_100pct_faces_pct": 71.14,
+        "unseen_100pct_faces": 469,
+        "unseen_100pct_faces_pct": 83.3
+      },
+      "All_272_Tiers123": {
+        "n_signs": 272,
+        "comb_tokens": 14183,
+        "comb_token_pct": 93.29,
+        "lipi_tokens": 12260,
+        "lipi_token_pct": 92.82,
+        "unseen_tokens": 1923,
+        "unseen_token_pct": 96.44,
+        "comb_100pct_faces": 3301,
+        "comb_100pct_faces_pct": 79.29,
+        "lipi_100pct_faces": 2797,
+        "lipi_100pct_faces_pct": 77.69,
+        "unseen_100pct_faces": 504,
+        "unseen_100pct_faces_pct": 89.52
+      }
+    },
+    "tier1_ironclad_signs": [
+      {
+        "sign": "740",
+        "m77": "M342",
+        "root": "*kuṭi",
+        "gloss": "house",
+        "role": "HOUSE",
+        "tok_combined": 1499,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=172)"
+      },
+      {
+        "sign": "002",
+        "m77": "M99",
+        "root": "*iru",
+        "gloss": "2",
+        "role": "NUM",
+        "tok_combined": 684,
+        "cross_locks": "Sangam|UnseenHoldout(n=85)"
+      },
+      {
+        "sign": "700",
+        "m77": "M328",
+        "root": "*aḷa",
+        "gloss": "measure",
+        "role": "ACCT",
+        "tok_combined": 498,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=23)"
+      },
+      {
+        "sign": "032",
+        "m77": "M87",
+        "root": "*iru",
+        "gloss": "2",
+        "role": "NUM",
+        "tok_combined": 489,
+        "cross_locks": "Sangam|UnseenHoldout(n=51)"
+      },
+      {
+        "sign": "033",
+        "m77": "M89",
+        "root": "*mū",
+        "gloss": "3",
+        "role": "NUM",
+        "tok_combined": 435,
+        "cross_locks": "Sangam|UnseenHoldout(n=36)"
+      },
+      {
+        "sign": "400",
+        "m77": "M176",
+        "root": "*cikka",
+        "gloss": "junior",
+        "role": "TITLE",
+        "tok_combined": 410,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=51)"
+      },
+      {
+        "sign": "220",
+        "m77": "M59",
+        "root": "*mīṉ",
+        "gloss": "star",
+        "role": "STAR",
+        "tok_combined": 382,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=73)"
+      },
+      {
+        "sign": "240",
+        "m77": "M67",
+        "root": "*katir-mīṉ",
+        "gloss": "rayed-star",
+        "role": "STAR",
+        "tok_combined": 297,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=25)"
+      },
+      {
+        "sign": "520",
+        "m77": "M211",
+        "root": "*vēḷ",
+        "gloss": "lord",
+        "role": "TITLE",
+        "tok_combined": 276,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=26)"
+      },
+      {
+        "sign": "390",
+        "m77": "M162",
+        "root": "*tai",
+        "gloss": "weave/cloth",
+        "role": "TRADE",
+        "tok_combined": 254,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=35)"
+      },
+      {
+        "sign": "861",
+        "m77": "M267",
+        "root": "*kāṇam",
+        "gloss": "kāṇam-share",
+        "role": "ACCT",
+        "tok_combined": 254,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=46)"
+      },
+      {
+        "sign": "003",
+        "m77": "M102",
+        "root": "*mū",
+        "gloss": "3",
+        "role": "NUM",
+        "tok_combined": 237,
+        "cross_locks": "Sangam|UnseenHoldout(n=26)"
+      },
+      {
+        "sign": "001",
+        "m77": "M97",
+        "root": "*oru",
+        "gloss": "1",
+        "role": "NUM",
+        "tok_combined": 210,
+        "cross_locks": "Sangam|UnseenHoldout(n=58)"
+      },
+      {
+        "sign": "820",
+        "m77": "M391",
+        "root": "*kāl",
+        "gloss": "quarter-share",
+        "role": "ACCT",
+        "tok_combined": 210,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=44)"
+      },
+      {
+        "sign": "235",
+        "m77": "M65",
+        "root": "*oḷi-mīṉ",
+        "gloss": "bright-star",
+        "role": "STAR",
+        "tok_combined": 209,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=21)"
+      },
+      {
+        "sign": "031",
+        "m77": "M86",
+        "root": "*oru",
+        "gloss": "1",
+        "role": "NUM",
+        "tok_combined": 201,
+        "cross_locks": "Sangam|UnseenHoldout(n=20)"
+      },
+      {
+        "sign": "060",
+        "m77": "M123",
+        "root": "*-uḷ",
+        "gloss": "in/of",
+        "role": "GRAM",
+        "tok_combined": 196,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=27)"
+      },
+      {
+        "sign": "590",
+        "m77": "M249",
+        "root": "*mūṭai",
+        "gloss": "bale/sack-load",
+        "role": "TRADE",
+        "tok_combined": 194,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=27)"
+      },
+      {
+        "sign": "741",
+        "m77": "M343",
+        "root": "*oru-kuṭi",
+        "gloss": "single-house",
+        "role": "HOUSE",
+        "tok_combined": 190,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=26)"
+      },
+      {
+        "sign": "615",
+        "m77": "M245",
+        "root": "*accu",
+        "gloss": "loom-reed/plot",
+        "role": "TRADE",
+        "tok_combined": 184,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=124)"
+      },
+      {
+        "sign": "705",
+        "m77": "M336",
+        "root": "*kalam",
+        "gloss": "ship/kalam-measure",
+        "role": "MARITIME",
+        "tok_combined": 183,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=33)"
+      },
+      {
+        "sign": "176",
+        "m77": "M48",
+        "root": "*iṟai",
+        "gloss": "tax/tribute",
+        "role": "TAX",
+        "tok_combined": 180,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=17)"
+      },
+      {
+        "sign": "090",
+        "m77": "M1",
+        "root": "*āḷ",
+        "gloss": "manager",
+        "role": "TITLE",
+        "tok_combined": 163,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=38)"
+      },
+      {
+        "sign": "233",
+        "m77": "M72",
+        "root": "*veṭi-mīṉ",
+        "gloss": "dawn-star",
+        "role": "STAR",
+        "tok_combined": 160,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=15)"
+      },
+      {
+        "sign": "415",
+        "m77": "M171",
+        "root": "*kavar",
+        "gloss": "branch/control",
+        "role": "MOD",
+        "tok_combined": 141,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=13)"
+      },
+      {
+        "sign": "920",
+        "m77": "M293",
+        "root": "*tiṅkaḷ",
+        "gloss": "month/moon",
+        "role": "TIME",
+        "tok_combined": 140,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=26)"
+      },
+      {
+        "sign": "407",
+        "m77": "M169",
+        "root": "*kōṭi",
+        "gloss": "new-cloth",
+        "role": "TRADE",
+        "tok_combined": 123,
+        "cross_locks": "PhysicalArch"
+      },
+      {
+        "sign": "806",
+        "m77": "M389",
+        "root": "*kampu",
+        "gloss": "millet/grain",
+        "role": "ACCT",
+        "tok_combined": 123,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=13)"
+      },
+      {
+        "sign": "798",
+        "m77": "M53",
+        "root": "*toṭu",
+        "gloss": "bound-guild",
+        "role": "GUILD",
+        "tok_combined": 121,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=15)"
+      },
+      {
+        "sign": "255",
+        "m77": "M51",
+        "root": "*mutal",
+        "gloss": "principal/first",
+        "role": "ACCT",
+        "tok_combined": 114,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=15)"
+      },
+      {
+        "sign": "100",
+        "m77": "M8",
+        "root": "*talai",
+        "gloss": "chief",
+        "role": "TITLE",
+        "tok_combined": 108,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=14)"
+      },
+      {
+        "sign": "840",
+        "m77": "M403",
+        "root": "*iṇai",
+        "gloss": "pair/pact",
+        "role": "MOD",
+        "tok_combined": 104,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=8)"
+      },
+      {
+        "sign": "760",
+        "m77": "M347",
+        "root": "*kuruku",
+        "gloss": "youth/scion",
+        "role": "KIN",
+        "tok_combined": 102,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=16)"
+      },
+      {
+        "sign": "368",
+        "m77": "M402",
+        "root": "*koṭi",
+        "gloss": "grant/banner",
+        "role": "MOD",
+        "tok_combined": 101,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=14)"
+      },
+      {
+        "sign": "690",
+        "m77": "M149",
+        "root": "*kaṭṭu",
+        "gloss": "bundle/store",
+        "role": "TRADE",
+        "tok_combined": 99,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=11)"
+      },
+      {
+        "sign": "550",
+        "m77": "M216",
+        "root": "*nāṭu",
+        "gloss": "district",
+        "role": "CIVIC",
+        "tok_combined": 97,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=10)"
+      },
+      {
+        "sign": "900",
+        "m77": "M287",
+        "root": "*tiṅkaḷ",
+        "gloss": "month/moon",
+        "role": "TIME",
+        "tok_combined": 94,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=11)"
+      },
+      {
+        "sign": "140",
+        "m77": "M17",
+        "root": "*ammā",
+        "gloss": "matron/lady",
+        "role": "TITLE",
+        "tok_combined": 90,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=17)"
+      },
+      {
+        "sign": "892",
+        "m77": "M307",
+        "root": "*vil",
+        "gloss": "sale/price",
+        "role": "TRADE",
+        "tok_combined": 90,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=23)"
+      },
+      {
+        "sign": "004",
+        "m77": "M104",
+        "root": "*nāl",
+        "gloss": "4",
+        "role": "NUM",
+        "tok_combined": 85,
+        "cross_locks": "Sangam|UnseenHoldout(n=9)"
+      },
+      {
+        "sign": "142",
+        "m77": "M25",
+        "root": "*kōl",
+        "gloss": "staff/smith",
+        "role": "CRAFT",
+        "tok_combined": 83,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=27)"
+      },
+      {
+        "sign": "151",
+        "m77": "M12",
+        "root": "*kā",
+        "gloss": "guard/porter",
+        "role": "TITLE",
+        "tok_combined": 83,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=14)"
+      },
+      {
+        "sign": "061",
+        "m77": "M124",
+        "root": "*kāl",
+        "gloss": "quarter-share",
+        "role": "ACCT",
+        "tok_combined": 82,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=7)"
+      },
+      {
+        "sign": "503",
+        "m77": "M204",
+        "root": "*mālai",
+        "gloss": "garland/bead-strand",
+        "role": "TRADE",
+        "tok_combined": 79,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=10)"
+      },
+      {
+        "sign": "055",
+        "m77": "M121",
+        "root": "*paṉṉiru",
+        "gloss": "12",
+        "role": "NUM",
+        "tok_combined": 75,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=28)"
+      },
+      {
+        "sign": "575",
+        "m77": "M197",
+        "root": "*kōṭṭai",
+        "gloss": "kōṭṭai(665L)",
+        "role": "ACCT",
+        "tok_combined": 64,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=12)"
+      },
+      {
+        "sign": "440",
+        "m77": "M127",
+        "root": "*mukku",
+        "gloss": "goblet/corner",
+        "role": "VESSEL",
+        "tok_combined": 63,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=15)"
+      },
+      {
+        "sign": "435",
+        "m77": "M130",
+        "root": "*tōṭṭi",
+        "gloss": "attendant",
+        "role": "TITLE",
+        "tok_combined": 62,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=8)"
+      },
+      {
+        "sign": "617",
+        "m77": "M342",
+        "root": "*iru-accu",
+        "gloss": "twin-plot/loom",
+        "role": "TRADE",
+        "tok_combined": 60,
+        "cross_locks": "PhysicalArch"
+      },
+      {
+        "sign": "790",
+        "m77": "M373",
+        "root": "*vaḷai",
+        "gloss": "bangle",
+        "role": "TRADE",
+        "tok_combined": 57,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=19)"
+      },
+      {
+        "sign": "125",
+        "m77": "M28",
+        "root": "*vil-āḷ",
+        "gloss": "merchant",
+        "role": "TITLE",
+        "tok_combined": 53,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=6)"
+      },
+      {
+        "sign": "585",
+        "m77": "M194",
+        "root": "*paḷḷi",
+        "gloss": "pavilion/shrine",
+        "role": "CIVIC",
+        "tok_combined": 52,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=7)"
+      },
+      {
+        "sign": "595",
+        "m77": "M252",
+        "root": "*mūṭai-vari",
+        "gloss": "bale-tax",
+        "role": "TAX",
+        "tok_combined": 51,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=19)"
+      },
+      {
+        "sign": "845",
+        "m77": "M407",
+        "root": "*vari",
+        "gloss": "tax/levy",
+        "role": "TAX",
+        "tok_combined": 51,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=2)"
+      },
+      {
+        "sign": "416",
+        "m77": "M173",
+        "root": "*tuṟai",
+        "gloss": "port/double-branch",
+        "role": "MARITIME",
+        "tok_combined": 49,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=5)"
+      },
+      {
+        "sign": "717",
+        "m77": "M341",
+        "root": "*aṭi",
+        "gloss": "base/foundational",
+        "role": "TITLE",
+        "tok_combined": 49,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=14)"
+      },
+      {
+        "sign": "850",
+        "m77": "M261",
+        "root": "*kaṉ",
+        "gloss": "copper/eye",
+        "role": "TRADE",
+        "tok_combined": 49,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=8)"
+      },
+      {
+        "sign": "413",
+        "m77": "M177",
+        "root": "*ari",
+        "gloss": "grain-tax/cut",
+        "role": "TAX",
+        "tok_combined": 47,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=5)"
+      },
+      {
+        "sign": "016",
+        "m77": "M109",
+        "root": "*aṟu",
+        "gloss": "6",
+        "role": "NUM",
+        "tok_combined": 45,
+        "cross_locks": "Sangam|UnseenHoldout(n=5)"
+      },
+      {
+        "sign": "388",
+        "m77": "M327",
+        "root": "*aracu/*āku",
+        "gloss": "royal-pipal",
+        "role": "TITLE",
+        "tok_combined": 44,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=5)"
+      },
+      {
+        "sign": "350",
+        "m77": "M175",
+        "root": "*toṭṭi",
+        "gloss": "cattle-yard/enclosure",
+        "role": "CIVIC",
+        "tok_combined": 41,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=9)"
+      },
+      {
+        "sign": "154",
+        "m77": "M15",
+        "root": "*kā",
+        "gloss": "guard/porter",
+        "role": "TITLE",
+        "tok_combined": 38,
+        "cross_locks": "PhysicalArch"
+      },
+      {
+        "sign": "384",
+        "m77": "M326",
+        "root": "*āku/*takaṭu",
+        "gloss": "plate/leaf",
+        "role": "CRAFT",
+        "tok_combined": 38,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=14)"
+      },
+      {
+        "sign": "460",
+        "m77": "M230",
+        "root": "*kaṇṇi",
+        "gloss": "wreath/shoot",
+        "role": "TRADE",
+        "tok_combined": 38,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=11)"
+      },
+      {
+        "sign": "923",
+        "m77": "M296",
+        "root": "*maruppu",
+        "gloss": "ivory/tusk",
+        "role": "TRADE",
+        "tok_combined": 37,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=1)"
+      },
+      {
+        "sign": "482",
+        "m77": "M135",
+        "root": "*kō",
+        "gloss": "king/chief",
+        "role": "TITLE",
+        "tok_combined": 35,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=6)"
+      },
+      {
+        "sign": "480",
+        "m77": "M134",
+        "root": "*tūtai",
+        "gloss": "vessel-unit",
+        "role": "VESSEL",
+        "tok_combined": 30,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=5)"
+      },
+      {
+        "sign": "335",
+        "m77": "M192",
+        "root": "*koḍame",
+        "gloss": "grain-bin",
+        "role": "ACCT",
+        "tok_combined": 29,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=2)"
+      },
+      {
+        "sign": "540",
+        "m77": "M214",
+        "root": "*paṟai",
+        "gloss": "paṟai-measure/drum",
+        "role": "VESSEL",
+        "tok_combined": 27,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=7)"
+      },
+      {
+        "sign": "621",
+        "m77": "M242",
+        "root": "*aṟai/*paṭi",
+        "gloss": "chamber/treasury",
+        "role": "CIVIC",
+        "tok_combined": 26,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=10)"
+      },
+      {
+        "sign": "630",
+        "m77": "M244",
+        "root": "*kūṭu",
+        "gloss": "granary-depot",
+        "role": "CIVIC",
+        "tok_combined": 25,
+        "cross_locks": "Sangam|PhysicalArch"
+      },
+      {
+        "sign": "091",
+        "m77": "M344",
+        "root": "*iru-āḷ",
+        "gloss": "two-managers",
+        "role": "TITLE",
+        "tok_combined": 24,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=6)"
+      },
+      {
+        "sign": "171",
+        "m77": "M409",
+        "root": "*tūṅku",
+        "gloss": "balance-wt",
+        "role": "ACCT",
+        "tok_combined": 23,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=3)"
+      },
+      {
+        "sign": "104",
+        "m77": "M41",
+        "root": "*taṇṭu",
+        "gloss": "tax-levy/stride",
+        "role": "TAX",
+        "tok_combined": 22,
+        "cross_locks": "Sangam|PhysicalArch"
+      },
+      {
+        "sign": "165",
+        "m77": "M319",
+        "root": "*kūṉ",
+        "gloss": "cauldron/curl",
+        "role": "VESSEL",
+        "tok_combined": 22,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=2)"
+      },
+      {
+        "sign": "831",
+        "m77": "M379",
+        "root": "*alaku",
+        "gloss": "paddy-blade",
+        "role": "TRADE",
+        "tok_combined": 22,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=5)"
+      },
+      {
+        "sign": "500",
+        "m77": "M209",
+        "root": "*pāy",
+        "gloss": "sail/voyage",
+        "role": "MARITIME",
+        "tok_combined": 21,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=2)"
+      },
+      {
+        "sign": "320",
+        "m77": "M182",
+        "root": "*paṭi",
+        "gloss": "ration/paṭi",
+        "role": "ACCT",
+        "tok_combined": 19,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=6)"
+      },
+      {
+        "sign": "890",
+        "m77": "M304",
+        "root": "*vil[R]",
+        "gloss": "right-bow/grant",
+        "role": "TRADE",
+        "tok_combined": 19,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=8)"
+      },
+      {
+        "sign": "167",
+        "m77": "M321",
+        "root": "*kuntāṇi/*mukku",
+        "gloss": "kalam-ring-unit",
+        "role": "ACCT",
+        "tok_combined": 16,
+        "cross_locks": "PhysicalArch"
+      },
+      {
+        "sign": "636",
+        "m77": "M244",
+        "root": "*kūṭu",
+        "gloss": "granary-depot",
+        "role": "CIVIC",
+        "tok_combined": 15,
+        "cross_locks": "Sangam|PhysicalArch"
+      },
+      {
+        "sign": "605",
+        "m77": "M258",
+        "root": "*mūṭai-vari",
+        "gloss": "tall-bale-tax",
+        "role": "TAX",
+        "tok_combined": 13,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=2)"
+      },
+      {
+        "sign": "711",
+        "m77": "M341",
+        "root": "*vaḷḷam",
+        "gloss": "vaḷḷam(37L)",
+        "role": "ACCT",
+        "tok_combined": 13,
+        "cross_locks": "PhysicalArch"
+      },
+      {
+        "sign": "906",
+        "m77": "M303",
+        "root": "*kaṇṭāḷam",
+        "gloss": "pack-bale",
+        "role": "TRADE",
+        "tok_combined": 12,
+        "cross_locks": "PhysicalArch|UnseenHoldout(n=3)"
+      },
+      {
+        "sign": "336",
+        "m77": "M193",
+        "root": "*tompai/*mūṭai",
+        "gloss": "grain-bin",
+        "role": "ACCT",
+        "tok_combined": 10,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=1)"
+      },
+      {
+        "sign": "868",
+        "m77": "M275",
+        "root": "*kuntāṇi/*mukku",
+        "gloss": "kalam-ration-unit",
+        "role": "ACCT",
+        "tok_combined": 10,
+        "cross_locks": "PhysicalArch"
+      },
+      {
+        "sign": "347",
+        "m77": "P043",
+        "root": "*mā",
+        "gloss": "great/deer",
+        "role": "MOD",
+        "tok_combined": 9,
+        "cross_locks": "PhysicalArch"
+      },
+      {
+        "sign": "422",
+        "m77": "M190",
+        "root": "*iṟu/*pāl",
+        "gloss": "3-comb-unit",
+        "role": "ACCT",
+        "tok_combined": 9,
+        "cross_locks": "Sangam|PhysicalArch|UnseenHoldout(n=1)"
+      },
+      {
+        "sign": "776",
+        "m77": "M367",
+        "root": "*mālai",
+        "gloss": "flower-wealth",
+        "role": "TRADE",
+        "tok_combined": 8,
+        "cross_locks": "Sangam"
+      }
+    ],
+    "tier_csv_path": "/home/antigravity/Cuuper22/ivc/work_data/gap3/gap3a_tiered_lexicon_272.csv"
+  }
+}

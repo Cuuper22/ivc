@@ -1,0 +1,4599 @@
+{
+  "metadata": {
+    "script": "work_scripts/gap3_cuneiform_bridge.py",
+    "lexicon": "work_data/key8a/master_lexicon_after_key8a.csv (272 signs, 266 phonetic-locked, FROZEN)",
+    "agent3a_tier_crosswalk": "work_data/gap3/gap3a_tiered_lexicon_272.csv (89 Tier1_Ironclad)",
+    "unbiased_mainland_corpus": "work_data/reader_v3/corpus_soundfree_readings.csv (6351 intact Mainland faces)",
+    "n_shuf": 5000,
+    "seed": 20261203,
+    "epsd2_sux_headwords_mined": 15940,
+    "epsd2_names_entries_mined": 4848,
+    "epsd2_ur3_pns_baseline": 643
+  },
+  "module1_dual_script_and_gulf": {
+    "unbiased_mainland_intact_n": 6351,
+    "dual_script_anchors_n": 12,
+    "dual_script_anchors": [
+      {
+        "anchor_id": "DS-01",
+        "museum_tablet_id": "BM 122186 / U.7683 (Gadd 1932 Pl. I #1)",
+        "site": "Ur",
+        "period": "Sargonic / Ur III",
+        "object_type": "Indus-style circular steatite stamp seal (short-horned bull + manger)",
+        "script_pair": "Indus iconography & seal form + 3-sign Cuneiform legend",
+        "cuneiform_text": "SAK-KU-ŠI (alt. KA/INIM-DAB5-BA or SAG-MA-BA)",
+        "indus_seq": null,
+        "source_citation": "Gadd 1932 Pl. I #1; Parpola et al. 1977 p. 156 n. 30",
+        "key8_comparison": "Cuneiform placed in the exact upper exergue slot normally reserved for Indus script above the Harappan short-horned bull."
+      },
+      {
+        "anchor_id": "DS-02",
+        "museum_tablet_id": "Louvre Sb 11221+12404 (Amiet 1974 fig. 16; Lambert 1976)",
+        "site": "Susa",
+        "period": "Isin-Larsa (ca. 2000-1850 BCE)",
+        "object_type": "Cuneiform clay tablet stamped with circular Dilmun Style IA seal (6 compass-drilled ibex)",
+        "script_pair": "Cuneiform receipt + Dilmun Style IA seal impression",
+        "cuneiform_text": "Receipt of copper in exchange for an ox & goods; names Dilmunite Milkī-’el (mi-il-ki-el, line 4)",
+        "indus_seq": null,
+        "source_citation": "Laursen 2018 p. 220 Fig. 12.6a; Laursen 2017 App. 5 p. 425 n. 3 (Marchesi)",
+        "key8_comparison": "Post-2000 BCE Dilmun Style IA seals authenticated cuneiform copper-trade contracts; Dilmunite PN Milkī-’el is Amorite/West Semitic."
+      },
+      {
+        "anchor_id": "DS-03",
+        "museum_tablet_id": "YBC 5447 (Hallo & Buchanan 1965; Buchanan 1965 Pl. XVI)",
+        "site": "Ur / Larsa (Gungunum Year 10 = 1923 BCE MC)",
+        "period": "Isin-Larsa (1923 BCE)",
+        "object_type": "Cuneiform mercantile contract stamped multiple times with circular Dilmun Style IA seal (two-man drinking scene + bucranium)",
+        "script_pair": "Dated cuneiform trade contract + Dilmun Style IA impression",
+        "cuneiform_text": "Mercantile agreement dated Gungunum yr 10; exact glyptic parallel to Failaka Tell F3 (Kjærum 1983 #176) & Qala'at al-Bahrain IIb (Kjærum 1994 fig. 1748)",
+        "indus_seq": null,
+        "source_citation": "Laursen 2018 p. 215, 220-221 Fig. 12.6b-d; Laursen 2010 p. 97",
+        "key8_comparison": "Absolute 1923 BCE terminus ante quem proving Gulf-Type Indus-script seals (Group 3, ca. 2100-2000 BCE) were replaced by uninscribed Dilmun Style IA seals by 1923 BCE."
+      },
+      {
+        "anchor_id": "DS-04",
+        "museum_tablet_id": "Laursen 2010 #28 (Ligabue Coll.; Winkelmann 1999 Abb. 2; Desset 2026 Doc 22)",
+        "site": "Western Iranian Plateau",
+        "period": "ca. 2100-2000 BCE",
+        "object_type": "Circular Gulf-Type Group 2 steatite stamp seal with Harappan short-horned bull",
+        "script_pair": "Harappan short-horned bull Gulf seal + Linear Elamite script",
+        "cuneiform_text": "Linear Elamite: za-si-ri2 (personal name Zaširi)",
+        "indus_seq": "LE:za-si-ri2",
+        "source_citation": "Laursen 2010 Table 1 #28; Desset et al. 2026 Doc 22",
+        "key8_comparison": "Functional anchor: proves the upper arc above the short-horned bull on circular Gulf-Type seals carries the seal-owner's PERSONAL NAME (Zaširi)."
+      },
+      {
+        "anchor_id": "DS-05",
+        "museum_tablet_id": "Louvre AO 22310 / CDLI P525331 (Boehmer 1965 #1299; Aruz 2003 #303)",
+        "site": "Mesopotamia",
+        "period": "Old Akkadian (ca. 2300-2200 BCE)",
+        "object_type": "Babylonian cylinder seal (presentation scene before seated deity)",
+        "script_pair": "Cuneiform legend naming Meluhhan language interpreter",
+        "cuneiform_text": "šu-i3-li2-su / eme-bal me-luh-ha{ki} ('Šu-ilišu, interpreter/translator of Meluhha')",
+        "indus_seq": null,
+        "source_citation": "Laursen & Steinkeller 2017 p. 83 nn. 16-17; Vermaak 2008 p. 455 n. 5; Parpola 1977 p. 131",
+        "key8_comparison": "Confirms Meluhha spoke a distinct non-Sumerian/non-Akkadian language requiring an official dragoman (eme-bal); Šu-ilišu himself bears a native Akkadian PN."
+      },
+      {
+        "anchor_id": "DS-06",
+        "museum_tablet_id": "Bahrain Nat. Mus. Saar Mound 177 (LS2017 App. 2 Seal 1, Fig. 12:1)",
+        "site": "Saar Mound Cemetery, Bahrain (Dilmun)",
+        "period": "Ur III / Isin-Larsa",
+        "object_type": "Babylonian presentation-scene cylinder seal in Dilmun elite mound burial",
+        "script_pair": "Ur III Sumerian cuneiform seal in Dilmun Gulf-seal burial zone",
+        "cuneiform_text": "Šeš-kal-la / dumu Ur-dNanše / ugula ma2-gal-gal ('Šeškala, son of Ur-Nanše, captain of big ships')",
+        "indus_seq": null,
+        "source_citation": "Laursen & Steinkeller 2017 Appendix 2 pp. 109-110 Fig. 12:1",
+        "key8_comparison": "Lagash/Gu'abba maritime captain (patronymic Ur-Nanše) in Bahrain's Saar cemetery, right alongside Gulf-Type Indus seal G3-B04 (Al-Sindi 182 = Lipi 5229.1)."
+      },
+      {
+        "anchor_id": "DS-07",
+        "museum_tablet_id": "Bahrain Al-Maqsha Grave 27a (LS2017 App. 2 Seal 2, Fig. 12:2; André-Salvini 1999 fig. 80)",
+        "site": "Al-Maqsha (1.6 km S of Qala'at al-Bahrain)",
+        "period": "Ur III",
+        "object_type": "Hematite Babylonian presentation-scene cylinder seal (recut inscription)",
+        "script_pair": "Ur III Sumerian cuneiform maritime seal in Bahrain",
+        "cuneiform_text": "Dug4-ga / lu2 ma2-gal-gal / dumu Ab-ba-gu-la ('Duga, man of big ships, son of Abba-gula')",
+        "indus_seq": null,
+        "source_citation": "Laursen & Steinkeller 2017 Appendix 2 pp. 110-111 Fig. 12:2",
+        "key8_comparison": "Second Ur III 'big ship' maritime officer seal 1.6 km from Qala'at al-Bahrain where Gulf-Type Indus seals #6-#7 and Harappan 13.65 g weights were excavated."
+      },
+      {
+        "anchor_id": "DS-08",
+        "museum_tablet_id": "Failaka Al-Khidr (LS2017 App. 2 Seal 3, Fig. 12:3) + Tell F6 (Pittman 2016 fig. 752)",
+        "site": "Failaka Island, Kuwait",
+        "period": "Ur III / Isin-Larsa",
+        "object_type": "Two Babylonian steatite cylinder seals on Failaka Island",
+        "script_pair": "Sumerian cuneiform maritime/military seals at Failaka alongside Indus Gulf seals #12 & #13",
+        "cuneiform_text": "Al-Khidr: Eš3-gi-na / lu2 ma2-gal-gal / dumu Ur-ab-ba; Tell F6: Lu2-dNin-šubur / dumu Al-ba-ni-dug3 nu-banda3",
+        "indus_seq": null,
+        "source_citation": "Laursen & Steinkeller 2017 Appendix 2 pp. 109 n. 28, 111-112 Fig. 12:3",
+        "key8_comparison": "Failaka hosted Ur III Girsu/Gu'abba 'big-ship' officers right beside Gulf-Type Indus seals Kjærum #319 (090-001-761-890) and #279 (924-803-061-415-220-604-090)."
+      },
+      {
+        "anchor_id": "DS-09",
+        "museum_tablet_id": "A'ali Royal Mound 8 (x9, x7, x4+5) + Qala'at #6 + Capt. Durand Stone #7 + Failaka KM 1050 & KM 2453",
+        "site": "A'ali & Qala'at al-Bahrain; Failaka Island",
+        "period": "Old Babylonian (ca. 1830-1750 BCE)",
+        "object_type": "Royal steatite vessels, basalt foot-statue, and lapis Style III Dilmun seal",
+        "script_pair": "Royal cuneiform inscriptions of Dilmun's Amorite dynasty",
+        "cuneiform_text": "ēkal Yaglī-’el mār Ri’mum warad Inzak ša Akarum; KM 1050: [Lā]’û-la-Panipa mārat Sumu-lêl warad Inzak ša Akarum",
+        "indus_seq": null,
+        "source_citation": "Laursen 2017 Appendix 5 (Marchesi pp. 425-433)",
+        "key8_comparison": "Proves Dilmun's OB royal elite were Amorite-speaking ('Servant of Inzak of Akarum') — distinct from the Ur III Meluhhan substrate."
+      },
+      {
+        "anchor_id": "DS-10",
+        "museum_tablet_id": "Scheil 1925 Clay Bulla (Lipi 3884.1; allegedly Tell Umma)",
+        "site": "Tell Umma (Southern Babylonia, art market)",
+        "period": "Sargonic / Ur III",
+        "object_type": "Harappan clay package/bale sealing with unicorn + Indus text AND physical woven textile imprints on reverse!",
+        "script_pair": "Indus script on clay tag + physical woven cloth reverse imprint in Mesopotamia",
+        "cuneiform_text": "Physical woven textile imprint on reverse (Scheil 1925: 55-56; LS2017 p. 83 n. 18)",
+        "indus_seq": "127-705-002-004-390",
+        "source_citation": "Scheil 1925: 55-56; Laursen & Steinkeller 2017 p. 27 n. 24, p. 83 n. 18",
+        "key8_comparison": "DIRECT PHYSICAL-LEXICAL LOCK (4/4 decoded signs Tier1_Ironclad in Agent 3A!): [127] *kalam(ship/measure)[T1] *iru(2)[T1] *nāl(4)[T1] *tai(Weave/Cloth)[T1] on the ONLY Mesopotamian Harappan bulla with a physical woven cloth imprint on its back!"
+      },
+      {
+        "anchor_id": "DS-11",
+        "museum_tablet_id": "Kish Square Unicorn Seals #1 (Lipi 1971.1, Mackay 1925) & #2 (Lipi 1970.1, Langdon 1931)",
+        "site": "Kish (Mesopotamia)",
+        "period": "Sargonic / Pre-Samsu-iluna",
+        "object_type": "Two classic square Harappan steatite unicorn seals excavated at Kish",
+        "script_pair": "Stratified Babylonian contexts (below Samsu-iluna pavement / with Sargonic inscribed stone pommel)",
+        "cuneiform_text": "Associated with Sargonic inscribed stone pommel (Kish #2) & Samsu-iluna terminus ante quem (Kish #1)",
+        "indus_seq": "416-840-060-003-220-590-390-740",
+        "source_citation": "Mackay 1925: 697-701; Langdon 1931: 593-96; Parpola 1977 p. 157; LS2017 p. 27 n. 20",
+        "key8_comparison": "100% DECODED AND 8/8 TIER-1 IRONCLAD (Agent 3A!): *tuṟai(seaport/branch)[T1] *iṇai(pact)[T1] *-uḷ(in)[T1] *mū(3)[T1] *mīṉ(star)[T1] *mūṭai(bale)[T1] *tai(weave/cloth)[T1] *kuṭi(house)[T1] = 'In the Seaport-Pact — Of the Three-Star Bale-Weaving House'!"
+      },
+      {
+        "anchor_id": "DS-12",
+        "museum_tablet_id": "Girsu/Tello Square Tiger Seal (Lipi 3885.1) + Nippur Zebu (Lipi 3860.1) + Tell Asmar Cyl (Collon #610) + Ur PG 489 Copper Seal",
+        "site": "Girsu (Tello), Nippur, Tell Asmar (Ešnunna), Ur",
+        "period": "Sargonic–Gudea (secondary Kassite at Nippur)",
+        "object_type": "Classic Harappan square seals & hybrid Indus-fauna cylinder in Mesopotamian contexts (BnF cylinder NOT cited in these 7 sources)",
+        "script_pair": "Stratified Mesopotamian cities (Girsu = Lagash capital of Gu'abba port!)",
+        "cuneiform_text": "Girsu also yielded a rectangular Indus text-only seal at Gudea/Larsa level & square bison seal (de Sarzec; Parpola 1994 #23); Tell Asmar cylinder (Collon #610) has Indus elephant/rhino/gharial with no script",
+        "indus_seq": "384-440-390-220-000",
+        "source_citation": "LS2017 p. 27 nn. 18-22; Parpola 1977 p. 132 n. 14",
+        "key8_comparison": "Tello/Girsu Lipi 3885.1 decodes 4/4 readable signs (4/4 Tier1_Ironclad!): *āku(plate)[T1] *mukku(goblet/corner)[T1] *tai(Weave/Cloth)[T1] *mīṉ(Star)[T1] right at Girsu/Lagash! Nippur Lipi 3860.1 (000-151) = [lost] *kā(Guard)[T1]."
+      }
+    ],
+    "abroad_gulf_catalogue_n": 50,
+    "group_coverage_summary": {
+      "GULF_TYPE_BAHRAIN_FAILAKA": {
+        "n_obj": 11,
+        "n_tok": 43,
+        "n_dec_all": 37,
+        "n_dec_phon": 37,
+        "n_tier1": 31,
+        "n_100": 6,
+        "token_cov_all_pct": 86.05,
+        "token_cov_phon_pct": 86.05,
+        "token_cov_tier1_pct": 72.09,
+        "pct_100_decoded": 54.55
+      },
+      "GULF_TYPE_MESOPOTAMIA": {
+        "n_obj": 12,
+        "n_tok": 54,
+        "n_dec_all": 43,
+        "n_dec_phon": 43,
+        "n_tier1": 31,
+        "n_100": 5,
+        "token_cov_all_pct": 79.63,
+        "token_cov_phon_pct": 79.63,
+        "token_cov_tier1_pct": 57.41,
+        "pct_100_decoded": 41.67
+      },
+      "IRANIAN_PLATEAU": {
+        "n_obj": 5,
+        "n_tok": 27,
+        "n_dec_all": 23,
+        "n_dec_phon": 23,
+        "n_tier1": 22,
+        "n_100": 3,
+        "token_cov_all_pct": 85.19,
+        "token_cov_phon_pct": 85.19,
+        "token_cov_tier1_pct": 81.48,
+        "pct_100_decoded": 60.0
+      },
+      "WEST_ASIA_UNPROVENANCED": {
+        "n_obj": 5,
+        "n_tok": 16,
+        "n_dec_all": 11,
+        "n_dec_phon": 11,
+        "n_tier1": 9,
+        "n_100": 1,
+        "token_cov_all_pct": 68.75,
+        "token_cov_phon_pct": 68.75,
+        "token_cov_tier1_pct": 56.25,
+        "pct_100_decoded": 20.0
+      },
+      "INDUS_MAINLAND_ROUND": {
+        "n_obj": 6,
+        "n_tok": 27,
+        "n_dec_all": 25,
+        "n_dec_phon": 25,
+        "n_tier1": 19,
+        "n_100": 4,
+        "token_cov_all_pct": 92.59,
+        "token_cov_phon_pct": 92.59,
+        "token_cov_tier1_pct": 70.37,
+        "pct_100_decoded": 66.67
+      },
+      "ABROAD_CLASSIC_SQUARE_TAG_POT": {
+        "n_obj": 10,
+        "n_tok": 43,
+        "n_dec_all": 40,
+        "n_dec_phon": 39,
+        "n_tier1": 35,
+        "n_100": 7,
+        "token_cov_all_pct": 93.02,
+        "token_cov_phon_pct": 90.7,
+        "token_cov_tier1_pct": 81.4,
+        "pct_100_decoded": 70.0
+      }
+    },
+    "enrichment_tests": [
+      {
+        "test": "Abroad_Classic_Square_Tag_Pot vs Unbiased Mainland: *tai family (390/405/392)",
+        "cohort_hits": 7,
+        "cohort_n": 10,
+        "cohort_pct": 70.0,
+        "mainland_hits": 696,
+        "mainland_n": 6351,
+        "mainland_pct": 10.96,
+        "odds_ratio": 18.958,
+        "fisher_p_greater": 1.7400224067025275e-05,
+        "fisher_p_twosided": 1.7400224067025275e-05
+      },
+      {
+        "test": "Abroad_Classic_Square_Tag_Pot vs Unbiased Mainland: Tier1_Ironclad 390 *tai ONLY",
+        "cohort_hits": 5,
+        "cohort_n": 10,
+        "cohort_pct": 50.0,
+        "mainland_hits": 381,
+        "mainland_n": 6351,
+        "mainland_pct": 6.0,
+        "odds_ratio": 15.669,
+        "fisher_p_greater": 0.00015672566391078562,
+        "fisher_p_twosided": 0.00015672566391078562
+      },
+      {
+        "test": "Abroad_Classic_Square_Tag_Pot vs Unbiased Mainland: Textile+Bale (*tai or *mūṭai)",
+        "cohort_hits": 7,
+        "cohort_n": 10,
+        "cohort_pct": 70.0,
+        "mainland_hits": 944,
+        "mainland_n": 6351,
+        "mainland_pct": 14.86,
+        "odds_ratio": 13.365,
+        "fisher_p_greater": 0.00012959573377629744,
+        "fisher_p_twosided": 0.00012959573377629744
+      },
+      {
+        "test": "Abroad_Classic_Square_Tag_Pot vs Unbiased Mainland: *mūṭai Bale (590/595, Tier1)",
+        "cohort_hits": 3,
+        "cohort_n": 10,
+        "cohort_pct": 30.0,
+        "mainland_hits": 417,
+        "mainland_n": 6351,
+        "mainland_pct": 6.57,
+        "odds_ratio": 6.099,
+        "fisher_p_greater": 0.024193907782574436,
+        "fisher_p_twosided": 0.024193907782574436
+      },
+      {
+        "test": "Gulf_Type_Round (Bahrain+Failaka+Mesop) vs Unbiased Mainland: *āḷ Man/Manager",
+        "cohort_hits": 18,
+        "cohort_n": 23,
+        "cohort_pct": 78.26,
+        "mainland_hits": 347,
+        "mainland_n": 6351,
+        "mainland_pct": 5.46,
+        "odds_ratio": 62.289,
+        "fisher_p_greater": 7.566849801922038e-19,
+        "fisher_p_twosided": 7.566849801922038e-19
+      },
+      {
+        "test": "Gulf_Type_Round vs Unbiased Mainland: Tier1_Ironclad 090/091 (*āḷ/*iru-āḷ) ONLY",
+        "cohort_hits": 15,
+        "cohort_n": 23,
+        "cohort_pct": 65.22,
+        "mainland_hits": 236,
+        "mainland_n": 6351,
+        "mainland_pct": 3.72,
+        "odds_ratio": 48.583,
+        "fisher_p_greater": 2.0808445136201619e-16,
+        "fisher_p_twosided": 2.0808445136201619e-16
+      },
+      {
+        "test": "Gulf_Type_Round vs Unbiased Mainland: 091 *iru-āḷ (Twin-Managers, Tier1)",
+        "cohort_hits": 6,
+        "cohort_n": 23,
+        "cohort_pct": 26.09,
+        "mainland_hits": 21,
+        "mainland_n": 6351,
+        "mainland_pct": 0.33,
+        "odds_ratio": 106.387,
+        "fisher_p_greater": 3.0645773287523076e-10,
+        "fisher_p_twosided": 3.0645773287523076e-10
+      },
+      {
+        "test": "Gulf_Type_Round vs Unbiased Mainland: 001 *oru (1 / Divider / Parpola Ur-, Tier1)",
+        "cohort_hits": 8,
+        "cohort_n": 23,
+        "cohort_pct": 34.78,
+        "mainland_hits": 291,
+        "mainland_n": 6351,
+        "mainland_pct": 4.58,
+        "odds_ratio": 11.107,
+        "fisher_p_greater": 5.649383507037107e-06,
+        "fisher_p_twosided": 5.649383507037107e-06
+      },
+      {
+        "test": "Gulf_Type_Round vs Unbiased Mainland: *kuṭi House (740-748) [depletion check]",
+        "cohort_hits": 3,
+        "cohort_n": 23,
+        "cohort_pct": 13.04,
+        "mainland_hits": 2696,
+        "mainland_n": 6351,
+        "mainland_pct": 42.45,
+        "odds_ratio": 0.203,
+        "fisher_p_greater": 0.9995214723606576,
+        "fisher_p_twosided": 0.004810255736930436
+      },
+      {
+        "test": "Gulf_Type_Round vs Unbiased Mainland: *mīṉ Star-Clan (220-243)",
+        "cohort_hits": 7,
+        "cohort_n": 23,
+        "cohort_pct": 30.43,
+        "mainland_hits": 1715,
+        "mainland_n": 6351,
+        "mainland_pct": 27.0,
+        "odds_ratio": 1.183,
+        "fisher_p_greater": 0.4325082240365287,
+        "fisher_p_twosided": 0.6466838027703742
+      }
+    ],
+    "abroad_square_tai_lenmatched_5000shuf": {
+      "obs_hits": 7,
+      "n_cohort": 10,
+      "null_mean": 1.251,
+      "null_sd": 1.022,
+      "z": 5.626,
+      "p_perm_ge": 0.0002,
+      "matching_objects": [
+        "G3-S01 (Kish, 1971.1): 416-840-060-003-220-590-390-740 -> 416:*iru-kavar[T1] · 840:*iṇai[T1] · 060:*-uḷ[T1] · 003:*mū[T1] · 220:*mīṉ[T1] · 590:*mūṭai[T1] · 390:*tai[T1] · 740:*kuṭi[T1]",
+        "G3-S03 (Tell Umma, 3884.1): 127-705-002-004-390 -> 127:[?] · 705:*kalam[T1] · 002:*iru[T1] · 004:*nāl[T1] · 390:*tai[T1]",
+        "G3-S04 (Tello, 3885.1): 384-440-390-220-000 -> 384:*āku[T1] · 440:*mukku[T1] · 390:*tai[T1] · 220:*mīṉ[T1]",
+        "G3-S05 (Gonur Depe, 4155.1): 285-002-235-220-125-590-390-740 -> 285:*cūṭu[T2] · 002:*iru[T1] · 235:*oḷi-mīṉ[T1] · 220:*mīṉ[T1] · 125:*vil-āḷ[T1] · 590:*mūṭai[T1] · 390:*tai[T1] · 740:*kuṭi[T1]",
+        "G3-S06 (Salut, 4173.1): 595-278-002-004-392 -> 595:*mūṭai-vari[T1] · 278:[?] · 002:*iru[T1] · 004:*nāl[T1] · 392:*tai[T3]",
+        "G3-S07 (West Asia (excav.), ): 388-443-390-176-156 -> 388:*aracu[T1] · 443:STRUCT_388_MOD[T3] · 390:*tai[T1] · 176:*iṟai[T1] · 156:*kā[T2]",
+        "G3-S10 (Ra's al-Junayz (RJ-2), 3865.1): 004-405 -> 004:*nāl[T1] · 405:*tai[T2]"
+      ]
+    },
+    "abroad_square_tier1_390_lenmatched_5000shuf": {
+      "obs_hits": 5,
+      "n_cohort": 10,
+      "null_mean": 0.675,
+      "null_sd": 0.787,
+      "z": 5.494,
+      "p_perm_ge": 0.0004,
+      "matching_objects": [
+        "G3-S01 (Kish, 1971.1): 416-840-060-003-220-590-390-740 -> 416:*iru-kavar[T1] · 840:*iṇai[T1] · 060:*-uḷ[T1] · 003:*mū[T1] · 220:*mīṉ[T1] · 590:*mūṭai[T1] · 390:*tai[T1] · 740:*kuṭi[T1]",
+        "G3-S03 (Tell Umma, 3884.1): 127-705-002-004-390 -> 127:[?] · 705:*kalam[T1] · 002:*iru[T1] · 004:*nāl[T1] · 390:*tai[T1]",
+        "G3-S04 (Tello, 3885.1): 384-440-390-220-000 -> 384:*āku[T1] · 440:*mukku[T1] · 390:*tai[T1] · 220:*mīṉ[T1]",
+        "G3-S05 (Gonur Depe, 4155.1): 285-002-235-220-125-590-390-740 -> 285:*cūṭu[T2] · 002:*iru[T1] · 235:*oḷi-mīṉ[T1] · 220:*mīṉ[T1] · 125:*vil-āḷ[T1] · 590:*mūṭai[T1] · 390:*tai[T1] · 740:*kuṭi[T1]",
+        "G3-S07 (West Asia (excav.), ): 388-443-390-176-156 -> 388:*aracu[T1] · 443:STRUCT_388_MOD[T3] · 390:*tai[T1] · 176:*iṟai[T1] · 156:*kā[T2]"
+      ]
+    },
+    "decoded_catalogue": [
+      {
+        "uid": "G3-B01",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "6.0",
+        "gadd_no": "",
+        "lipi_id": "",
+        "site": "Qala'at al-Bahrain",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "091-000",
+        "n_readable": 1,
+        "n_decoded_all": 1,
+        "n_decoded_phon": 1,
+        "n_tier1": 1,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "091:*iru-āḷ[T1]",
+        "proto_dravidian": "*irual",
+        "concat_skel_strict": "rl",
+        "concat_skel_folded": "rl",
+        "tokens": [
+          "091"
+        ],
+        "plate_source": "Laursen 2010 Fig.9 #6 / Kjaerum 1994 #1726"
+      },
+      {
+        "uid": "G3-B02",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "7.0",
+        "gadd_no": "",
+        "lipi_id": "3863.1",
+        "site": "Qala'at al-Bahrain",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "TENSION_ORDER_REVERSED (Qalaat7_Key1_vs_Lipi)",
+        "aligned_seq": "160-090-055-060-190",
+        "n_readable": 5,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 3,
+        "cov_all": 0.8,
+        "cov_phon": 0.8,
+        "cov_tier1": 0.6,
+        "is_100_phon": false,
+        "sign_by_sign": "160:*oḷi-kā[T3] · 090:*āḷ[T1] · 055:*paṉṉiru[T1] · 060:*-uḷ[T1] · 190:[?]",
+        "proto_dravidian": "*olika *al *panniru",
+        "concat_skel_strict": "lklpnr",
+        "concat_skel_folded": "lklpnr",
+        "tokens": [
+          "160",
+          "090",
+          "055",
+          "060",
+          "190"
+        ],
+        "plate_source": "Laursen 2010 Fig.9 #7 & Fig.11 #7 / Kjaerum 1994 #1725"
+      },
+      {
+        "uid": "G3-B03",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "8.0",
+        "gadd_no": "",
+        "lipi_id": "5227.1",
+        "site": "Karzakkan",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "short-horned bull + bird",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "091-031-455-220",
+        "n_readable": 4,
+        "n_decoded_all": 3,
+        "n_decoded_phon": 3,
+        "n_tier1": 3,
+        "cov_all": 0.75,
+        "cov_phon": 0.75,
+        "cov_tier1": 0.75,
+        "is_100_phon": false,
+        "sign_by_sign": "091:*iru-āḷ[T1] · 031:*oru[T1] · 455:[?] · 220:*mīṉ[T1]",
+        "proto_dravidian": "*irual *oru *min",
+        "concat_skel_strict": "rlrmn",
+        "concat_skel_folded": "rlrmn",
+        "tokens": [
+          "091",
+          "031",
+          "455",
+          "220"
+        ],
+        "plate_source": "Laursen 2010 Fig.9 #8 & Fig.11 #8 / Srivastava 1991 #55"
+      },
+      {
+        "uid": "G3-B04",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "9.0",
+        "gadd_no": "",
+        "lipi_id": "5229.1",
+        "site": "Saar",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "none (text-only)",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "055-220-091-001-093-031",
+        "n_readable": 6,
+        "n_decoded_all": 6,
+        "n_decoded_phon": 6,
+        "n_tier1": 5,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.8333,
+        "is_100_phon": true,
+        "sign_by_sign": "055:*paṉṉiru[T1] · 220:*mīṉ[T1] · 091:*iru-āḷ[T1] · 001:*oru[T1] · 093:*uḷ-āḷ[T2] · 031:*oru[T1]",
+        "proto_dravidian": "*panniru *min *irual *oru *ulal *oru",
+        "concat_skel_strict": "pnrmnrlrlr",
+        "concat_skel_folded": "pnrmnrlrlr",
+        "tokens": [
+          "055",
+          "220",
+          "091",
+          "001",
+          "093",
+          "031"
+        ],
+        "plate_source": "Laursen 2010 Fig.9 #9 & Fig.11 #9 / Al-Sindi 182"
+      },
+      {
+        "uid": "G3-B05",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "10.0",
+        "gadd_no": "",
+        "lipi_id": "5232.1",
+        "site": "Janabiyah",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "220-831-055-121-099-055",
+        "n_readable": 6,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 4,
+        "cov_all": 0.6667,
+        "cov_phon": 0.6667,
+        "cov_tier1": 0.6667,
+        "is_100_phon": false,
+        "sign_by_sign": "220:*mīṉ[T1] · 831:*alaku[T1] · 055:*paṉṉiru[T1] · 121:[?] · 099:[?] · 055:*paṉṉiru[T1]",
+        "proto_dravidian": "*min *alaku *panniru *panniru",
+        "concat_skel_strict": "mnlkpnrpnr",
+        "concat_skel_folded": "mnlkpnrpnr",
+        "tokens": [
+          "220",
+          "831",
+          "055",
+          "121",
+          "099",
+          "055"
+        ],
+        "plate_source": "Laursen 2010 Fig.1a, Fig.9 #10 & Fig.11 #10"
+      },
+      {
+        "uid": "G3-B06",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "11.0",
+        "gadd_no": "",
+        "lipi_id": "5228.1",
+        "site": "Karzakkan",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "091-032-034",
+        "n_readable": 3,
+        "n_decoded_all": 3,
+        "n_decoded_phon": 3,
+        "n_tier1": 2,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.6667,
+        "is_100_phon": true,
+        "sign_by_sign": "091:*iru-āḷ[T1] · 032:*iru[T1] · 034:*nāl[T2]",
+        "proto_dravidian": "*irual *iru *nal",
+        "concat_skel_strict": "rlrnl",
+        "concat_skel_folded": "rlrnl",
+        "tokens": [
+          "091",
+          "032",
+          "034"
+        ],
+        "plate_source": "Laursen 2010 Fig.1b, Fig.9 #11 & Fig.11 #11"
+      },
+      {
+        "uid": "G3-B07",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "56.0",
+        "gadd_no": "",
+        "lipi_id": "5230.1",
+        "site": "Karzakkan",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "large bull + small inverted bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "740-740",
+        "n_readable": 2,
+        "n_decoded_all": 2,
+        "n_decoded_phon": 2,
+        "n_tier1": 2,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "740:*kuṭi[T1] · 740:*kuṭi[T1]",
+        "proto_dravidian": "*kuti *kuti",
+        "concat_skel_strict": "ktkt",
+        "concat_skel_folded": "ktkt",
+        "tokens": [
+          "740",
+          "740"
+        ],
+        "plate_source": "Laursen 2010 Fig.9 #56 / Al-Sindi 160 / BBM 20362"
+      },
+      {
+        "uid": "G3-F01",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "12.0",
+        "gadd_no": "",
+        "lipi_id": "147.1",
+        "site": "Failaka",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "fragmentary/broken",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "090-001-761-890",
+        "n_readable": 4,
+        "n_decoded_all": 3,
+        "n_decoded_phon": 3,
+        "n_tier1": 3,
+        "cov_all": 0.75,
+        "cov_phon": 0.75,
+        "cov_tier1": 0.75,
+        "is_100_phon": false,
+        "sign_by_sign": "090:*āḷ[T1] · 001:*oru[T1] · 761:[?] · 890:*vil[T1]",
+        "proto_dravidian": "*al *oru *vil",
+        "concat_skel_strict": "lrvl",
+        "concat_skel_folded": "lrpl",
+        "tokens": [
+          "090",
+          "001",
+          "761",
+          "890"
+        ],
+        "plate_source": "Laursen 2010 Fig.9 #12 & Fig.11 #12 / Kjaerum 1983 #319"
+      },
+      {
+        "uid": "G3-F02",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "13.0",
+        "gadd_no": "",
+        "lipi_id": "",
+        "site": "Failaka",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "CONFIRMED_REVERSED_POSITIVE_CUT",
+        "aligned_seq": "924-803-061-415-220-604-090",
+        "n_readable": 7,
+        "n_decoded_all": 6,
+        "n_decoded_phon": 6,
+        "n_tier1": 4,
+        "cov_all": 0.8571,
+        "cov_phon": 0.8571,
+        "cov_tier1": 0.5714,
+        "is_100_phon": false,
+        "sign_by_sign": "924:*vari-tiṅkaḷ[T2] · 803:*kampu[T2] · 061:*kāl[T1] · 415:*kavar[T1] · 220:*mīṉ[T1] · 604:[?] · 090:*āḷ[T1]",
+        "proto_dravidian": "*varitinkal *kampu *kal *kavar *min *al",
+        "concat_skel_strict": "vrtnklkmpklkvrmnl",
+        "concat_skel_folded": "prtnklkmpklkprmnl",
+        "tokens": [
+          "924",
+          "803",
+          "061",
+          "415",
+          "220",
+          "604",
+          "090"
+        ],
+        "plate_source": "Laursen 2010 Fig.9 #13 & Fig.11 #13 / Kjaerum 1983 #279"
+      },
+      {
+        "uid": "G3-F03",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "148.1",
+        "site": "Failaka",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "716-350-001-090",
+        "n_readable": 4,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 3,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.75,
+        "is_100_phon": true,
+        "sign_by_sign": "716:*aṭi[T3] · 350:*toṭṭi[T1] · 001:*oru[T1] · 090:*āḷ[T1]",
+        "proto_dravidian": "*ati *totti *oru *al",
+        "concat_skel_strict": "trl",
+        "concat_skel_folded": "trl",
+        "tokens": [
+          "716",
+          "350",
+          "001",
+          "090"
+        ],
+        "plate_source": "Lipi 148.1 (Failaka round)"
+      },
+      {
+        "uid": "G3-F04",
+        "group": "GULF_TYPE_BAHRAIN_FAILAKA",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "5551.1",
+        "site": "Kalba",
+        "region": "Persian Gulf",
+        "shape": "round",
+        "animal": "none/bifacial",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "091",
+        "n_readable": 1,
+        "n_decoded_all": 1,
+        "n_decoded_phon": 1,
+        "n_tier1": 1,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "091:*iru-āḷ[T1]",
+        "proto_dravidian": "*irual",
+        "concat_skel_strict": "rl",
+        "concat_skel_folded": "rl",
+        "tokens": [
+          "091"
+        ],
+        "plate_source": "Laursen 2010 Fig.10i (Kalba UAE bifacial)"
+      },
+      {
+        "uid": "G3-M01",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "16.0",
+        "gadd_no": "2.0",
+        "lipi_id": "3897.1",
+        "site": "Ur",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "528-220-924-340-093",
+        "n_readable": 5,
+        "n_decoded_all": 3,
+        "n_decoded_phon": 3,
+        "n_tier1": 1,
+        "cov_all": 0.6,
+        "cov_phon": 0.6,
+        "cov_tier1": 0.2,
+        "is_100_phon": false,
+        "sign_by_sign": "528:[?] · 220:*mīṉ[T1] · 924:*vari-tiṅkaḷ[T2] · 340:[?] · 093:*uḷ-āḷ[T2]",
+        "proto_dravidian": "*min *varitinkal *ulal",
+        "concat_skel_strict": "mnvrtnkl",
+        "concat_skel_folded": "mnprtnkl",
+        "tokens": [
+          "528",
+          "220",
+          "924",
+          "340",
+          "093"
+        ],
+        "plate_source": "Gadd 1932 Pl.I #2 (BM 122187) & Laursen Fig.9 #16"
+      },
+      {
+        "uid": "G3-M02",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "17.0",
+        "gadd_no": "3.0",
+        "lipi_id": "3899.1",
+        "site": "Ur",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "bull (lower broken)",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "837-090-145-001-031",
+        "n_readable": 5,
+        "n_decoded_all": 3,
+        "n_decoded_phon": 3,
+        "n_tier1": 3,
+        "cov_all": 0.6,
+        "cov_phon": 0.6,
+        "cov_tier1": 0.6,
+        "is_100_phon": false,
+        "sign_by_sign": "837:[?] · 090:*āḷ[T1] · 145:[?] · 001:*oru[T1] · 031:*oru[T1]",
+        "proto_dravidian": "*al *oru *oru",
+        "concat_skel_strict": "lr",
+        "concat_skel_folded": "lr",
+        "tokens": [
+          "837",
+          "090",
+          "145",
+          "001",
+          "031"
+        ],
+        "plate_source": "Gadd 1932 Pl.I #3 (BM 122946/U.17342) & Laursen Fig.9 #17"
+      },
+      {
+        "uid": "G3-M03",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "18.0",
+        "gadd_no": "4.0",
+        "lipi_id": "5231.1",
+        "site": "Ur",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "broken (horns only)",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "090-405",
+        "n_readable": 2,
+        "n_decoded_all": 2,
+        "n_decoded_phon": 2,
+        "n_tier1": 1,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.5,
+        "is_100_phon": true,
+        "sign_by_sign": "090:*āḷ[T1] · 405:*tai[T2]",
+        "proto_dravidian": "*al *tai",
+        "concat_skel_strict": "lt",
+        "concat_skel_folded": "lt",
+        "tokens": [
+          "090",
+          "405"
+        ],
+        "plate_source": "Gadd 1932 Pl.I #4 (BM 122188) & Laursen Fig.9 #18"
+      },
+      {
+        "uid": "G3-M04",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "19.0",
+        "gadd_no": "5.0",
+        "lipi_id": "",
+        "site": "Ur",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "000-090",
+        "n_readable": 1,
+        "n_decoded_all": 1,
+        "n_decoded_phon": 1,
+        "n_tier1": 1,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "090:*āḷ[T1]",
+        "proto_dravidian": "*al",
+        "concat_skel_strict": "l",
+        "concat_skel_folded": "l",
+        "tokens": [
+          "090"
+        ],
+        "plate_source": "Gadd 1932 Pl.I #5 (U.17341) & Laursen Fig.9 #19"
+      },
+      {
+        "uid": "G3-M05",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "20.0",
+        "gadd_no": "15.0",
+        "lipi_id": "5225.1",
+        "site": "Ur",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "spotted short-horned bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "093-013-798",
+        "n_readable": 3,
+        "n_decoded_all": 3,
+        "n_decoded_phon": 3,
+        "n_tier1": 1,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.3333,
+        "is_100_phon": true,
+        "sign_by_sign": "093:*uḷ-āḷ[T2] · 013:*mū[T2] · 798:*toṭu[T1]",
+        "proto_dravidian": "*ulal *mu *totu",
+        "concat_skel_strict": "lmt",
+        "concat_skel_folded": "lmt",
+        "tokens": [
+          "093",
+          "013",
+          "798"
+        ],
+        "plate_source": "Gadd 1932 Pl.II #15 (Penn U.8685) & Laursen Fig.9 #20"
+      },
+      {
+        "uid": "G3-M06",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "21.0",
+        "gadd_no": "16.0",
+        "lipi_id": "3898.1",
+        "site": "Ur",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "short-horned bull (Gaur)",
+        "direction_verdict": "CONFIRMED_REVERSED_POSITIVE_CUT",
+        "aligned_seq": "002-004-328-001-803-415",
+        "n_readable": 6,
+        "n_decoded_all": 5,
+        "n_decoded_phon": 5,
+        "n_tier1": 4,
+        "cov_all": 0.8333,
+        "cov_phon": 0.8333,
+        "cov_tier1": 0.6667,
+        "is_100_phon": false,
+        "sign_by_sign": "002:*iru[T1] · 004:*nāl[T1] · 328:[?] · 001:*oru[T1] · 803:*kampu[T2] · 415:*kavar[T1]",
+        "proto_dravidian": "*iru *nal *oru *kampu *kavar",
+        "concat_skel_strict": "rnlrkmpkvr",
+        "concat_skel_folded": "rnlrkmpkpr",
+        "tokens": [
+          "002",
+          "004",
+          "328",
+          "001",
+          "803",
+          "415"
+        ],
+        "plate_source": "Gadd 1932 Pl.III #16 (BM 123208/U.17649, PG 1847) & Laursen Fig.9 #21"
+      },
+      {
+        "uid": "G3-M07",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "22.0",
+        "gadd_no": "",
+        "lipi_id": "5222.1",
+        "site": "Girsu",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "255-013-744-796-740",
+        "n_readable": 5,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 2,
+        "cov_all": 0.8,
+        "cov_phon": 0.8,
+        "cov_tier1": 0.4,
+        "is_100_phon": false,
+        "sign_by_sign": "255:*mutal[T1] · 013:*mū[T2] · 744:*iru-kuṭi[T3] · 796:[?] · 740:*kuṭi[T1]",
+        "proto_dravidian": "*mutal *mu *irukuti *kuti",
+        "concat_skel_strict": "mtlmrktkt",
+        "concat_skel_folded": "mtlmrktkt",
+        "tokens": [
+          "255",
+          "013",
+          "744",
+          "796",
+          "740"
+        ],
+        "plate_source": "Sarzec & Heuzey pl.30.3 (Girsu) & Laursen Fig.9 #22"
+      },
+      {
+        "uid": "G3-M08",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "23.0",
+        "gadd_no": "17.0",
+        "lipi_id": "3889.1",
+        "site": "Near East (Ur/Babylon)",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "short-horned bull + manger",
+        "direction_verdict": "CONFIRMED_FORWARD_RL (Gadd17_rev_adj_artifact_fixed)",
+        "aligned_seq": "467-798-001-740-740",
+        "n_readable": 5,
+        "n_decoded_all": 5,
+        "n_decoded_phon": 5,
+        "n_tier1": 4,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.8,
+        "is_100_phon": true,
+        "sign_by_sign": "467:*pārai[T2] · 798:*toṭu[T1] · 001:*oru[T1] · 740:*kuṭi[T1] · 740:*kuṭi[T1]",
+        "proto_dravidian": "*parai *totu *oru *kuti *kuti",
+        "concat_skel_strict": "prtrktkt",
+        "concat_skel_folded": "prtrktkt",
+        "tokens": [
+          "467",
+          "798",
+          "001",
+          "740",
+          "740"
+        ],
+        "plate_source": "Gadd 1932 Pl.III #17 (BM 120228) & Laursen Fig.9 #23"
+      },
+      {
+        "uid": "G3-M09",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "24.0",
+        "gadd_no": "18.0",
+        "lipi_id": "",
+        "site": "Near East (Ur/BM)",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "mating bull & cow",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "235-091-604-603",
+        "n_readable": 4,
+        "n_decoded_all": 2,
+        "n_decoded_phon": 2,
+        "n_tier1": 2,
+        "cov_all": 0.5,
+        "cov_phon": 0.5,
+        "cov_tier1": 0.5,
+        "is_100_phon": false,
+        "sign_by_sign": "235:*oḷi-mīṉ[T1] · 091:*iru-āḷ[T1] · 604:[?] · 603:[?]",
+        "proto_dravidian": "*olimin *irual",
+        "concat_skel_strict": "lmnrl",
+        "concat_skel_folded": "lmnrl",
+        "tokens": [
+          "235",
+          "091",
+          "604",
+          "603"
+        ],
+        "plate_source": "Gadd 1932 Pl.III #18 (BM 129059) & Laursen Fig.9 #24"
+      },
+      {
+        "uid": "G3-M10",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "25.0",
+        "gadd_no": "",
+        "lipi_id": "5224.1",
+        "site": "Mesopotamia?",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "095-003-235-001-904-061-003",
+        "n_readable": 7,
+        "n_decoded_all": 7,
+        "n_decoded_phon": 7,
+        "n_tier1": 5,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.7143,
+        "is_100_phon": true,
+        "sign_by_sign": "095:*āḷ-[BATON][T3] · 003:*mū[T1] · 235:*oḷi-mīṉ[T1] · 001:*oru[T1] · 904:*iru-tiṅkaḷ[T2] · 061:*kāl[T1] · 003:*mū[T1]",
+        "proto_dravidian": "*al *mu *olimin *oru *irutinkal *kal *mu",
+        "concat_skel_strict": "lmlmnrtnklklm",
+        "concat_skel_folded": "lmlmnrtnklklm",
+        "tokens": [
+          "095",
+          "003",
+          "235",
+          "001",
+          "904",
+          "061",
+          "003"
+        ],
+        "plate_source": "Langdon 1932 p.48 & Laursen Fig.9 #25 & Fig.11 #25"
+      },
+      {
+        "uid": "G3-M11",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "26.0",
+        "gadd_no": "",
+        "lipi_id": "5223.1",
+        "site": "Mesopotamia? (Yale)",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "160-384-133-001-090-061",
+        "n_readable": 6,
+        "n_decoded_all": 5,
+        "n_decoded_phon": 5,
+        "n_tier1": 4,
+        "cov_all": 0.8333,
+        "cov_phon": 0.8333,
+        "cov_tier1": 0.6667,
+        "is_100_phon": false,
+        "sign_by_sign": "160:*oḷi-kā[T3] · 384:*āku[T1] · 133:[?] · 001:*oru[T1] · 090:*āḷ[T1] · 061:*kāl[T1]",
+        "proto_dravidian": "*olika *aku *oru *al *kal",
+        "concat_skel_strict": "lkrlkl",
+        "concat_skel_folded": "lkrlkl",
+        "tokens": [
+          "160",
+          "384",
+          "133",
+          "001",
+          "090",
+          "061"
+        ],
+        "plate_source": "Buchanan 1967/1981 #1088 (Yale Newell 23) & Laursen Fig.9 #26"
+      },
+      {
+        "uid": "G3-M12",
+        "group": "GULF_TYPE_MESOPOTAMIA",
+        "laursen_no": "27.0",
+        "gadd_no": "",
+        "lipi_id": "5226.1",
+        "site": "Mesopotamia? (Yale)",
+        "region": "Mesopotamia",
+        "shape": "round",
+        "animal": "water-bird / goose",
+        "direction_verdict": "CONFIRMED_REVERSED_POSITIVE_CUT",
+        "aligned_seq": "340-002-090-725-061",
+        "n_readable": 5,
+        "n_decoded_all": 3,
+        "n_decoded_phon": 3,
+        "n_tier1": 3,
+        "cov_all": 0.6,
+        "cov_phon": 0.6,
+        "cov_tier1": 0.6,
+        "is_100_phon": false,
+        "sign_by_sign": "340:[?] · 002:*iru[T1] · 090:*āḷ[T1] · 725:[?] · 061:*kāl[T1]",
+        "proto_dravidian": "*iru *al *kal",
+        "concat_skel_strict": "rlkl",
+        "concat_skel_folded": "rlkl",
+        "tokens": [
+          "340",
+          "002",
+          "090",
+          "725",
+          "061"
+        ],
+        "plate_source": "Buchanan 1967/1981 #1089 (Yale Newell 876) & Laursen Fig.9 #27"
+      },
+      {
+        "uid": "G3-I01",
+        "group": "IRANIAN_PLATEAU",
+        "laursen_no": "14.0",
+        "gadd_no": "",
+        "lipi_id": "3881.1",
+        "site": "Susa",
+        "region": "Iranian Plateau",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "090-365-090-407-604-700",
+        "n_readable": 6,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 4,
+        "cov_all": 0.6667,
+        "cov_phon": 0.6667,
+        "cov_tier1": 0.6667,
+        "is_100_phon": false,
+        "sign_by_sign": "090:*āḷ[T1] · 365:[?] · 090:*āḷ[T1] · 407:*kōṭi[T1] · 604:[?] · 700:*aḷa[T1]",
+        "proto_dravidian": "*al *al *koti *ala",
+        "concat_skel_strict": "lktl",
+        "concat_skel_folded": "lktl",
+        "tokens": [
+          "090",
+          "365",
+          "090",
+          "407",
+          "604",
+          "700"
+        ],
+        "plate_source": "Amiet 1972 #1643 (Susa) & Laursen Fig.9 #14 & Fig.11 #14"
+      },
+      {
+        "uid": "G3-I02",
+        "group": "IRANIAN_PLATEAU",
+        "laursen_no": "15.0",
+        "gadd_no": "",
+        "lipi_id": "2153.1",
+        "site": "Luristan",
+        "region": "Iranian Plateau",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "091-840-413-831",
+        "n_readable": 4,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 4,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "091:*iru-āḷ[T1] · 840:*iṇai[T1] · 413:*ari[T1] · 831:*alaku[T1]",
+        "proto_dravidian": "*irual *inai *ari *alaku",
+        "concat_skel_strict": "rlnrlk",
+        "concat_skel_folded": "rlnrlk",
+        "tokens": [
+          "091",
+          "840",
+          "413",
+          "831"
+        ],
+        "plate_source": "Amiet 1973 pl.23 (Luristan) & Laursen Fig.9 #15 & Fig.11 #15"
+      },
+      {
+        "uid": "G3-I03",
+        "group": "IRANIAN_PLATEAU",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "3882.1",
+        "site": "Susa",
+        "region": "Iranian Plateau",
+        "shape": "cylinder",
+        "animal": "Indus bull (cylinder)",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "924-001-319-031-055-002-150-416",
+        "n_readable": 8,
+        "n_decoded_all": 6,
+        "n_decoded_phon": 6,
+        "n_tier1": 5,
+        "cov_all": 0.75,
+        "cov_phon": 0.75,
+        "cov_tier1": 0.625,
+        "is_100_phon": false,
+        "sign_by_sign": "924:*vari-tiṅkaḷ[T2] · 001:*oru[T1] · 319:[?] · 031:*oru[T1] · 055:*paṉṉiru[T1] · 002:*iru[T1] · 150:[?] · 416:*iru-kavar[T1]",
+        "proto_dravidian": "*varitinkal *oru *oru *panniru *iru *irukavar",
+        "concat_skel_strict": "vrtnklrpnrkvr",
+        "concat_skel_folded": "prtnklrpnrkpr",
+        "tokens": [
+          "924",
+          "001",
+          "319",
+          "031",
+          "055",
+          "002",
+          "150",
+          "416"
+        ],
+        "plate_source": "Amiet 1972 (Susa cylinder, Lipi 3882.1)"
+      },
+      {
+        "uid": "G3-I04",
+        "group": "IRANIAN_PLATEAU",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "",
+        "site": "Jalalabad (Fars)",
+        "region": "Iranian Plateau",
+        "shape": "cylinder",
+        "animal": "Jiroft snake-man (cylinder)",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "741-032-090-003-090",
+        "n_readable": 5,
+        "n_decoded_all": 5,
+        "n_decoded_phon": 5,
+        "n_tier1": 5,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "741:*oru-kuṭi[T1] · 032:*iru[T1] · 090:*āḷ[T1] · 003:*mū[T1] · 090:*āḷ[T1]",
+        "proto_dravidian": "*orukuti *iru *al *mu *al",
+        "concat_skel_strict": "rktrlml",
+        "concat_skel_folded": "rktrlml",
+        "tokens": [
+          "741",
+          "032",
+          "090",
+          "003",
+          "090"
+        ],
+        "plate_source": "VDF 2021 NMI 2698 (Jalalabad cylinder)"
+      },
+      {
+        "uid": "G3-I05",
+        "group": "IRANIAN_PLATEAU",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "",
+        "site": "Sistan (McMahon BM)",
+        "region": "Iranian Plateau",
+        "shape": "cylinder",
+        "animal": "bull/animal (cylinder)",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "090-831-091-032",
+        "n_readable": 4,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 4,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "090:*āḷ[T1] · 831:*alaku[T1] · 091:*iru-āḷ[T1] · 032:*iru[T1]",
+        "proto_dravidian": "*al *alaku *irual *iru",
+        "concat_skel_strict": "lkrlr",
+        "concat_skel_folded": "lkrlr",
+        "tokens": [
+          "090",
+          "831",
+          "091",
+          "032"
+        ],
+        "plate_source": "BM 1960,0718.1.1 (Sistan cylinder)"
+      },
+      {
+        "uid": "G3-I06",
+        "group": "IRANIAN_PLATEAU",
+        "laursen_no": "28.0",
+        "gadd_no": "",
+        "lipi_id": "",
+        "site": "Western Iran (Ligabue)",
+        "region": "Iranian Plateau",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "LE:za-si-ri2",
+        "n_readable": 0,
+        "n_decoded_all": 0,
+        "n_decoded_phon": 0,
+        "n_tier1": 0,
+        "cov_all": 0.0,
+        "cov_phon": 0.0,
+        "cov_tier1": 0.0,
+        "is_100_phon": false,
+        "sign_by_sign": "",
+        "proto_dravidian": "",
+        "concat_skel_strict": "",
+        "concat_skel_folded": "",
+        "tokens": [],
+        "plate_source": "Winkelmann 1999 / Laursen Fig.9 #28 (W. Iran Ligabue)"
+      },
+      {
+        "uid": "G3-U01",
+        "group": "WEST_ASIA_UNPROVENANCED",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "3887.1",
+        "site": "Unknown (Gulf/WA)",
+        "region": "Mesopotamia/Gulf",
+        "shape": "round",
+        "animal": "unknown",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "190-091-603-000",
+        "n_readable": 3,
+        "n_decoded_all": 1,
+        "n_decoded_phon": 1,
+        "n_tier1": 1,
+        "cov_all": 0.3333,
+        "cov_phon": 0.3333,
+        "cov_tier1": 0.3333,
+        "is_100_phon": false,
+        "sign_by_sign": "190:[?] · 091:*iru-āḷ[T1] · 603:[?]",
+        "proto_dravidian": "*irual",
+        "concat_skel_strict": "rl",
+        "concat_skel_folded": "rl",
+        "tokens": [
+          "190",
+          "091",
+          "603"
+        ],
+        "plate_source": "Lipi 3887.1 (Unknown WA round)"
+      },
+      {
+        "uid": "G3-U02",
+        "group": "WEST_ASIA_UNPROVENANCED",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "3888.1",
+        "site": "Unknown (Gulf/WA)",
+        "region": "Mesopotamia/Gulf",
+        "shape": "cylinder",
+        "animal": "unknown",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "032-132-000-055-090",
+        "n_readable": 4,
+        "n_decoded_all": 3,
+        "n_decoded_phon": 3,
+        "n_tier1": 3,
+        "cov_all": 0.75,
+        "cov_phon": 0.75,
+        "cov_tier1": 0.75,
+        "is_100_phon": false,
+        "sign_by_sign": "032:*iru[T1] · 132:[?] · 055:*paṉṉiru[T1] · 090:*āḷ[T1]",
+        "proto_dravidian": "*iru *panniru *al",
+        "concat_skel_strict": "rpnrl",
+        "concat_skel_folded": "rpnrl",
+        "tokens": [
+          "032",
+          "132",
+          "055",
+          "090"
+        ],
+        "plate_source": "Lipi 3888.1 (Unknown WA cylinder)"
+      },
+      {
+        "uid": "G3-U03",
+        "group": "WEST_ASIA_UNPROVENANCED",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "5557.1",
+        "site": "Unknown (Gulf/WA)",
+        "region": "Mesopotamia/Gulf",
+        "shape": "cylinder",
+        "animal": "unknown",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "000-000-139-145",
+        "n_readable": 2,
+        "n_decoded_all": 1,
+        "n_decoded_phon": 1,
+        "n_tier1": 0,
+        "cov_all": 0.5,
+        "cov_phon": 0.5,
+        "cov_tier1": 0.0,
+        "is_100_phon": false,
+        "sign_by_sign": "139:*āḷ[T3] · 145:[?]",
+        "proto_dravidian": "*al",
+        "concat_skel_strict": "l",
+        "concat_skel_folded": "l",
+        "tokens": [
+          "139",
+          "145"
+        ],
+        "plate_source": "Lipi 5557.1 (Unknown WA cylinder)"
+      },
+      {
+        "uid": "G3-U04",
+        "group": "WEST_ASIA_UNPROVENANCED",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "",
+        "site": "West Asia (museum)",
+        "region": "Mesopotamia/Gulf",
+        "shape": "round",
+        "animal": "unknown",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "095-384-091-055",
+        "n_readable": 4,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 3,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.75,
+        "is_100_phon": true,
+        "sign_by_sign": "095:*āḷ-[BATON][T3] · 384:*āku[T1] · 091:*iru-āḷ[T1] · 055:*paṉṉiru[T1]",
+        "proto_dravidian": "*al *aku *irual *panniru",
+        "concat_skel_strict": "lkrlpnr",
+        "concat_skel_folded": "lkrlpnr",
+        "tokens": [
+          "095",
+          "384",
+          "091",
+          "055"
+        ],
+        "plate_source": "Mahadevan M9904 (West Asia round)"
+      },
+      {
+        "uid": "G3-U05",
+        "group": "WEST_ASIA_UNPROVENANCED",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "",
+        "site": "West Asia (museum)",
+        "region": "Mesopotamia/Gulf",
+        "shape": "round",
+        "animal": "unknown",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "220-220-340",
+        "n_readable": 3,
+        "n_decoded_all": 2,
+        "n_decoded_phon": 2,
+        "n_tier1": 2,
+        "cov_all": 0.6667,
+        "cov_phon": 0.6667,
+        "cov_tier1": 0.6667,
+        "is_100_phon": false,
+        "sign_by_sign": "220:*mīṉ[T1] · 220:*mīṉ[T1] · 340:[?]",
+        "proto_dravidian": "*min *min",
+        "concat_skel_strict": "mnmn",
+        "concat_skel_folded": "mnmn",
+        "tokens": [
+          "220",
+          "220",
+          "340"
+        ],
+        "plate_source": "Mahadevan M9905 (West Asia round)"
+      },
+      {
+        "uid": "G3-H01",
+        "group": "INDUS_MAINLAND_ROUND",
+        "laursen_no": "1.0",
+        "gadd_no": "",
+        "lipi_id": "114.1",
+        "site": "Chanhu-daro",
+        "region": "Indus (Gulf round)",
+        "shape": "round",
+        "animal": "unicorn",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "632-390-400-375-031",
+        "n_readable": 5,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 3,
+        "cov_all": 0.8,
+        "cov_phon": 0.8,
+        "cov_tier1": 0.6,
+        "is_100_phon": false,
+        "sign_by_sign": "632:*kūṭu[T2] · 390:*tai[T1] · 400:*cikka[T1] · 375:[?] · 031:*oru[T1]",
+        "proto_dravidian": "*kutu *tai *cikka *oru",
+        "concat_skel_strict": "ktckr",
+        "concat_skel_folded": "ktckr",
+        "tokens": [
+          "632",
+          "390",
+          "400",
+          "375",
+          "031"
+        ],
+        "plate_source": "Laursen 2010 Fig.8 #1 (Chanhu-daro C-32)"
+      },
+      {
+        "uid": "G3-H02",
+        "group": "INDUS_MAINLAND_ROUND",
+        "laursen_no": "2.0",
+        "gadd_no": "",
+        "lipi_id": "2912.1",
+        "site": "Mohenjo-daro",
+        "region": "Indus (Gulf round)",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "016-405-001-255-324",
+        "n_readable": 5,
+        "n_decoded_all": 5,
+        "n_decoded_phon": 5,
+        "n_tier1": 3,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.6,
+        "is_100_phon": true,
+        "sign_by_sign": "016:*aṟu[T1] · 405:*tai[T2] · 001:*oru[T1] · 255:*mutal[T1] · 324:*paṭi[T3]",
+        "proto_dravidian": "*aru *tai *oru *mutal *pati",
+        "concat_skel_strict": "rtrmtlpt",
+        "concat_skel_folded": "rtrmtlpt",
+        "tokens": [
+          "016",
+          "405",
+          "001",
+          "255",
+          "324"
+        ],
+        "plate_source": "Laursen 2010 Fig.9 #2 (Mohenjo-daro M-416)"
+      },
+      {
+        "uid": "G3-H03",
+        "group": "INDUS_MAINLAND_ROUND",
+        "laursen_no": "3.0",
+        "gadd_no": "",
+        "lipi_id": "3668.1",
+        "site": "Mohenjo-daro",
+        "region": "Indus (Gulf round)",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "820-060-002-832-140-592-055",
+        "n_readable": 7,
+        "n_decoded_all": 7,
+        "n_decoded_phon": 7,
+        "n_tier1": 5,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.7143,
+        "is_100_phon": true,
+        "sign_by_sign": "820:*kāl[T1] · 060:*-uḷ[T1] · 002:*iru[T1] · 832:*uḷ-vaḷai[T2] · 140:*ammā[T1] · 592:*mūṭai-[CAGE][T2] · 055:*paṉṉiru[T1]",
+        "proto_dravidian": "*kal *iru *ulvalai *amma *mutai *panniru",
+        "concat_skel_strict": "klrlvlmtpnr",
+        "concat_skel_folded": "klrlplmtpnr",
+        "tokens": [
+          "820",
+          "060",
+          "002",
+          "832",
+          "140",
+          "592",
+          "055"
+        ],
+        "plate_source": "Laursen 2010 Fig.8 #3 (Mohenjo-daro M-1369)"
+      },
+      {
+        "uid": "G3-H04",
+        "group": "INDUS_MAINLAND_ROUND",
+        "laursen_no": "4.0",
+        "gadd_no": "",
+        "lipi_id": "2913.1",
+        "site": "Mohenjo-daro",
+        "region": "Indus (Gulf round)",
+        "shape": "round",
+        "animal": "6-head animal whorl",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "140-001-000",
+        "n_readable": 2,
+        "n_decoded_all": 2,
+        "n_decoded_phon": 2,
+        "n_tier1": 2,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "140:*ammā[T1] · 001:*oru[T1]",
+        "proto_dravidian": "*amma *oru",
+        "concat_skel_strict": "mr",
+        "concat_skel_folded": "mr",
+        "tokens": [
+          "140",
+          "001"
+        ],
+        "plate_source": "Laursen 2010 Fig.8 #4 (Mohenjo-daro M-417)"
+      },
+      {
+        "uid": "G3-H05",
+        "group": "INDUS_MAINLAND_ROUND",
+        "laursen_no": "5.0",
+        "gadd_no": "",
+        "lipi_id": "2911.1",
+        "site": "Mohenjo-daro",
+        "region": "Indus (Gulf round)",
+        "shape": "round",
+        "animal": "short-horned bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "832-256-031",
+        "n_readable": 3,
+        "n_decoded_all": 2,
+        "n_decoded_phon": 2,
+        "n_tier1": 1,
+        "cov_all": 0.6667,
+        "cov_phon": 0.6667,
+        "cov_tier1": 0.3333,
+        "is_100_phon": false,
+        "sign_by_sign": "832:*uḷ-vaḷai[T2] · 256:[?] · 031:*oru[T1]",
+        "proto_dravidian": "*ulvalai *oru",
+        "concat_skel_strict": "lvlr",
+        "concat_skel_folded": "lplr",
+        "tokens": [
+          "832",
+          "256",
+          "031"
+        ],
+        "plate_source": "Laursen 2010 Fig.8 #5 (Mohenjo-daro M-415)"
+      },
+      {
+        "uid": "G3-H06",
+        "group": "INDUS_MAINLAND_ROUND",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "4247.1",
+        "site": "Dholavira",
+        "region": "Indus (Gulf round)",
+        "shape": "round",
+        "animal": "unknown/broken",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "000-255-368-001-091-806",
+        "n_readable": 5,
+        "n_decoded_all": 5,
+        "n_decoded_phon": 5,
+        "n_tier1": 5,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "255:*mutal[T1] · 368:*koṭi[T1] · 001:*oru[T1] · 091:*iru-āḷ[T1] · 806:*kampu[T1]",
+        "proto_dravidian": "*mutal *koti *oru *irual *kampu",
+        "concat_skel_strict": "mtlktrlkmp",
+        "concat_skel_folded": "mtlktrlkmp",
+        "tokens": [
+          "255",
+          "368",
+          "001",
+          "091",
+          "806"
+        ],
+        "plate_source": "Lipi 4247.1 (Dholavira Gulf-type round)"
+      },
+      {
+        "uid": "G3-S01",
+        "group": "ABROAD_CLASSIC_SQUARE_TAG_POT",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "1971.1",
+        "site": "Kish",
+        "region": "Mesopotamia (square)",
+        "shape": "square",
+        "animal": "unicorn",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "416-840-060-003-220-590-390-740",
+        "n_readable": 8,
+        "n_decoded_all": 8,
+        "n_decoded_phon": 8,
+        "n_tier1": 8,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "416:*iru-kavar[T1] · 840:*iṇai[T1] · 060:*-uḷ[T1] · 003:*mū[T1] · 220:*mīṉ[T1] · 590:*mūṭai[T1] · 390:*tai[T1] · 740:*kuṭi[T1]",
+        "proto_dravidian": "*irukavar *inai *mu *min *mutai *tai *kuti",
+        "concat_skel_strict": "rkvrnmnmtkt",
+        "concat_skel_folded": "rkprnmnmtkt",
+        "tokens": [
+          "416",
+          "840",
+          "060",
+          "003",
+          "220",
+          "590",
+          "390",
+          "740"
+        ],
+        "plate_source": "Lipi 1971.1 (Kish square unicorn)"
+      },
+      {
+        "uid": "G3-S02",
+        "group": "ABROAD_CLASSIC_SQUARE_TAG_POT",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "1970.1",
+        "site": "Kish",
+        "region": "Mesopotamia (square)",
+        "shape": "square",
+        "animal": "unicorn",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "240-643-000",
+        "n_readable": 2,
+        "n_decoded_all": 1,
+        "n_decoded_phon": 1,
+        "n_tier1": 1,
+        "cov_all": 0.5,
+        "cov_phon": 0.5,
+        "cov_tier1": 0.5,
+        "is_100_phon": false,
+        "sign_by_sign": "240:*katir-mīṉ[T1] · 643:[?]",
+        "proto_dravidian": "*katirmin",
+        "concat_skel_strict": "ktrmn",
+        "concat_skel_folded": "ktrmn",
+        "tokens": [
+          "240",
+          "643"
+        ],
+        "plate_source": "Lipi 1970.1 (Kish square unicorn)"
+      },
+      {
+        "uid": "G3-S03",
+        "group": "ABROAD_CLASSIC_SQUARE_TAG_POT",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "3884.1",
+        "site": "Tell Umma",
+        "region": "Mesopotamia (tag)",
+        "shape": "tag",
+        "animal": "none (clay tag)",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "127-705-002-004-390",
+        "n_readable": 5,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 4,
+        "cov_all": 0.8,
+        "cov_phon": 0.8,
+        "cov_tier1": 0.8,
+        "is_100_phon": false,
+        "sign_by_sign": "127:[?] · 705:*kalam[T1] · 002:*iru[T1] · 004:*nāl[T1] · 390:*tai[T1]",
+        "proto_dravidian": "*kalam *iru *nal *tai",
+        "concat_skel_strict": "klmrnlt",
+        "concat_skel_folded": "klmrnlt",
+        "tokens": [
+          "127",
+          "705",
+          "002",
+          "004",
+          "390"
+        ],
+        "plate_source": "Lipi 3884.1 (Tell Umma clay bale tag)"
+      },
+      {
+        "uid": "G3-S04",
+        "group": "ABROAD_CLASSIC_SQUARE_TAG_POT",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "3885.1",
+        "site": "Tello",
+        "region": "Mesopotamia (square)",
+        "shape": "square",
+        "animal": "tiger/bull",
+        "direction_verdict": "REVERSED_ORDER_SQUARE_CONTROL",
+        "aligned_seq": "384-440-390-220-000",
+        "n_readable": 4,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 4,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "384:*āku[T1] · 440:*mukku[T1] · 390:*tai[T1] · 220:*mīṉ[T1]",
+        "proto_dravidian": "*aku *mukku *tai *min",
+        "concat_skel_strict": "kmktmn",
+        "concat_skel_folded": "kmktmn",
+        "tokens": [
+          "384",
+          "440",
+          "390",
+          "220"
+        ],
+        "plate_source": "Lipi 3885.1 (Tello/Girsu square tiger)"
+      },
+      {
+        "uid": "G3-S05",
+        "group": "ABROAD_CLASSIC_SQUARE_TAG_POT",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "4155.1",
+        "site": "Gonur Depe",
+        "region": "Central Asia (square)",
+        "shape": "square",
+        "animal": "elephant",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "285-002-235-220-125-590-390-740",
+        "n_readable": 8,
+        "n_decoded_all": 8,
+        "n_decoded_phon": 8,
+        "n_tier1": 7,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.875,
+        "is_100_phon": true,
+        "sign_by_sign": "285:*cūṭu[T2] · 002:*iru[T1] · 235:*oḷi-mīṉ[T1] · 220:*mīṉ[T1] · 125:*vil-āḷ[T1] · 590:*mūṭai[T1] · 390:*tai[T1] · 740:*kuṭi[T1]",
+        "proto_dravidian": "*cutu *iru *olimin *min *vilal *mutai *tai *kuti",
+        "concat_skel_strict": "ctrlmnmnvlmtkt",
+        "concat_skel_folded": "ctrlmnmnplmtkt",
+        "tokens": [
+          "285",
+          "002",
+          "235",
+          "220",
+          "125",
+          "590",
+          "390",
+          "740"
+        ],
+        "plate_source": "Lipi 4155.1 (Gonur Depe square elephant)"
+      },
+      {
+        "uid": "G3-S06",
+        "group": "ABROAD_CLASSIC_SQUARE_TAG_POT",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "4173.1",
+        "site": "Salut",
+        "region": "Persian Gulf (square)",
+        "shape": "square",
+        "animal": "short-horned bull",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "595-278-002-004-392",
+        "n_readable": 5,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 3,
+        "cov_all": 0.8,
+        "cov_phon": 0.8,
+        "cov_tier1": 0.6,
+        "is_100_phon": false,
+        "sign_by_sign": "595:*mūṭai-vari[T1] · 278:[?] · 002:*iru[T1] · 004:*nāl[T1] · 392:*tai[T3]",
+        "proto_dravidian": "*mutaivari *iru *nal *tai",
+        "concat_skel_strict": "mtvrnlt",
+        "concat_skel_folded": "mtprnlt",
+        "tokens": [
+          "595",
+          "278",
+          "002",
+          "004",
+          "392"
+        ],
+        "plate_source": "Lipi 4173.1 (Salut Oman square bull)"
+      },
+      {
+        "uid": "G3-S07",
+        "group": "ABROAD_CLASSIC_SQUARE_TAG_POT",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "",
+        "site": "West Asia (excav.)",
+        "region": "Mesopotamia (square)",
+        "shape": "square",
+        "animal": "unicorn/bull",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "388-443-390-176-156",
+        "n_readable": 5,
+        "n_decoded_all": 5,
+        "n_decoded_phon": 4,
+        "n_tier1": 3,
+        "cov_all": 1.0,
+        "cov_phon": 0.8,
+        "cov_tier1": 0.6,
+        "is_100_phon": false,
+        "sign_by_sign": "388:*aracu[T1] · 443:STRUCT_388_MOD[T3] · 390:*tai[T1] · 176:*iṟai[T1] · 156:*kā[T2]",
+        "proto_dravidian": "*aracu *tai *irai *ka",
+        "concat_skel_strict": "rctrk",
+        "concat_skel_folded": "rctrk",
+        "tokens": [
+          "388",
+          "443",
+          "390",
+          "176",
+          "156"
+        ],
+        "plate_source": "Mahadevan M9851 (West Asia square)"
+      },
+      {
+        "uid": "G3-S08",
+        "group": "ABROAD_CLASSIC_SQUARE_TAG_POT",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "",
+        "site": "West Asia (excav.)",
+        "region": "Mesopotamia (square)",
+        "shape": "square",
+        "animal": "unicorn/bull",
+        "direction_verdict": "AMBIGUOUS_KEEP_RL",
+        "aligned_seq": "350-151-320",
+        "n_readable": 3,
+        "n_decoded_all": 3,
+        "n_decoded_phon": 3,
+        "n_tier1": 3,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "350:*toṭṭi[T1] · 151:*kā[T1] · 320:*paṭi[T1]",
+        "proto_dravidian": "*totti *ka *pati",
+        "concat_skel_strict": "tkpt",
+        "concat_skel_folded": "tkpt",
+        "tokens": [
+          "350",
+          "151",
+          "320"
+        ],
+        "plate_source": "Mahadevan M9842 (West Asia square)"
+      },
+      {
+        "uid": "G3-S09",
+        "group": "ABROAD_CLASSIC_SQUARE_TAG_POT",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "3860.1",
+        "site": "Nippur",
+        "region": "Mesopotamia (square)",
+        "shape": "square",
+        "animal": "Zebu bull",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "000-151",
+        "n_readable": 1,
+        "n_decoded_all": 1,
+        "n_decoded_phon": 1,
+        "n_tier1": 1,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 1.0,
+        "is_100_phon": true,
+        "sign_by_sign": "151:*kā[T1]",
+        "proto_dravidian": "*ka",
+        "concat_skel_strict": "k",
+        "concat_skel_folded": "k",
+        "tokens": [
+          "151"
+        ],
+        "plate_source": "Gibson 1976; LS2017 p. 27 n. 21"
+      },
+      {
+        "uid": "G3-S10",
+        "group": "ABROAD_CLASSIC_SQUARE_TAG_POT",
+        "laursen_no": "",
+        "gadd_no": "",
+        "lipi_id": "3865.1",
+        "site": "Ra's al-Junayz (RJ-2)",
+        "region": "Persian Gulf (Oman/Makkan)",
+        "shape": "pot_sherd",
+        "animal": "none",
+        "direction_verdict": "CONFIRMED_FORWARD_RL",
+        "aligned_seq": "004-405",
+        "n_readable": 2,
+        "n_decoded_all": 2,
+        "n_decoded_phon": 2,
+        "n_tier1": 1,
+        "cov_all": 1.0,
+        "cov_phon": 1.0,
+        "cov_tier1": 0.5,
+        "is_100_phon": true,
+        "sign_by_sign": "004:*nāl[T1] · 405:*tai[T2]",
+        "proto_dravidian": "*nal *tai",
+        "concat_skel_strict": "nlt",
+        "concat_skel_folded": "nlt",
+        "tokens": [
+          "004",
+          "405"
+        ],
+        "plate_source": "Cleuziou & Tosi; Lipi 3865.1"
+      }
+    ]
+  },
+  "module2_onomastics_and_loans": {
+    "meluhha_pns_total": 26,
+    "meluhha_pns_by_tier": {
+      "STRICT_SUBSTRATE": 7,
+      "EXPANDED_ASSOC": 4,
+      "ASSIMILATED_SUMERIAN": 12,
+      "ASSIMILATED_AKKADIAN": 3
+    },
+    "meluhha_pns_catalogue": [
+      {
+        "id": "MPN-01",
+        "name": "Na-na-za",
+        "norm": "Nanaza",
+        "tier": "STRICT_SUBSTRATE",
+        "period": "Ur III (Šu-Suen 6)",
+        "site": "Irisagrig",
+        "tag": "lu2 me-luh-ha{ki}-me a-ru-a lugal sipad a-dara4-me",
+        "tablets": "Nisaba 15 371 (P453801); CUSAS 40 1354; CUSAS 40 1582",
+        "source": "LS2017 p. 83"
+      },
+      {
+        "id": "MPN-02",
+        "name": "Sa6-ma-ar",
+        "norm": "Samar",
+        "tier": "STRICT_SUBSTRATE",
+        "period": "Ur III (Šu-Suen 6)",
+        "site": "Irisagrig",
+        "tag": "lu2 me-luh-ha{ki}-me a-ru-a lugal sipad a-dara4-me",
+        "tablets": "Nisaba 15 371 (P453801); CUSAS 40 1354; CUSAS 40 1582",
+        "source": "LS2017 p. 83"
+      },
+      {
+        "id": "MPN-03",
+        "name": "[...]-ib-ra",
+        "norm": "Ibra",
+        "tier": "STRICT_SUBSTRATE",
+        "period": "Old Akkadian (Naram-Sin)",
+        "site": "Mesopotamia",
+        "tag": "lu2 me-luh-ha (rebel king of Meluhha; cf. Girsu P235705 ib2-ra / e2-duru5 me-luh-ha{ki}-ta)",
+        "tablets": "RIME 2.01.04.06; cf. P235705",
+        "source": "Parpola 1977; Potts 1994"
+      },
+      {
+        "id": "MPN-04",
+        "name": "Da-ti / Da-di3",
+        "norm": "Dati",
+        "tier": "STRICT_SUBSTRATE",
+        "period": "Old Akkadian",
+        "site": "Umma/Lagash?",
+        "tag": "lu2-tukul ma2 me-luh-ha-ka (officer of Meluhha ship)",
+        "tablets": "BIN 8 298:6-8 (P212842)",
+        "source": "LS2017 p. 83"
+      },
+      {
+        "id": "MPN-05",
+        "name": "I-nu-sa-du2",
+        "norm": "Inusadu",
+        "tier": "STRICT_SUBSTRATE",
+        "period": "Old Akkadian",
+        "site": "Umma/Lagash?",
+        "tag": "co-recipient directly following Da-ti on Meluhha-ship oil tablet",
+        "tablets": "BIN 8 298 (P212842)",
+        "source": "CDLI P212842"
+      },
+      {
+        "id": "MPN-06",
+        "name": "Me-luh-ha",
+        "norm": "Meluhha",
+        "tier": "STRICT_SUBSTRATE",
+        "period": "Old Akkadian / Ur III",
+        "site": "Girsu/Lagash",
+        "tag": "PN & ugula me-luh-ha (father of Ur-Lamma & Ur-Igalim; son of Ur-Nadua)",
+        "tablets": "ITT 1 1426; MVN 7 411; OBTR 242; CT 50 76",
+        "source": "Parpola 1977; LS2017 p. 81"
+      },
+      {
+        "id": "MPN-07",
+        "name": "Mu-ni",
+        "norm": "Muni",
+        "tier": "STRICT_SUBSTRATE",
+        "period": "Old Akkadian (Sargon)",
+        "site": "Adab",
+        "tag": "Mu-ni-ra an-na-sum gir3-gin-na ma2 me-luh-ha-še3 (recipient for Meluhha-ship expedition)",
+        "tablets": "TCBI 1 102:1-6 (P382354)",
+        "source": "LS2017 p. 82"
+      },
+      {
+        "id": "MPN-08",
+        "name": "Ba-a-al-la",
+        "norm": "Baalla",
+        "tier": "EXPANDED_ASSOC",
+        "period": "Ur III (Šulgi 40)",
+        "site": "Girsu/Gu'abba",
+        "tag": "co-actor on Ur-Lamma dumu me-luh-ha barley accounts",
+        "tablets": "OBTR 242 (P123177); PPAC 5 612",
+        "source": "Parpola 1977 Text 2"
+      },
+      {
+        "id": "MPN-09",
+        "name": "A-ra-ab-iri-na",
+        "norm": "Arabirina",
+        "tier": "EXPANDED_ASSOC",
+        "period": "Ur III",
+        "site": "Girsu/Gu'abba",
+        "tag": "a-ru-a Ur-dLamma dumu me-luh-ha",
+        "tablets": "PPAC 5 323 (P318542)",
+        "source": "LS2017 p. 81 n. 7"
+      },
+      {
+        "id": "MPN-10",
+        "name": "Za-an-ka-ka",
+        "norm": "Zankaka",
+        "tier": "EXPANDED_ASSOC",
+        "period": "Ur III",
+        "site": "Gu'abba",
+        "tag": "foreign woman donated a-ru-a by Lugal-melam nu-banda3 ma2-gal-gal Gu2-ab-ba{ki}-ta",
+        "tablets": "MVN 2 176 iv 16-19",
+        "source": "LS2017 p. 105 n. 6"
+      },
+      {
+        "id": "MPN-11",
+        "name": "Pu3-u2-du",
+        "norm": "Puudu",
+        "tier": "EXPANDED_ASSOC",
+        "period": "Ur III (Šu-Suen 8)",
+        "site": "Girsu/Gu'abba",
+        "tag": "head of Ur III foreign-trade fleet at Gu'abba",
+        "tablets": "ITT 2 776 (LS2017 App. 1 Text 8)",
+        "source": "LS2017 p. 58, 97, 105"
+      },
+      {
+        "id": "MPN-12",
+        "name": "Ur-dLamma",
+        "norm": "Urlamma",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Ur III",
+        "site": "Girsu/Gu'abba",
+        "tag": "dumu me-luh-ha (seal holder kiszib3 ur-dLamma dumu me-luh-ha)",
+        "tablets": "OBTR 242; BM 14594 (CT 3 17); UDT 64; ASJ 13 230 74; MVN 22 181; PPAC 5 323, 612",
+        "source": "Parpola 1977; Vermaak 2008; LS2017 p. 81"
+      },
+      {
+        "id": "MPN-13",
+        "name": "Ur-dIg-alim",
+        "norm": "Urigalim",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Ur III",
+        "site": "Girsu/Gu'abba",
+        "tag": "dumu me-luh-ha",
+        "tablets": "Orient 16 88 131 (P124739)",
+        "source": "Vermaak 2008 p. 465; LS2017 p. 81"
+      },
+      {
+        "id": "MPN-14",
+        "name": "Ma2-gur8-re",
+        "norm": "Magure",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Ur III (2045 BCE)",
+        "site": "Girsu/Tello",
+        "tag": "dumu me-luh-ha erin2 e2 dNanše (skipper in temple mill)",
+        "tablets": "TUT 154 vi 26 (P135727)",
+        "source": "Parpola 1977 Text 8"
+      },
+      {
+        "id": "MPN-15",
+        "name": "Lu2-mar-za",
+        "norm": "Lumarza",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Old Akkadian",
+        "site": "Ur",
+        "tag": "dumu me-luh-ha",
+        "tablets": "CUSAS 26 259 rev. 2'-3' (P467759)",
+        "source": "LS2017 p. 82 n. 12"
+      },
+      {
+        "id": "MPN-16",
+        "name": "Lu2-sun2-zi-da",
+        "norm": "Lusunzida",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Post-Sargonic",
+        "site": "Girsu/Lagash",
+        "tag": "lu2 me-luh-ha-ke4",
+        "tablets": "BM 86314 = CT 50 76 (P212982)",
+        "source": "Parpola 1977 App.; LS2017 p. 81-82"
+      },
+      {
+        "id": "MPN-17",
+        "name": "Nin-a-na",
+        "norm": "Ninana",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Ur III (2062 BCE)",
+        "site": "Girsu/Tello",
+        "tag": "e2-duru5 me-luh-ha-ta",
+        "tablets": "L 7157 / ITT 4 7157",
+        "source": "Parpola 1977 Text 1"
+      },
+      {
+        "id": "MPN-18",
+        "name": "Ur-dIštaran",
+        "norm": "Uristaran",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Ur III (2030 BCE)",
+        "site": "Girsu/Tello",
+        "tag": "granary of Meluhha & scribe under ugula me-luh-ha",
+        "tablets": "ITT 2 705; MVN 7 411; ITT 1 1426",
+        "source": "Parpola 1977 Texts 9, 11, 12"
+      },
+      {
+        "id": "MPN-19",
+        "name": "Ur-dNa-du3-a",
+        "norm": "Urnadua",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Ur III",
+        "site": "Girsu/Tello",
+        "tag": "father of Me-luh-ha",
+        "tablets": "ITT 1 1426:7-8 (P112283)",
+        "source": "Parpola 1977 Text 12; LS2017 p. 81"
+      },
+      {
+        "id": "MPN-20",
+        "name": "Šu-i3-li2-su",
+        "norm": "Suilisu",
+        "tier": "ASSIMILATED_AKKADIAN",
+        "period": "Old Akkadian",
+        "site": "Mesopotamia",
+        "tag": "eme-bal me-luh-ha{ki} (interpreter of Meluhha)",
+        "tablets": "Louvre AO 22310 / P525331",
+        "source": "LS2017 p. 83 n. 16"
+      },
+      {
+        "id": "MPN-21",
+        "name": "I3-li2-a-hi",
+        "norm": "Iliahi",
+        "tier": "ASSIMILATED_AKKADIAN",
+        "period": "Old Akkadian",
+        "site": "Mesopotamia",
+        "tag": "lu2 me-luh",
+        "tablets": "CUSAS 35 288 (P253274)",
+        "source": "CDLI P253274"
+      },
+      {
+        "id": "MPN-22",
+        "name": "A-li-a-hi",
+        "norm": "Aliahi",
+        "tier": "ASSIMILATED_AKKADIAN",
+        "period": "Ur III (Šu-Suen 6)",
+        "site": "Irisagrig",
+        "tag": "wife of Sa6-ma-ar, lu2 me-luh-ha{ki}-me",
+        "tablets": "Nisaba 15 371 (P453801)",
+        "source": "LS2017 p. 83-84"
+      },
+      {
+        "id": "MPN-23",
+        "name": "dUtu-sa6",
+        "norm": "Utusa",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Old Akkadian",
+        "site": "Adab",
+        "tag": "nu-banda3 ma2 me-luh-ha",
+        "tablets": "CUSAS 20 153 (P326408)",
+        "source": "LS2017 p. 83"
+      },
+      {
+        "id": "MPN-24",
+        "name": "dUtu-illat",
+        "norm": "Utuillat",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Ur III",
+        "site": "Umma",
+        "tag": "sukkal u4 me-luh-ha{ki}-še3 i3-gen-na (2 guz-za garments)",
+        "tablets": "CM 26 136 (P320486)",
+        "source": "CDLI P320486"
+      },
+      {
+        "id": "MPN-25",
+        "name": "Ur-gišgigir",
+        "norm": "Urgigir",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Ur III (Šulgi 34)",
+        "site": "Eduru-Meluhha",
+        "tag": "ka-guru7 (granary superintendent of Eduru-Meluhha)",
+        "tablets": "MVN 7 420 = ITT 4 8024 (P115266); Nisaba 18 41",
+        "source": "Vermaak 2008; LS2017 p. 80"
+      },
+      {
+        "id": "MPN-26",
+        "name": "Ur-dBa-ba6",
+        "norm": "Urbaba",
+        "tier": "ASSIMILATED_SUMERIAN",
+        "period": "Ur III (Šulgi 48)",
+        "site": "Girsu/Tello",
+        "tag": "dumu ba-zi / šabra issuing from i3-dub e2-duru5 me-luh-ha-ta",
+        "tablets": "Amherst 54; SANTAG 7 167; PPAC 5 830",
+        "source": "Parpola 1977 Text 5"
+      }
+    ],
+    "pn_vs_ur3_baseline_5000shuf": {
+      "ur3_baseline_n": 622,
+      "all_pn_baseline_n": 1176,
+      "strict7_vs_Tier1_89_exact_strict": {
+        "n_pns": 7,
+        "obs_hits": 1,
+        "obs_rate_pct": 14.3,
+        "null_mean": 0.145,
+        "null_sd": 0.375,
+        "baseline_rate_pct": 2.1,
+        "z": 2.279,
+        "p_perm_ge": 0.13797,
+        "matches": [
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:['233:*min', '220:*min']"
+            ]
+          }
+        ]
+      },
+      "strict7_vs_Tier1_89_exact_folded": {
+        "n_pns": 7,
+        "obs_hits": 2,
+        "obs_rate_pct": 28.6,
+        "null_mean": 1.569,
+        "null_sd": 1.021,
+        "baseline_rate_pct": 22.4,
+        "z": 0.422,
+        "p_perm_ge": 0.5017,
+        "matches": [
+          {
+            "name": "[...]-ib-ra",
+            "skel": "pr",
+            "n_keys": 1,
+            "examples": [
+              "pr:['595:*vari', '845:*vari']"
+            ]
+          },
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:['233:*min', '220:*min']"
+            ]
+          }
+        ]
+      },
+      "strict7_vs_key8_266_exact_strict": {
+        "n_pns": 7,
+        "obs_hits": 1,
+        "obs_rate_pct": 14.3,
+        "null_mean": 0.15,
+        "null_sd": 0.38,
+        "baseline_rate_pct": 2.1,
+        "z": 2.236,
+        "p_perm_ge": 0.14197,
+        "matches": [
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:['241:*min', '234:*min']"
+            ]
+          }
+        ]
+      },
+      "strict7_vs_key8_266_exact_folded": {
+        "n_pns": 7,
+        "obs_hits": 2,
+        "obs_rate_pct": 28.6,
+        "null_mean": 1.7,
+        "null_sd": 1.047,
+        "baseline_rate_pct": 24.3,
+        "z": 0.287,
+        "p_perm_ge": 0.55489,
+        "matches": [
+          {
+            "name": "[...]-ib-ra",
+            "skel": "pr",
+            "n_keys": 1,
+            "examples": [
+              "pr:['475:*parai', '471:*parai']"
+            ]
+          },
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:['241:*min', '234:*min']"
+            ]
+          }
+        ]
+      },
+      "exp11_vs_Tier1_89_exact_folded": {
+        "n_pns": 11,
+        "obs_hits": 4,
+        "obs_rate_pct": 36.4,
+        "null_mean": 2.361,
+        "null_sd": 1.228,
+        "baseline_rate_pct": 21.5,
+        "z": 1.335,
+        "p_perm_ge": 0.17297,
+        "matches": [
+          {
+            "name": "[...]-ib-ra",
+            "skel": "pr",
+            "n_keys": 1,
+            "examples": [
+              "pr:['595:*vari', '845:*vari']"
+            ]
+          },
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:['233:*min', '220:*min']"
+            ]
+          },
+          {
+            "name": "Ba-a-al-la",
+            "skel": "pl",
+            "n_keys": 1,
+            "examples": [
+              "pl:['892:*vil', '790:*valai']"
+            ]
+          },
+          {
+            "name": "Pu3-u2-du",
+            "skel": "pt",
+            "n_keys": 1,
+            "examples": [
+              "pt:['233:*veti', '320:*pati']"
+            ]
+          }
+        ]
+      },
+      "exp11_vs_key8_266_exact_folded": {
+        "n_pns": 11,
+        "obs_hits": 4,
+        "obs_rate_pct": 36.4,
+        "null_mean": 2.452,
+        "null_sd": 1.284,
+        "baseline_rate_pct": 22.3,
+        "z": 1.205,
+        "p_perm_ge": 0.20176,
+        "matches": [
+          {
+            "name": "[...]-ib-ra",
+            "skel": "pr",
+            "n_keys": 1,
+            "examples": [
+              "pr:['475:*parai', '471:*parai']"
+            ]
+          },
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:['241:*min', '234:*min']"
+            ]
+          },
+          {
+            "name": "Ba-a-al-la",
+            "skel": "pl",
+            "n_keys": 1,
+            "examples": [
+              "pl:['892:*vil', '790:*valai']"
+            ]
+          },
+          {
+            "name": "Pu3-u2-du",
+            "skel": "pt",
+            "n_keys": 1,
+            "examples": [
+              "pt:['323:*pati', '233:*veti']"
+            ]
+          }
+        ]
+      },
+      "strict7_vs_DEDR_exact_strict": {
+        "n_pns": 7,
+        "obs_hits": 1,
+        "obs_rate_pct": 14.3,
+        "null_mean": 1.104,
+        "null_sd": 0.947,
+        "baseline_rate_pct": 15.8,
+        "z": -0.109,
+        "p_perm_ge": 0.70466,
+        "matches": [
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:[('ūmaṉ', 'owl'), ('maṇa', '(-pp-, -nt-) to be united, mingled, come together, happen, be fixed, attached, shine, wed, copulate with, live in company with, embrace; maṇappu copulation, essence, possession of extensive properties; maṇam union as of lovers, marriage, respectability, dignity, prosperity, affluence; maṇantavaṉ, maṇavāḷaṉ, maṇavāḷi bridegroom, husband')]"
+            ]
+          }
+        ]
+      },
+      "strict7_vs_DEDR_exact_folded": {
+        "n_pns": 7,
+        "obs_hits": 4,
+        "obs_rate_pct": 57.1,
+        "null_mean": 4.437,
+        "null_sd": 1.043,
+        "baseline_rate_pct": 63.4,
+        "z": -0.419,
+        "p_perm_ge": 0.82424,
+        "matches": [
+          {
+            "name": "Na-na-za",
+            "skel": "ns",
+            "n_keys": 1,
+            "examples": [
+              "ns:[('aṉsu', 'selvage, edge of a cloth ( to')]"
+            ]
+          },
+          {
+            "name": "[...]-ib-ra",
+            "skel": "pr",
+            "n_keys": 1,
+            "examples": [
+              "pr:[('avir̤', '(-v-, -nt-) to become loose, untied; (-pp-, -tt-) to loosen, untie, unpack'), ('avarai', 'field-bean, dolichus lablab')]"
+            ]
+          },
+          {
+            "name": "Me-luh-ha",
+            "skel": "mlk",
+            "n_keys": 1,
+            "examples": [
+              "mlk:[('malukku', 'slip-knot'), ('maḷikai', 'grocery shop')]"
+            ]
+          },
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:[('ūmaṉ', 'owl'), ('maṇa', '(-pp-, -nt-) to be united, mingled, come together, happen, be fixed, attached, shine, wed, copulate with, live in company with, embrace; maṇappu copulation, essence, possession of extensive properties; maṇam union as of lovers, marriage, respectability, dignity, prosperity, affluence; maṇantavaṉ, maṇavāḷaṉ, maṇavāḷi bridegroom, husband')]"
+            ]
+          }
+        ]
+      },
+      "exp11_vs_DEDR_exact_folded": {
+        "n_pns": 11,
+        "obs_hits": 6,
+        "obs_rate_pct": 54.5,
+        "null_mean": 6.536,
+        "null_sd": 1.273,
+        "baseline_rate_pct": 59.4,
+        "z": -0.421,
+        "p_perm_ge": 0.80264,
+        "matches": [
+          {
+            "name": "Na-na-za",
+            "skel": "ns",
+            "n_keys": 1,
+            "examples": [
+              "ns:[('aṉsu', 'selvage, edge of a cloth ( to')]"
+            ]
+          },
+          {
+            "name": "[...]-ib-ra",
+            "skel": "pr",
+            "n_keys": 1,
+            "examples": [
+              "pr:[('avir̤', '(-v-, -nt-) to become loose, untied; (-pp-, -tt-) to loosen, untie, unpack'), ('avarai', 'field-bean, dolichus lablab')]"
+            ]
+          },
+          {
+            "name": "Me-luh-ha",
+            "skel": "mlk",
+            "n_keys": 1,
+            "examples": [
+              "mlk:[('malukku', 'slip-knot'), ('maḷikai', 'grocery shop')]"
+            ]
+          },
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:[('ūmaṉ', 'owl'), ('maṇa', '(-pp-, -nt-) to be united, mingled, come together, happen, be fixed, attached, shine, wed, copulate with, live in company with, embrace; maṇappu copulation, essence, possession of extensive properties; maṇam union as of lovers, marriage, respectability, dignity, prosperity, affluence; maṇantavaṉ, maṇavāḷaṉ, maṇavāḷi bridegroom, husband')]"
+            ]
+          },
+          {
+            "name": "Ba-a-al-la",
+            "skel": "pl",
+            "n_keys": 1,
+            "examples": [
+              "pl:[('ivuḷi', 'horse'), ('uppili', 'name of several plants')]"
+            ]
+          },
+          {
+            "name": "Pu3-u2-du",
+            "skel": "pt",
+            "n_keys": 1,
+            "examples": [
+              "pt:[('uvaṭṭu', '(uvaṭṭi-) to loathe, recoil from, satiate, surfeit; n'), ('oppaṭi', 'harvest')]"
+            ]
+          }
+        ]
+      },
+      "strict7_vs_IndoAryan_exact_folded": {
+        "n_pns": 7,
+        "obs_hits": 6,
+        "obs_rate_pct": 85.7,
+        "null_mean": 6.067,
+        "null_sd": 0.82,
+        "baseline_rate_pct": 86.7,
+        "z": -0.081,
+        "p_perm_ge": 0.77724,
+        "matches": [
+          {
+            "name": "Na-na-za",
+            "skel": "ns",
+            "n_keys": 1,
+            "examples": [
+              "ns:[('nasa', 'broadnosed'), ('nāsā', 'nose')]"
+            ]
+          },
+          {
+            "name": "Sa6-ma-ar",
+            "skel": "smr",
+            "n_keys": 1,
+            "examples": [
+              "smr:[('samar', 'to start')]"
+            ]
+          },
+          {
+            "name": "[...]-ib-ra",
+            "skel": "pr",
+            "n_keys": 1,
+            "examples": [
+              "pr:[('Apara', 'posterior'), ('apavara', 'cover')]"
+            ]
+          },
+          {
+            "name": "I-nu-sa-du2",
+            "skel": "nst",
+            "n_keys": 1,
+            "examples": [
+              "nst:[('anista', 'unwished, bad'), ('anisti', 'dislike')]"
+            ]
+          },
+          {
+            "name": "Me-luh-ha",
+            "skel": "mlk",
+            "n_keys": 1,
+            "examples": [
+              "mlk:[('amalaka', 'the small tree phyllanthus emblica or myrobalan'), ('amlikā', 'tamarind tree and fruit')]"
+            ]
+          },
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:[('amanna', 'undressed rice'), ('māna', 'trembling')]"
+            ]
+          }
+        ]
+      },
+      "strict7_vs_Elamite_exact_folded": {
+        "n_pns": 7,
+        "obs_hits": 5,
+        "obs_rate_pct": 71.4,
+        "null_mean": 5.503,
+        "null_sd": 0.938,
+        "baseline_rate_pct": 78.6,
+        "z": -0.537,
+        "p_perm_ge": 0.86083,
+        "matches": [
+          {
+            "name": "Na-na-za",
+            "skel": "ns",
+            "n_keys": 1,
+            "examples": [
+              "ns:[('an-si', 'anführer(?) inc')]"
+            ]
+          },
+          {
+            "name": "[...]-ib-ra",
+            "skel": "pr",
+            "n_keys": 1,
+            "examples": [
+              "pr:[('ab-a-ra', 'wenn = ache ab-ba-ra, dann der fette, feiste'), ('ab-ba-ra', 'schwer, feist')]"
+            ]
+          },
+          {
+            "name": "I-nu-sa-du2",
+            "skel": "nst",
+            "n_keys": 1,
+            "examples": [
+              "nst:[('a-an-si-ti-e', 'sein gold; die richtige deutung von lanst (ache: la-äs-da geschrieben) als gold wird m')]"
+            ]
+          },
+          {
+            "name": "Me-luh-ha",
+            "skel": "mlk",
+            "n_keys": 1,
+            "examples": [
+              "mlk:[('ma-lak', 'ausgearbeitet^!); vielleicht zu v'), ('me-el-qa-h', 'ich beschädigte')]"
+            ]
+          },
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:[('am-ni', \"ge&i'rgef?), der ausdruck findet sich in der ortsbezeichnung h\"), ('a-mi-na', 'als streu(l); koch (rel')]"
+            ]
+          }
+        ]
+      },
+      "strict7_vs_Munda_exact_folded": {
+        "n_pns": 7,
+        "obs_hits": 6,
+        "obs_rate_pct": 85.7,
+        "null_mean": 5.65,
+        "null_sd": 0.922,
+        "baseline_rate_pct": 80.7,
+        "z": 0.38,
+        "p_perm_ge": 0.58588,
+        "matches": [
+          {
+            "name": "Na-na-za",
+            "skel": "ns",
+            "n_keys": 1,
+            "examples": [
+              "ns:[('anàsi', 'prayer, petition, the act of asking'), ('ansai', 'to be satiated, to get tired (h')]"
+            ]
+          },
+          {
+            "name": "Sa6-ma-ar",
+            "skel": "smr",
+            "n_keys": 1,
+            "examples": [
+              "smr:[('samaro', 'to manage , to conduct ably'), ('somar', 'monday (h')]"
+            ]
+          },
+          {
+            "name": "[...]-ib-ra",
+            "skel": "pr",
+            "n_keys": 1,
+            "examples": [
+              "pr:[('abar', 'weak (h'), ('apir', 'to fly')]"
+            ]
+          },
+          {
+            "name": "I-nu-sa-du2",
+            "skel": "nst",
+            "n_keys": 1,
+            "examples": [
+              "nst:[('anasadi', 'satiety'), ('nast', 'to destroy')]"
+            ]
+          },
+          {
+            "name": "Me-luh-ha",
+            "skel": "mlk",
+            "n_keys": 1,
+            "examples": [
+              "mlk:[('malik', 'owner , master , wealthy (h'), ('malkao', 'to amuse , to make a show, syn')]"
+            ]
+          },
+          {
+            "name": "Mu-ni",
+            "skel": "mn",
+            "n_keys": 1,
+            "examples": [
+              "mn:[('amin', 'a surveyor'), ('imàn', 'truth , honesty (h')]"
+            ]
+          }
+        ]
+      }
+    },
+    "trade_vocab_25_5000shuf": {
+      "Dravidian_DEDR": {
+        "lexicon": "Dravidian_DEDR",
+        "items": [
+          {
+            "id": "TV-01",
+            "term": "meluhha",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Meluhha[1]GN (ic=70)",
+            "exact_skels": [
+              "mlk"
+            ],
+            "n_sem_entries": 60,
+            "hit_exact": true,
+            "exact_matches": [
+              "miḷaku (black pepper, piper nigrum)"
+            ]
+          },
+          {
+            "id": "TV-02",
+            "term": "haya (peacock)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "haya[peacock]N (ic=10)",
+            "exact_skels": [
+              "kc",
+              "ky"
+            ],
+            "n_sem_entries": 7,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-03",
+            "term": "tukki (peacock)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Heb. tukkī / Gk. taōs (cf. haya)",
+            "exact_skels": [
+              "tk"
+            ],
+            "n_sem_entries": 7,
+            "hit_exact": true,
+            "exact_matches": [
+              "tōkai (tail, tail of peacock, front end of cloth, plaited)"
+            ]
+          },
+          {
+            "id": "TV-04",
+            "term": "darmeluhha (junglefowl)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "darmeluhha[bird]N (ePSD2)",
+            "exact_skels": [
+              "tr"
+            ],
+            "n_sem_entries": 11,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-05",
+            "term": "esi / isi (ebony)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "esi[tree]N (ic=58, ebony)",
+            "exact_skels": [
+              "s"
+            ],
+            "n_sem_entries": 2,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-06",
+            "term": "magilum (Meluhha boat)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "magilum[boat]N (ic=20); Magilum[1]DN (ic=5)",
+            "exact_skels": [
+              "mkl",
+              "mklm"
+            ],
+            "n_sem_entries": 18,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-07",
+            "term": "ellu / umu (sesame oil)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. ellu; ePSD2 umu[sesame oil]N (ic=1)",
+            "exact_skels": [
+              "l"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-08",
+            "term": "piru / pilu (elephant/ivory)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. pīru / pīlu (Sum. amsi ic=102)",
+            "exact_skels": [
+              "pl",
+              "pr"
+            ],
+            "n_sem_entries": 20,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-09",
+            "term": "ugubi / uqupu (monkey)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "ePSD2 ugu-bi (n=10); Akk. uqūpu",
+            "exact_skels": [
+              "kp"
+            ],
+            "n_sem_entries": 11,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-10",
+            "term": "karpasu (cotton)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. karpāsu (Indus Gossypium)",
+            "exact_skels": [
+              "krps"
+            ],
+            "n_sem_entries": 13,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-11",
+            "term": "abzaza (water buffalo)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Sum. ab2-za-za / Akk. apsasû (LS2017 p. 88)",
+            "exact_skels": [
+              "ps"
+            ],
+            "n_sem_entries": 6,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-12",
+            "term": "girin (Meluhha carnelian)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "girin[carnelian]N (ic=14)",
+            "exact_skels": [
+              "krn"
+            ],
+            "n_sem_entries": 7,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-13",
+            "term": "duharum (carnelian var.)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "duharum[~carnelian]N (ic=2, NEW ePSD2!)",
+            "exact_skels": [
+              "tkr",
+              "tkrm"
+            ],
+            "n_sem_entries": 33,
+            "hit_exact": true,
+            "exact_matches": [
+              "tukir (red coral, coral seaweed; tuvar coral, red colour,)"
+            ]
+          },
+          {
+            "id": "TV-14",
+            "term": "gug (carnelian)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "gug[carnelian]N (ic=389)",
+            "exact_skels": [
+              "k"
+            ],
+            "n_sem_entries": 6,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-15",
+            "term": "mes / musukkannu (sissoo)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "mes me-luh-ha (UET 3 818, 1241)",
+            "exact_skels": [
+              "ms",
+              "mskn"
+            ],
+            "n_sem_entries": 2,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-16",
+            "term": "kusabku (mangrove)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "giš-ab-ba me-luh-ha / Akk. kušabku",
+            "exact_skels": [
+              "ksp",
+              "kspk"
+            ],
+            "n_sem_entries": 7,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-17",
+            "term": "uruda (copper)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "uruda me-luh-ha (UET 3 368)",
+            "exact_skels": [
+              "rt"
+            ],
+            "n_sem_entries": 9,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-18",
+            "term": "halub (hardwood)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "giš-ha-lu-ub2 (Gudea Cyl A xv)",
+            "exact_skels": [
+              "klp"
+            ],
+            "n_sem_entries": 5,
+            "hit_exact": true,
+            "exact_matches": [
+              "kiḷuvai (indian balm of gilead, balsamodendron berryi ; hil)"
+            ]
+          },
+          {
+            "id": "TV-19",
+            "term": "dilmun (heavy/weight std)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "dilmun[important/heavy]V/i (ic=15); na4 Dilmun",
+            "exact_skels": [
+              "tlmn"
+            ],
+            "n_sem_entries": 16,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-20",
+            "term": "šumdilmun (Dilmun onion)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "šumdilmun (ePSD2 index-sux count=7)",
+            "exact_skels": [
+              "sm",
+              "smtlmn"
+            ],
+            "n_sem_entries": 1,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-01",
+            "term": "kusig (gold)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "kugsig[gold]N",
+            "exact_skels": [
+              "ksk"
+            ],
+            "n_sem_entries": 21,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-02",
+            "term": "zagin (lapis)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "zagin[lapis]N",
+            "exact_skels": [
+              "skn"
+            ],
+            "n_sem_entries": 2,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-03",
+            "term": "magur (barge)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "magur[barge]N",
+            "exact_skels": [
+              "mkr"
+            ],
+            "n_sem_entries": 13,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-04",
+            "term": "usbar (weaver)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "ušbar[weaver]N",
+            "exact_skels": [
+              "spr"
+            ],
+            "n_sem_entries": 10,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-05",
+            "term": "siki (wool)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "siki[wool]N",
+            "exact_skels": [
+              "sk"
+            ],
+            "n_sem_entries": 3,
+            "hit_exact": false,
+            "exact_matches": []
+          }
+        ],
+        "strata": {
+          "MELUHHA_CORE_11": {
+            "K": 11,
+            "obs_exact_hits": 2,
+            "null_mean": 1.273,
+            "null_sd": 0.816,
+            "z": 0.891,
+            "p_perm_ge": 0.36393,
+            "matched_terms": [
+              "meluhha",
+              "tukki (peacock)"
+            ]
+          },
+          "MELUHHA_ALL_20": {
+            "K": 20,
+            "obs_exact_hits": 4,
+            "null_mean": 1.508,
+            "null_sd": 1.001,
+            "z": 2.489,
+            "p_perm_ge": 0.02899,
+            "matched_terms": [
+              "meluhha",
+              "tukki (peacock)",
+              "duharum (carnelian var.)",
+              "halub (hardwood)"
+            ]
+          },
+          "NATIVE_SUMERIAN_CONTROL_5": {
+            "K": 5,
+            "obs_exact_hits": 0,
+            "null_mean": 0.0,
+            "null_sd": 0.0,
+            "z": 0.0,
+            "p_perm_ge": 1.0,
+            "matched_terms": []
+          }
+        }
+      },
+      "IndoAryan_Turner": {
+        "lexicon": "IndoAryan_Turner",
+        "items": [
+          {
+            "id": "TV-01",
+            "term": "meluhha",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Meluhha[1]GN (ic=70)",
+            "exact_skels": [
+              "mlk"
+            ],
+            "n_sem_entries": 42,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-02",
+            "term": "haya (peacock)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "haya[peacock]N (ic=10)",
+            "exact_skels": [
+              "kc",
+              "ky"
+            ],
+            "n_sem_entries": 1,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-03",
+            "term": "tukki (peacock)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Heb. tukkī / Gk. taōs (cf. haya)",
+            "exact_skels": [
+              "tk"
+            ],
+            "n_sem_entries": 1,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-04",
+            "term": "darmeluhha (junglefowl)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "darmeluhha[bird]N (ePSD2)",
+            "exact_skels": [
+              "tr"
+            ],
+            "n_sem_entries": 6,
+            "hit_exact": true,
+            "exact_matches": [
+              "tittirā (partridge)",
+              "taittira (coming from a partridge)"
+            ]
+          },
+          {
+            "id": "TV-05",
+            "term": "esi / isi (ebony)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "esi[tree]N (ic=58, ebony)",
+            "exact_skels": [
+              "s"
+            ],
+            "n_sem_entries": 4,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-06",
+            "term": "magilum (Meluhha boat)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "magilum[boat]N (ic=20); Magilum[1]DN (ic=5)",
+            "exact_skels": [
+              "mkl",
+              "mklm"
+            ],
+            "n_sem_entries": 14,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-07",
+            "term": "ellu / umu (sesame oil)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. ellu; ePSD2 umu[sesame oil]N (ic=1)",
+            "exact_skels": [
+              "l"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-08",
+            "term": "piru / pilu (elephant/ivory)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. pīru / pīlu (Sum. amsi ic=102)",
+            "exact_skels": [
+              "pl",
+              "pr"
+            ],
+            "n_sem_entries": 18,
+            "hit_exact": true,
+            "exact_matches": [
+              "vāru (war-horse, war-elephant (see varana-)"
+            ]
+          },
+          {
+            "id": "TV-09",
+            "term": "ugubi / uqupu (monkey)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "ePSD2 ugu-bi (n=10); Akk. uqūpu",
+            "exact_skels": [
+              "kp"
+            ],
+            "n_sem_entries": 4,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-10",
+            "term": "karpasu (cotton)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. karpāsu (Indus Gossypium)",
+            "exact_skels": [
+              "krps"
+            ],
+            "n_sem_entries": 14,
+            "hit_exact": true,
+            "exact_matches": [
+              "kārpāsā (made of cotton)"
+            ]
+          },
+          {
+            "id": "TV-11",
+            "term": "abzaza (water buffalo)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Sum. ab2-za-za / Akk. apsasû (LS2017 p. 88)",
+            "exact_skels": [
+              "ps"
+            ],
+            "n_sem_entries": 14,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-12",
+            "term": "girin (Meluhha carnelian)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "girin[carnelian]N (ic=14)",
+            "exact_skels": [
+              "krn"
+            ],
+            "n_sem_entries": 7,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-13",
+            "term": "duharum (carnelian var.)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "duharum[~carnelian]N (ic=2, NEW ePSD2!)",
+            "exact_skels": [
+              "tkr",
+              "tkrm"
+            ],
+            "n_sem_entries": 38,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-14",
+            "term": "gug (carnelian)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "gug[carnelian]N (ic=389)",
+            "exact_skels": [
+              "k"
+            ],
+            "n_sem_entries": 5,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-15",
+            "term": "mes / musukkannu (sissoo)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "mes me-luh-ha (UET 3 818, 1241)",
+            "exact_skels": [
+              "ms",
+              "mskn"
+            ],
+            "n_sem_entries": 2,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-16",
+            "term": "kusabku (mangrove)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "giš-ab-ba me-luh-ha / Akk. kušabku",
+            "exact_skels": [
+              "ksp",
+              "kspk"
+            ],
+            "n_sem_entries": 11,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-17",
+            "term": "uruda (copper)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "uruda me-luh-ha (UET 3 368)",
+            "exact_skels": [
+              "rt"
+            ],
+            "n_sem_entries": 9,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-18",
+            "term": "halub (hardwood)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "giš-ha-lu-ub2 (Gudea Cyl A xv)",
+            "exact_skels": [
+              "klp"
+            ],
+            "n_sem_entries": 14,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-19",
+            "term": "dilmun (heavy/weight std)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "dilmun[important/heavy]V/i (ic=15); na4 Dilmun",
+            "exact_skels": [
+              "tlmn"
+            ],
+            "n_sem_entries": 8,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-20",
+            "term": "šumdilmun (Dilmun onion)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "šumdilmun (ePSD2 index-sux count=7)",
+            "exact_skels": [
+              "sm",
+              "smtlmn"
+            ],
+            "n_sem_entries": 1,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-01",
+            "term": "kusig (gold)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "kugsig[gold]N",
+            "exact_skels": [
+              "ksk"
+            ],
+            "n_sem_entries": 10,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-02",
+            "term": "zagin (lapis)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "zagin[lapis]N",
+            "exact_skels": [
+              "skn"
+            ],
+            "n_sem_entries": 7,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-03",
+            "term": "magur (barge)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "magur[barge]N",
+            "exact_skels": [
+              "mkr"
+            ],
+            "n_sem_entries": 10,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-04",
+            "term": "usbar (weaver)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "ušbar[weaver]N",
+            "exact_skels": [
+              "spr"
+            ],
+            "n_sem_entries": 6,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-05",
+            "term": "siki (wool)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "siki[wool]N",
+            "exact_skels": [
+              "sk"
+            ],
+            "n_sem_entries": 3,
+            "hit_exact": false,
+            "exact_matches": []
+          }
+        ],
+        "strata": {
+          "MELUHHA_CORE_11": {
+            "K": 11,
+            "obs_exact_hits": 3,
+            "null_mean": 0.358,
+            "null_sd": 0.564,
+            "z": 4.68,
+            "p_perm_ge": 0.0026,
+            "matched_terms": [
+              "darmeluhha (junglefowl)",
+              "piru / pilu (elephant/ivory)",
+              "karpasu (cotton)"
+            ]
+          },
+          "MELUHHA_ALL_20": {
+            "K": 20,
+            "obs_exact_hits": 3,
+            "null_mean": 0.371,
+            "null_sd": 0.587,
+            "z": 4.475,
+            "p_perm_ge": 0.0042,
+            "matched_terms": [
+              "darmeluhha (junglefowl)",
+              "piru / pilu (elephant/ivory)",
+              "karpasu (cotton)"
+            ]
+          },
+          "NATIVE_SUMERIAN_CONTROL_5": {
+            "K": 5,
+            "obs_exact_hits": 0,
+            "null_mean": 0.0,
+            "null_sd": 0.0,
+            "z": 0.0,
+            "p_perm_ge": 1.0,
+            "matched_terms": []
+          }
+        }
+      },
+      "Elamite_HinzKoch": {
+        "lexicon": "Elamite_HinzKoch",
+        "items": [
+          {
+            "id": "TV-01",
+            "term": "meluhha",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Meluhha[1]GN (ic=70)",
+            "exact_skels": [
+              "mlk"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-02",
+            "term": "haya (peacock)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "haya[peacock]N (ic=10)",
+            "exact_skels": [
+              "kc",
+              "ky"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-03",
+            "term": "tukki (peacock)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Heb. tukkī / Gk. taōs (cf. haya)",
+            "exact_skels": [
+              "tk"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-04",
+            "term": "darmeluhha (junglefowl)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "darmeluhha[bird]N (ePSD2)",
+            "exact_skels": [
+              "tr"
+            ],
+            "n_sem_entries": 1,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-05",
+            "term": "esi / isi (ebony)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "esi[tree]N (ic=58, ebony)",
+            "exact_skels": [
+              "s"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-06",
+            "term": "magilum (Meluhha boat)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "magilum[boat]N (ic=20); Magilum[1]DN (ic=5)",
+            "exact_skels": [
+              "mkl",
+              "mklm"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-07",
+            "term": "ellu / umu (sesame oil)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. ellu; ePSD2 umu[sesame oil]N (ic=1)",
+            "exact_skels": [
+              "l"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-08",
+            "term": "piru / pilu (elephant/ivory)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. pīru / pīlu (Sum. amsi ic=102)",
+            "exact_skels": [
+              "pl",
+              "pr"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-09",
+            "term": "ugubi / uqupu (monkey)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "ePSD2 ugu-bi (n=10); Akk. uqūpu",
+            "exact_skels": [
+              "kp"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-10",
+            "term": "karpasu (cotton)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. karpāsu (Indus Gossypium)",
+            "exact_skels": [
+              "krps"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-11",
+            "term": "abzaza (water buffalo)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Sum. ab2-za-za / Akk. apsasû (LS2017 p. 88)",
+            "exact_skels": [
+              "ps"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-12",
+            "term": "girin (Meluhha carnelian)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "girin[carnelian]N (ic=14)",
+            "exact_skels": [
+              "krn"
+            ],
+            "n_sem_entries": 32,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-13",
+            "term": "duharum (carnelian var.)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "duharum[~carnelian]N (ic=2, NEW ePSD2!)",
+            "exact_skels": [
+              "tkr",
+              "tkrm"
+            ],
+            "n_sem_entries": 12,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-14",
+            "term": "gug (carnelian)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "gug[carnelian]N (ic=389)",
+            "exact_skels": [
+              "k"
+            ],
+            "n_sem_entries": 32,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-15",
+            "term": "mes / musukkannu (sissoo)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "mes me-luh-ha (UET 3 818, 1241)",
+            "exact_skels": [
+              "ms",
+              "mskn"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-16",
+            "term": "kusabku (mangrove)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "giš-ab-ba me-luh-ha / Akk. kušabku",
+            "exact_skels": [
+              "ksp",
+              "kspk"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-17",
+            "term": "uruda (copper)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "uruda me-luh-ha (UET 3 368)",
+            "exact_skels": [
+              "rt"
+            ],
+            "n_sem_entries": 10,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-18",
+            "term": "halub (hardwood)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "giš-ha-lu-ub2 (Gudea Cyl A xv)",
+            "exact_skels": [
+              "klp"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-19",
+            "term": "dilmun (heavy/weight std)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "dilmun[important/heavy]V/i (ic=15); na4 Dilmun",
+            "exact_skels": [
+              "tlmn"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-20",
+            "term": "šumdilmun (Dilmun onion)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "šumdilmun (ePSD2 index-sux count=7)",
+            "exact_skels": [
+              "sm",
+              "smtlmn"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-01",
+            "term": "kusig (gold)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "kugsig[gold]N",
+            "exact_skels": [
+              "ksk"
+            ],
+            "n_sem_entries": 10,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-02",
+            "term": "zagin (lapis)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "zagin[lapis]N",
+            "exact_skels": [
+              "skn"
+            ],
+            "n_sem_entries": 1,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-03",
+            "term": "magur (barge)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "magur[barge]N",
+            "exact_skels": [
+              "mkr"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-04",
+            "term": "usbar (weaver)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "ušbar[weaver]N",
+            "exact_skels": [
+              "spr"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-05",
+            "term": "siki (wool)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "siki[wool]N",
+            "exact_skels": [
+              "sk"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          }
+        ],
+        "strata": {
+          "MELUHHA_CORE_11": {
+            "K": 11,
+            "obs_exact_hits": 0,
+            "null_mean": 0.0,
+            "null_sd": 0.0,
+            "z": 0.0,
+            "p_perm_ge": 1.0,
+            "matched_terms": []
+          },
+          "MELUHHA_ALL_20": {
+            "K": 20,
+            "obs_exact_hits": 0,
+            "null_mean": 0.341,
+            "null_sd": 0.532,
+            "z": -0.64,
+            "p_perm_ge": 1.0,
+            "matched_terms": []
+          },
+          "NATIVE_SUMERIAN_CONTROL_5": {
+            "K": 5,
+            "obs_exact_hits": 0,
+            "null_mean": 0.0,
+            "null_sd": 0.0,
+            "z": 0.0,
+            "p_perm_ge": 1.0,
+            "matched_terms": []
+          }
+        }
+      },
+      "Munda_Mundari": {
+        "lexicon": "Munda_Mundari",
+        "items": [
+          {
+            "id": "TV-01",
+            "term": "meluhha",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Meluhha[1]GN (ic=70)",
+            "exact_skels": [
+              "mlk"
+            ],
+            "n_sem_entries": 26,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-02",
+            "term": "haya (peacock)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "haya[peacock]N (ic=10)",
+            "exact_skels": [
+              "kc",
+              "ky"
+            ],
+            "n_sem_entries": 2,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-03",
+            "term": "tukki (peacock)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Heb. tukkī / Gk. taōs (cf. haya)",
+            "exact_skels": [
+              "tk"
+            ],
+            "n_sem_entries": 3,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-04",
+            "term": "darmeluhha (junglefowl)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "darmeluhha[bird]N (ePSD2)",
+            "exact_skels": [
+              "tr"
+            ],
+            "n_sem_entries": 18,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-05",
+            "term": "esi / isi (ebony)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "esi[tree]N (ic=58, ebony)",
+            "exact_skels": [
+              "s"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-06",
+            "term": "magilum (Meluhha boat)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "magilum[boat]N (ic=20); Magilum[1]DN (ic=5)",
+            "exact_skels": [
+              "mkl",
+              "mklm"
+            ],
+            "n_sem_entries": 6,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-07",
+            "term": "ellu / umu (sesame oil)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. ellu; ePSD2 umu[sesame oil]N (ic=1)",
+            "exact_skels": [
+              "l"
+            ],
+            "n_sem_entries": 1,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-08",
+            "term": "piru / pilu (elephant/ivory)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. pīru / pīlu (Sum. amsi ic=102)",
+            "exact_skels": [
+              "pl",
+              "pr"
+            ],
+            "n_sem_entries": 1,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-09",
+            "term": "ugubi / uqupu (monkey)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "ePSD2 ugu-bi (n=10); Akk. uqūpu",
+            "exact_skels": [
+              "kp"
+            ],
+            "n_sem_entries": 3,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-10",
+            "term": "karpasu (cotton)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Akk. karpāsu (Indus Gossypium)",
+            "exact_skels": [
+              "krps"
+            ],
+            "n_sem_entries": 12,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-11",
+            "term": "abzaza (water buffalo)",
+            "stratum": "MELUHHA_CORE",
+            "epsd2": "Sum. ab2-za-za / Akk. apsasû (LS2017 p. 88)",
+            "exact_skels": [
+              "ps"
+            ],
+            "n_sem_entries": 8,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-12",
+            "term": "girin (Meluhha carnelian)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "girin[carnelian]N (ic=14)",
+            "exact_skels": [
+              "krn"
+            ],
+            "n_sem_entries": 6,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-13",
+            "term": "duharum (carnelian var.)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "duharum[~carnelian]N (ic=2, NEW ePSD2!)",
+            "exact_skels": [
+              "tkr",
+              "tkrm"
+            ],
+            "n_sem_entries": 16,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-14",
+            "term": "gug (carnelian)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "gug[carnelian]N (ic=389)",
+            "exact_skels": [
+              "k"
+            ],
+            "n_sem_entries": 1,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-15",
+            "term": "mes / musukkannu (sissoo)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "mes me-luh-ha (UET 3 818, 1241)",
+            "exact_skels": [
+              "ms",
+              "mskn"
+            ],
+            "n_sem_entries": 0,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-16",
+            "term": "kusabku (mangrove)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "giš-ab-ba me-luh-ha / Akk. kušabku",
+            "exact_skels": [
+              "ksp",
+              "kspk"
+            ],
+            "n_sem_entries": 5,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-17",
+            "term": "uruda (copper)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "uruda me-luh-ha (UET 3 368)",
+            "exact_skels": [
+              "rt"
+            ],
+            "n_sem_entries": 2,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-18",
+            "term": "halub (hardwood)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "giš-ha-lu-ub2 (Gudea Cyl A xv)",
+            "exact_skels": [
+              "klp"
+            ],
+            "n_sem_entries": 2,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-19",
+            "term": "dilmun (heavy/weight std)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "dilmun[important/heavy]V/i (ic=15); na4 Dilmun",
+            "exact_skels": [
+              "tlmn"
+            ],
+            "n_sem_entries": 13,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "TV-20",
+            "term": "šumdilmun (Dilmun onion)",
+            "stratum": "MELUHHA_GULF",
+            "epsd2": "šumdilmun (ePSD2 index-sux count=7)",
+            "exact_skels": [
+              "sm",
+              "smtlmn"
+            ],
+            "n_sem_entries": 2,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-01",
+            "term": "kusig (gold)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "kugsig[gold]N",
+            "exact_skels": [
+              "ksk"
+            ],
+            "n_sem_entries": 4,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-02",
+            "term": "zagin (lapis)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "zagin[lapis]N",
+            "exact_skels": [
+              "skn"
+            ],
+            "n_sem_entries": 1,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-03",
+            "term": "magur (barge)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "magur[barge]N",
+            "exact_skels": [
+              "mkr"
+            ],
+            "n_sem_entries": 3,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-04",
+            "term": "usbar (weaver)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "ušbar[weaver]N",
+            "exact_skels": [
+              "spr"
+            ],
+            "n_sem_entries": 7,
+            "hit_exact": false,
+            "exact_matches": []
+          },
+          {
+            "id": "NC-05",
+            "term": "siki (wool)",
+            "stratum": "NATIVE_SUMERIAN_CONTROL",
+            "epsd2": "siki[wool]N",
+            "exact_skels": [
+              "sk"
+            ],
+            "n_sem_entries": 3,
+            "hit_exact": false,
+            "exact_matches": []
+          }
+        ],
+        "strata": {
+          "MELUHHA_CORE_11": {
+            "K": 11,
+            "obs_exact_hits": 0,
+            "null_mean": 0.174,
+            "null_sd": 0.379,
+            "z": -0.459,
+            "p_perm_ge": 1.0,
+            "matched_terms": []
+          },
+          "MELUHHA_ALL_20": {
+            "K": 20,
+            "obs_exact_hits": 0,
+            "null_mean": 0.354,
+            "null_sd": 0.558,
+            "z": -0.634,
+            "p_perm_ge": 1.0,
+            "matched_terms": []
+          },
+          "NATIVE_SUMERIAN_CONTROL_5": {
+            "K": 5,
+            "obs_exact_hits": 0,
+            "null_mean": 0.0,
+            "null_sd": 0.0,
+            "z": 0.0,
+            "p_perm_ge": 1.0,
+            "matched_terms": []
+          }
+        }
+      }
+    },
+    "key8_trade_direct_locks": [
+      {
+        "trade_term": "meluhha",
+        "epsd2": "Meluhha[1]GN (ic=70)",
+        "key8_sign": "503",
+        "key8_root": "*malai",
+        "gap3a_tier": "Tier1_Ironclad",
+        "match_type": "STEM2_ROOT",
+        "shared_folded_skel": "ml"
+      },
+      {
+        "trade_term": "ellu / umu (sesame oil)",
+        "epsd2": "Akk. ellu; ePSD2 umu[sesame oil]N (ic=1)",
+        "key8_sign": "854",
+        "key8_root": "*eḷ",
+        "gap3a_tier": "Tier3_Provisional_Tail",
+        "match_type": "EXACT",
+        "shared_folded_skel": "l"
+      }
+    ],
+    "ur3_pn_patterns_epsd2_names": {
+      "n_ur3_pns_in_epsd2_names": 643,
+      "ur_or_lu_or_arad_man_servant_prefix": 249,
+      "ur_servant_prefix": 118,
+      "lu_man_prefix": 70,
+      "lugal_king_prefix": 39,
+      "nin_lady_prefix": 7,
+      "astral_lunar_solar_theophoric": 66,
+      "ur_or_lu_or_arad_man_servant_prefix_pct": 38.72,
+      "ur_servant_prefix_pct": 18.35,
+      "lu_man_prefix_pct": 10.89,
+      "lugal_king_prefix_pct": 6.07,
+      "nin_lady_prefix_pct": 1.09,
+      "astral_lunar_solar_theophoric_pct": 10.26
+    },
+    "gulf_seal_calque_summary": {
+      "n_gulf_seals_len2plus": 20,
+      "has_man_manager_al": 15,
+      "man_initial_or_final": 9,
+      "has_001_divider_or_oru": 8,
+      "has_astral_star_moon": 7,
+      "has_twin_men_091": 4,
+      "has_man_manager_al_pct": 75.0,
+      "man_initial_or_final_pct": 45.0,
+      "has_001_divider_or_oru_pct": 40.0,
+      "has_astral_star_moon_pct": 35.0,
+      "has_twin_men_091_pct": 20.0
+    },
+    "gulf_seal_phonetic_all_21": {
+      "cohort": "All_Gulf_Round_Seals_len3plus_skel",
+      "n_seals": 18,
+      "exact_skeleton_match": {
+        "obs": 2,
+        "null_mean": 0.229,
+        "null_sd": 0.478,
+        "z": 3.706,
+        "p_perm_ge": 0.022
+      },
+      "substr3_skeleton_match": {
+        "obs": 16,
+        "null_mean": 13.367,
+        "null_sd": 2.122,
+        "z": 1.24,
+        "p_perm_ge": 0.15477
+      },
+      "exact_hits_detail": [
+        {
+          "uid": "G3-M05",
+          "site": "Ur",
+          "seq": "093-013-798",
+          "is_100_phon": true,
+          "key8_pd": "*ulal *mu *totu",
+          "skel_folded": "lmt",
+          "exact_ur3_pns": [
+            "Ilimiti"
+          ],
+          "substr3_ur3_pns": [
+            "Ilimiti"
+          ]
+        },
+        {
+          "uid": "G3-M12",
+          "site": "Mesopotamia? (Yale)",
+          "seq": "340-002-090-725-061",
+          "is_100_phon": false,
+          "key8_pd": "*iru *al *kal",
+          "skel_folded": "rlkl",
+          "exact_ur3_pns": [
+            "Urlugal"
+          ],
+          "substr3_ur3_pns": [
+            "Urlugal",
+            "Lugula"
+          ]
+        }
+      ]
+    },
+    "gulf_seal_phonetic_strict100_only": {
+      "cohort": "Strictly_100pct_Phonetic_Decoded_Gulf_Seals_NoSkippedSigns",
+      "n_seals": 7,
+      "exact_skeleton_match": {
+        "obs": 1,
+        "null_mean": 0.067,
+        "null_sd": 0.257,
+        "z": 3.629,
+        "p_perm_ge": 0.06539
+      },
+      "substr3_skeleton_match": {
+        "obs": 7,
+        "null_mean": 5.331,
+        "null_sd": 1.176,
+        "z": 1.419,
+        "p_perm_ge": 0.15377
+      },
+      "exact_hits_detail": [
+        {
+          "uid": "G3-M05",
+          "site": "Ur",
+          "seq": "093-013-798",
+          "is_100_phon": true,
+          "key8_pd": "*ulal *mu *totu",
+          "skel_folded": "lmt",
+          "exact_ur3_pns": [
+            "Ilimiti"
+          ],
+          "substr3_ur3_pns": [
+            "Ilimiti"
+          ]
+        }
+      ]
+    }
+  },
+  "module3_guabba_textile_weight_bridge": {
+    "guabba_cuneiform_dossier": [
+      {
+        "tablet_id": "HSS 4 3 (Waetzoldt 1972: 94; Vermaak 2008: 465; LS2017: 76)",
+        "site": "Gu'abba (Girsu/Lagash)",
+        "date": "Ur III (Šulgi 48–AS 1)",
+        "commodity": "Weaving workforce",
+        "quantity": "4,272 female weavers + 1,800 children (~10,000 total textile sector with Kinunir & Nimin; 4x Girsu capital)"
+      },
+      {
+        "tablet_id": "Zinbun 34 no. 129 viii 8-9, x 1 (LS2017: 76)",
+        "site": "Gu'abba",
+        "date": "Šulgi 47",
+        "commodity": "Barley rations for weavers/fullers (e2-uš-bar)",
+        "quantity": "2,290,050 L barley/yr (7,633.5 gur) vs Girsu 744,360 L & Lagash 66,215 L (<1/3 of Gu'abba coastal complex!)"
+      },
+      {
+        "tablet_id": "TCTI 2 3506 (LS2017: 76-77)",
+        "site": "Gu'abba",
+        "date": "Šu-Suen 1",
+        "commodity": "Wool issued to Gu'abba weavers",
+        "quantity": "33,360.83 minas (~16.7 metric tons) wool -> ~5,560 garments in a single ledger; LS2017 estimates 100,000-200,000+ Ur III Gulf export textiles"
+      },
+      {
+        "tablet_id": "PPAC 5 301 (LS2017: 76)",
+        "site": "Gu'abba",
+        "date": "Ur III",
+        "commodity": "Weaving-house management & fullers",
+        "quantity": "600+ staff: 21 administrators, 29 weaver foremen, 446 fullers (azlag7), dyers/mordant handlers (naga, im-babbar), thread-makers"
+      },
+      {
+        "tablet_id": "BM 14594 = CT 3 17 = P108448 (Parpola 1977 Text 7; Vermaak 2008: 466)",
+        "site": "Girsu/Gu'abba",
+        "date": "Amar-Suen 1 (2046 BCE)",
+        "commodity": "Wool debt of Ur-dLamma dumu me-luh-ha",
+        "quantity": "41.5 minas wool arrears out of 2 talents 50 minas (170 minas = ~85 kg) wool balance"
+      },
+      {
+        "tablet_id": "MVN 7 420 = ITT 4 8024 = P115266 (Vermaak 2008: 462; LS2017: 80)",
+        "site": "Eduru-Meluhha -> Gu'abba",
+        "date": "Šulgi 34/ix",
+        "commodity": "Barley transfer for wool-sheep herders (udu gukkal)",
+        "quantity": "490 gur (147,000 L) barley transferred from Eduru-Meluhha granary (Ur-gigir) to Gu'abba granary (Ur-Lamma) for Gu'abba sheep herders. Note LS2017 corrects Vermaak: Eduru-Meluhha & Gu'abba are TWO distinct Girsu settlements."
+      },
+      {
+        "tablet_id": "MVN 7 411 = ITT 4 8015 = P115261 (Parpola 1977 Text 11)",
+        "site": "Girsu/Lagash",
+        "date": "Old Akkadian / Ur III",
+        "commodity": "Textile craft squad under ugula me-luh-ha",
+        "quantity": "6 servants of Nanše under overseer Meluhha: includes ugula uš-bar (weaving foreman Gal-ili) and tug2-du8 (fuller/felt-maker Tul-ta)"
+      },
+      {
+        "tablet_id": "CM 26 136 = P320486 (CDLI archive)",
+        "site": "Umma",
+        "date": "Ur III",
+        "commodity": "Textiles for mission TO Meluhha",
+        "quantity": "2 tug2 guz-za 4-kam us2 issued for Utu-illat sukkal when departing to Meluhha (u4 me-luh-ha{ki}-še3 i3-gen-na)"
+      },
+      {
+        "tablet_id": "UET 3 1511 + UET 3 1689 + UET 3 1507 (LS2017 App. 1 Texts 5, 6, 10)",
+        "site": "Ur / Gu'abba fleet",
+        "date": "Ibbi-Suen 1-4",
+        "commodity": "Gulf textile/wool exports for Makkan copper & Dilmun",
+        "quantity": "UET 3 1511: 60 talents wool + 70 tug2 uš-bar + 6 gur sesame oil; UET 3 1689: 930 garments + 40 minas wool; UET 3 1507: 10 talents wool loaded on Dilmun ship"
+      },
+      {
+        "tablet_id": "MVN 7 407 + ITT 5 6806 + MVN 6 437 (LS2017 App. 1 Texts 2-4)",
+        "site": "Girsu/Lagash",
+        "date": "Gudea–early Šulgi",
+        "commodity": "Garment exports to Makkan",
+        "quantity": "536 + 300 + 480 = 1,316 garments (tug2 bar-dul5, aktum, nig2-lam, guz-za) shipped from Lagash to Makkan"
+      }
+    ],
+    "umma_bale_tag_analysis": {
+      "lipi_id": "3884.1",
+      "site": "Tell Umma (Mesopotamia, art market; Scheil 1925)",
+      "physical_context": "Clay package sealing with physical WOVEN TEXTILE imprints on reverse (LS2017 p. 83 n. 18)",
+      "sequence": "127-705-002-004-390",
+      "key8_decoding": {
+        "tokens": [
+          "127",
+          "705",
+          "002",
+          "004",
+          "390"
+        ],
+        "n_readable": 5,
+        "n_decoded_all": 4,
+        "n_decoded_phon": 4,
+        "n_tier1": 4,
+        "cov_all": 0.8,
+        "cov_phon": 0.8,
+        "cov_tier1": 0.8,
+        "is_100_phon": false,
+        "sign_by_sign": [
+          "127:[?]",
+          "705:*kalam[T1]",
+          "002:*iru[T1]",
+          "004:*nāl[T1]",
+          "390:*tai[T1]"
+        ],
+        "proto_dravidian": "*kalam *iru *nal *tai",
+        "concat_skel_strict": "klmrnlt",
+        "concat_skel_folded": "klmrnlt"
+      },
+      "exact_base_rates_in_unbiased_mainland_corpus": {
+        "n_mainland_all": 6351,
+        "n_mainland_tags_sealings": 626,
+        "mainland_all_has_tai": "696/6351 (10.96%)",
+        "mainland_all_has_kalam_AND_tai": "41/6351 (0.65%)",
+        "mainland_tags_has_tai": "72/626 (11.50%)",
+        "mainland_tags_has_kalam_AND_tai": "2/626 (0.32%)",
+        "mainland_all_NUM_plus_tai_final": "143/6351 (2.25%)",
+        "mainland_tags_NUM_plus_tai_final": "12/626 (1.92%)"
+      },
+      "exact_mainland_parallels": [
+        {
+          "id": "Lipi:401.1",
+          "ref_id": "H-2003",
+          "site": "Harappa",
+          "kind": "tablets",
+          "signs": "817-002-004-390"
+        },
+        {
+          "id": "Lipi:951.1",
+          "ref_id": "-",
+          "site": "Dholavira",
+          "kind": "seals",
+          "signs": "817-002-004-390"
+        },
+        {
+          "id": "Lipi:1114.1",
+          "ref_id": "H-55",
+          "site": "Harappa",
+          "kind": "seals",
+          "signs": "125-861-002-004-390"
+        },
+        {
+          "id": "Lipi:1388.1",
+          "ref_id": "H-369",
+          "site": "Harappa",
+          "kind": "seals",
+          "signs": "741-390-741-031-705-033-368"
+        },
+        {
+          "id": "Lipi:1622.1",
+          "ref_id": "H-719",
+          "site": "Harappa",
+          "kind": "tablets",
+          "signs": "861-002-004-405"
+        },
+        {
+          "id": "Lipi:2418.1",
+          "ref_id": "M-1844",
+          "site": "Mohenjo-daro",
+          "kind": "seals",
+          "signs": "817-002-004-390"
+        },
+        {
+          "id": "Lipi:2450.1",
+          "ref_id": "M-1750",
+          "site": "Mohenjo-daro",
+          "kind": "seals",
+          "signs": "861-002-004-390"
+        },
+        {
+          "id": "Lipi:2453.1",
+          "ref_id": "M-984",
+          "site": "Mohenjo-daro",
+          "kind": "seals",
+          "signs": "817-002-004-390"
+        },
+        {
+          "id": "Lipi:2630.1",
+          "ref_id": "M-103",
+          "site": "Mohenjo-daro",
+          "kind": "seals",
+          "signs": "820-002-004-390"
+        },
+        {
+          "id": "Lipi:2799.1",
+          "ref_id": "M-278",
+          "site": "Mohenjo-daro",
+          "kind": "seals",
+          "signs": "817-002-004-390-621"
+        },
+        {
+          "id": "Lipi:2925.1",
+          "ref_id": "M-431",
+          "site": "Mohenjo-daro",
+          "kind": "tablets",
+          "signs": "705-033-590-390-740"
+        },
+        {
+          "id": "Lipi:2926.1",
+          "ref_id": "M-432",
+          "site": "Mohenjo-daro",
+          "kind": "tablets",
+          "signs": "705-033-590-390-740"
+        },
+        {
+          "id": "Lipi:3875.1",
+          "ref_id": "Sktd-1",
+          "site": "Surkotada",
+          "kind": "seals",
+          "signs": "820-125-390-002-004-390"
+        },
+        {
+          "id": "Lipi:3926.1",
+          "ref_id": "H-1049",
+          "site": "Harappa",
+          "kind": "seals",
+          "signs": "933-002-004-405"
+        },
+        {
+          "id": "Lipi:3991.1",
+          "ref_id": "M-1823",
+          "site": "Mohenjo-daro",
+          "kind": "seals",
+          "signs": "376-031-002-004-390"
+        }
+      ]
+    },
+    "weight_standard_bridge": {
+      "primary_source_clarification": "Primary text audit across Parpola 1977, Vermaak 2008, Laursen & Steinkeller 2017, and ePSD2 shows that cuneiform 'na4 me-luh-ha' occurs as a gemstone/agate qualifier ('1 na4 šuba me-luh-ha' in UET 5 549:1-3), NOT as a weight norm name. Instead, the Harappan 13.65 g weight standard is explicitly named in cuneiform as 'na4 Tilmun{ki}' ('the Dilmun norm', UET 5 796; Bibby 1971; Roaf 1982; LS2017 p. 50; Laursen 2018 p. 205, 217, 226) because Dilmun adopted the Harappan banded-chert cubical/spherical weight system wholesale ca. 2050-2000 BCE.",
+      "physical_weight_equivalence": {
+        "harappan_base_unit_g": 13.65,
+        "harappan_binary_decimal_ladder_ratios": [
+          "1/16 (0.85g)",
+          "1/8 (1.71g)",
+          "1/4 (3.41g)",
+          "1/2 (6.83g)",
+          "1 (13.65g)",
+          "2 (27.3g)",
+          "4 (54.6g)",
+          "10 (136.5g)",
+          "20 (273g)",
+          "40 (546g)",
+          "100 (1365g)"
+        ],
+        "dilmun_mina_na4_tilmun_g": 1365.0,
+        "dilmun_mina_in_harappan_units": 100.0,
+        "babylonian_mina_g": 500.0,
+        "babylonian_shekel_g": 8.333,
+        "dilmun_mina_in_ur_shekels": 163.8,
+        "archaeological_chert_weights_in_gulf": "Qala'at al-Bahrain (Bibby 1971; Højlund 1994b) & Tell Abraq (3 square Indus chert weights, Potts 2000: 128; LS2017 p. 27 n. 12)",
+        "epsd2_dilmun_weight_lexeme": "ePSD2 attests dilmun[important]V/i (ic=15) with core sense '(to be) heavy, important' alongside archaic GIN2:DILMUN (LS2017 p. 21)"
+      },
+      "key8_metrological_alignment": [
+        {
+          "key8_sign": "820 / 061",
+          "root": "*kāl",
+          "tier": "Tier1_Ironclad",
+          "meaning": "1/4 (quarter)",
+          "harappan_weight_rung": "1/4 unit = 3.41 g (and 1/4 of 4-unit = 13.65 g)"
+        },
+        {
+          "key8_sign": "861 / 817 / 824a",
+          "root": "*kāṇam",
+          "tier": "Tier1_Ironclad",
+          "meaning": "1/80 fraction / weight-unit (DEDR 1444)",
+          "harappan_weight_rung": "1/80 of 100-unit Dilmun/Harappan mina (1,365 g / 80 = 17.06 g ~ 2 Ur shekels; exact Old Tamil kāṇam)"
+        },
+        {
+          "key8_sign": "877 / 824b",
+          "root": "*nāl-kāṇam",
+          "tier": "Tier2_Strong",
+          "meaning": "4/80 = 1/20 fraction (4x tiled 861)",
+          "harappan_weight_rung": "1/20 = 5% (exact 1/20 of 100-unit mina = 5 units; matches decimal 20:100 Harappan upper ladder)"
+        },
+        {
+          "key8_sign": "171",
+          "root": "*tūṅku / *niṟai",
+          "tier": "Tier1_Ironclad",
+          "meaning": "balance-beam weight standard (95.2% before tall numerals 5/3/2, P=5.15e-26)",
+          "harappan_weight_rung": "Direct pictograph of equal-arm balance scale used to weigh chert cubes"
+        },
+        {
+          "key8_sign": "705 / 706",
+          "root": "*kalam",
+          "tier": "Tier1_Ironclad",
+          "meaning": "ship / bulk capacity measure (~111 L)",
+          "harappan_weight_rung": "Compare A'ali Mound P jar capacity inscription 1 BARIGA 5.5 SILA = 65.5 L (LS2017 App. 5 no. 5)"
+        }
+      ]
+    }
+  }
+}
