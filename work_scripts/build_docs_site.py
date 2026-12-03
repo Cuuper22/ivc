@@ -716,6 +716,95 @@ def main() -> None:
         rec["tier_code"] = ti.get("tier_code", "Tier3_Provisional")
         glossary_out.append(rec)
 
+    # Load strict Krishnamurti zero-folding phonology, anti-leakage famous-sign ablations,
+    # photo-verified Gold-83 anthology summary, and frozen prospective pre-registration SHA-256
+    k1 = load_json("work_data/knives/knife1_results.json")
+    k2 = load_json("work_data/knives/knife2_results.json")
+    k3 = load_json("work_data/knives/knife3_gold_anthology.json")
+    prereg_sha = ""
+    manifest_p = REPO_ROOT / "work_data/knives/prereg_manifest_sha256.txt"
+    if manifest_p.is_file():
+        for ln in manifest_p.read_text(encoding="utf-8").splitlines():
+            if "prereg_frozen_key_v1.json" in ln:
+                prereg_sha = ln.split()[0].strip()
+                break
+
+    def build_krishnamurti_zerofold_rows() -> list[dict]:
+        fams = k1["check_k1a_strict_zerofold_showdown"]["BlindSVG_115"]["phon_exact"]["families"]
+        rows = []
+        for fk, label in fam_order:
+            m = fams[fk]
+            rows.append({
+                "key": fk,
+                "label": label,
+                "is_drav": fk == "Dravidian",
+                "obs": int(m["pooled_obs"]),
+                "K": int(m["pooled_K"]),
+                "null_mean": round(float(m["pooled_null_mean"]), 2),
+                "null_sd": round(float(m["pooled_null_sd"]), 2),
+                "z_pool": round(float(m["pooled_z"]), 2),
+                "p_pool": float(m["pooled_p"]),
+                "fisher_p": float(m["fisher_p"]),
+                "bonf7_p": float(m["pooled_bonf7_p"]),
+                "fisher_bonf7_p": float(m["fisher_bonf7_p"]),
+            })
+        return rows
+
+    k1_orig = k1["check_k1a_strict_zerofold_showdown"]["Original_115"]["phon_exact"]["families"]
+    k1_blind = k1["check_k1a_strict_zerofold_showdown"]["BlindSVG_115"]["phon_exact"]["families"]
+    phonology_strict = {
+        "orig_obs": int(k1_orig["Dravidian"]["pooled_obs"]),
+        "orig_z": round(float(k1_orig["Dravidian"]["pooled_z"]), 2),
+        "orig_bonf7": float(k1_orig["Dravidian"]["pooled_bonf7_p"]),
+        "orig_fisher_bonf7": float(k1_orig["Dravidian"]["fisher_bonf7_p"]),
+        "blind_obs": int(k1_blind["Dravidian"]["pooled_obs"]),
+        "blind_z": round(float(k1_blind["Dravidian"]["pooled_z"]), 2),
+        "blind_bonf7": float(k1_blind["Dravidian"]["pooled_bonf7_p"]),
+        "blind_fisher_bonf7": float(k1_blind["Dravidian"]["fisher_bonf7_p"]),
+        "depalat_orig_z": round(float(k1_orig["Dravidian_DePalat_4Br"]["pooled_z"]), 2),
+        "depalat_blind_z": round(float(k1_blind["Dravidian_DePalat_4Br"]["pooled_z"]), 2),
+        "tamil_blind_z": round(float(k1_blind["Dravidian_Tamil_DEDR"]["pooled_z"]), 2),
+        "tamil_blind_p": round(float(k1_blind["Dravidian_Tamil_DEDR"]["pooled_p"]), 3),
+        "cdr_ndr_orig_fb7": float(k1_orig["Dravidian_CDrNDr_Anchored_4Br"]["fisher_bonf7_p"]),
+        "cdr_ndr_blind_fb7": float(k1_blind["Dravidian_CDrNDr_Anchored_4Br"]["fisher_bonf7_p"]),
+    }
+
+    k2_bs = k2["primary_8_lexicons"]["standard"]["Dravidian"]["BlindSVG"]
+    anti_leakage = {
+        "drop24_st_obs": int(k2_bs["subsets"]["Drop_Classic24_Extended"]["phon_stem"]["obs"]),
+        "drop24_K": int(k2_bs["subsets"]["Drop_Classic24_Extended"]["phon_stem"]["K"]),
+        "drop24_st_z": round(float(k2_bs["subsets"]["Drop_Classic24_Extended"]["phon_stem"]["z"]), 2),
+        "drop24_ex_z": round(float(k2_bs["subsets"]["Drop_Classic24_Extended"]["phon_exact"]["z"]), 2),
+        "drop24_bonf7": float(k2_bs["subsets"]["Drop_Classic24_Extended"]["phon_stem"]["p_bonf7"]),
+        "drop_w12_st_obs": int(k2_bs["subsets"]["Drop_Waves1_2"]["phon_stem"]["obs"]),
+        "drop_w12_K": int(k2_bs["subsets"]["Drop_Waves1_2"]["phon_stem"]["K"]),
+        "drop_w12_st_z": round(float(k2_bs["subsets"]["Drop_Waves1_2"]["phon_stem"]["z"]), 2),
+        "drop_w12_ex_z": round(float(k2_bs["subsets"]["Drop_Waves1_2"]["phon_exact"]["z"]), 2),
+        "drop_top10_st_z": round(float(k2_bs["loo"]["phon_stem"]["adversarial_top_k_drops"]["drop_top_10_influence"]["z"]), 2),
+        "drop_top10_ex_z": round(float(k2_bs["loo"]["phon_exact"]["adversarial_top_k_drops"]["drop_top_10_influence"]["z"]), 2),
+        "drop_top10_st_b7": float(k2_bs["loo"]["phon_stem"]["adversarial_top_k_drops"]["drop_top_10_influence"]["p_bonf7"]),
+        "loo_all115_pass": bool(k2_bs["loo"]["phon_stem"]["all_115_loo_pass_bonf7"]),
+    }
+
+    k3s = k3["summary"]
+    gold_anthology = {
+        "n_inscriptions": int(k3s["n_inscriptions"]),
+        "n_100pct_tier1": int(k3s["n_strictly_100pct_tier1"]),
+        "pct_100pct_tier1": float(k3s["pct_strictly_100pct_tier1"]),
+        "n_plate_verified": int(k3s["n_total_direct_plate_verified"]),
+        "pct_plate_verified": float(k3s["pct_direct_plate_verified"]),
+        "pct_tokens_tier1": float(k3s["pct_tokens_tier1"]),
+        "n_sites": len(k3s["by_site"]),
+        "n_catches": int(k3s["by_verify_status"].get("PHOTO_VERIFIED_VARIANT_NOTE", 0))
+        + int(k3s["by_verify_status"].get("CORRECTION_FOUND", 0)),
+    }
+    prereg_vault = {
+        "sha256": prereg_sha,
+        "quarantine_ids": 15206,
+        "quarantine_seqs": 6254,
+        "n_predictions": 8,
+    }
+
     vl = meta6["vowel_length_preserved_sensitivity"]
     payload = {
         "meta": ex["meta"],
@@ -727,6 +816,7 @@ def main() -> None:
             "phon_exact": build_mode_rows("phon_exact", False),
             "blind_svg_stem": build_blind_svg_rows("phon_stem"),
             "blind_svg_exact": build_blind_svg_rows("phon_exact"),
+            "krishnamurti_zerofold_blind": build_krishnamurti_zerofold_rows(),
             "phon_stem_vl": build_mode_rows("phon_stem", True),
             "phon_exact_vl": build_mode_rows("phon_exact", True),
             "daughters": daughters,
@@ -734,6 +824,10 @@ def main() -> None:
             "jackknife_vl_st_max_b7": float(vl["jackknife_6drops"]["phon_stem"]["max_dravidian_bonf7_p"]),
         },
         "blind_ablations": blind_ablations,
+        "phonology_strict": phonology_strict,
+        "anti_leakage": anti_leakage,
+        "gold_anthology": gold_anthology,
+        "prereg_vault": prereg_vault,
         "elasticity": elasticity,
         "morphosyntax": morphosyntax,
         "hardware": hardware,

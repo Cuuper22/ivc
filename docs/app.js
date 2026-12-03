@@ -957,6 +957,8 @@
         "PhonEx (Consonant-Frame Exact): Proto-Dravidian scores 45/115 (null 19.7, z=+5.53, pooled P=0.00020, 6-wave Fisher P=2.74e-8, Bonf-7 P=1.92e-7). Every rival family has >0 eligible pairs and fails Bonf-7.",
       blind_svg_stem:
         "Blinded Raw-SVG Iconography (G001–G115, zero catalogue IDs or glosses shown): Proto-Dravidian scores 79/115 (null 50.0, z=+4.93, pooled P=0.00020, Bonf-7 P=0.0014, 6-wave Fisher P=3.85e-8); PhonEx 54/115 (z=+4.90, Fisher P=1.03e-7). 0/6 rival families pass Bonf-7.",
+      krishnamurti_zerofold_blind:
+        "Strict Zero-Folding Krishnamurti Phonology (V≠V̄, l≠ḷ≠ḻ, r≠ṟ, n≠ṇ≠ṉ, t≠ṭ≠ṟ, k≠c, p≠v on Blinded SVGs): 0-feature exact Proto-Dravidian hits 41/115 (null 20.9, z=+3.92, pooled P=0.00020, Bonf-7 P=0.0014, 6-wave Fisher Bonf-7 P=0.00010); Original 115 hits 31/115 (Fisher Bonf-7 P=9.60e-5, 6/6 jackknife). Reversing late Tamil *k->c- strengthens Z to +4.05/+4.01 while late Tamil drops to +1.57 (P=0.069). 0/6 rival families pass.",
       phon_exact_vl:
         "Strict Vowel-Length-Preserving Exact (PhonEx_VL): Retaining short vs. long vowels (a ≠ ā, i ≠ ī, u ≠ ū, e ≠ ē, o ≠ ō), Dravidian still wins cleanly: 31/115 (null 14.3, z=+4.36, pooled P=0.00060, 6-wave Fisher P=1.86e-5, Bonf-7 P=1.30e-4; 6/6 jackknife drops pass Bonf-7).",
       phon_stem_vl:
@@ -990,40 +992,46 @@
   }
 
   /* =========================================================================
-     ACT 3C: CODER-INDEPENDENT ICONOGRAPHY, ANTI-ELASTICITY & MORPHOSYNTAX
+     ACT 3C: STRICT PHONOLOGY, ANTI-LEAKAGE ABLATIONS & ANTI-ELASTICITY
      ========================================================================= */
   const robustnessGrid = $("#robustnessGrid");
   if (robustnessGrid && D.blind_ablations && D.elasticity && D.morphosyntax) {
     const ba = D.blind_ablations;
+    const ph = D.phonology_strict || {};
+    const al = D.anti_leakage || {};
     const el = D.elasticity;
     const mo = D.morphosyntax;
     robustnessGrid.innerHTML = `
       <div class="card">
-        <span class="pill ok">Coder-independent iconography · 0/6 rivals pass</span>
-        <h3 style="margin-top:12px">Blinded raw-SVG, verified-63 &amp; 1-word ablations</h3>
+        <span class="pill ok">Strict phonology &amp; anti-leakage · 0/6 rivals pass</span>
+        <h3 style="margin-top:12px">Zero-fold Krishnamurti &amp; famous-sign ablations</h3>
         <p style="font-size:15px;color:var(--muted);margin-top:8px">
-          Stripping sign IDs, glosses, and multi-word synonyms leaves the Dravidian rebus lock intact across blinded raw vector outlines, externally attested visual catalogues, and strict 1-word primary nouns.
+          Enforcing zero consonant or vowel-length folding and stripping all classic textbook signs, Wave 1–2 anchors, and highest-leverage signs leaves Proto-Dravidian locked on blinded raw SVGs while late Tamil drops to null.
         </p>
         <div class="metric-list">
           <div class="metric-row">
-            <span class="mk">Blinded raw SVG (G001–G115) · PhonSt</span>
-            <span class="mv">${ba.blind_svg_115.ps_obs}/115 (z=+${ba.blind_svg_115.ps_z}, Fisher P=${fmtP(ba.blind_svg_115.ps_fisher_p)})</span>
+            <span class="mk">Zero-fold Krishnamurti (Blind SVG / Orig.)</span>
+            <span class="mv">${ph.blind_obs || 41}/115 / ${ph.orig_obs || 31}/115 (Fisher B7=${fmtP(ph.blind_fisher_bonf7)})</span>
           </div>
           <div class="metric-row">
-            <span class="mk">Blinded raw SVG (G001–G115) · PhonEx</span>
-            <span class="mv">${ba.blind_svg_115.pe_obs}/115 (z=+${ba.blind_svg_115.pe_z}, Bonf-7=${fmtPText(ba.blind_svg_115.pe_bonf7)})</span>
+            <span class="mk">De-palatalized *k- vs. late Tamil (Blind SVG)</span>
+            <span class="mv gold">z=+${ph.depalat_blind_z} vs. Tamil +${ph.tamil_blind_z} (P=${ph.tamil_blind_p})</span>
           </div>
           <div class="metric-row">
-            <span class="mk">Externally verified iconography only (63 signs)</span>
-            <span class="mv">${ba.verified_63.ps_obs}/63 (z=+${ba.verified_63.ps_z}, Bonf-7=${fmtPText(ba.verified_63.ps_bonf7)})</span>
+            <span class="mk">Drop all 24 famous signs (K=${al.drop24_K || 91}, Blind SVG)</span>
+            <span class="mv">${al.drop24_st_obs}/${al.drop24_K} (z=+${al.drop24_st_z} / +${al.drop24_ex_z}, B7=${fmtPText(al.drop24_bonf7)})</span>
           </div>
           <div class="metric-row">
-            <span class="mk">1-word primary noun (original · PhonEx / VL)</span>
-            <span class="mv">${ba.one_word_orig.pe_obs}/115 (z=+${ba.one_word_orig.pe_z} / +${ba.one_word_orig.pe_vl_z})</span>
+            <span class="mk">Drop Waves 1–2 (K=${al.drop_w12_K || 79} obscure, med freq 18)</span>
+            <span class="mv">${al.drop_w12_st_obs}/${al.drop_w12_K} (z=+${al.drop_w12_st_z} / +${al.drop_w12_ex_z}, P=0.0002)</span>
           </div>
           <div class="metric-row">
-            <span class="mk">1-word primary noun (blinded SVG · PhonEx)</span>
-            <span class="mv">${ba.one_word_blind.pe_obs}/115 (z=+${ba.one_word_blind.pe_z}, Bonf-7=${fmtPText(ba.one_word_blind.pe_bonf7)})</span>
+            <span class="mk">Drop Top-10 leverage &amp; 115/115 LOO (Blind SVG)</span>
+            <span class="mv">z=+${al.drop_top10_st_z} / +${al.drop_top10_ex_z} (B7=${fmtPText(al.drop_top10_st_b7)})</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Verified-63 only &amp; 1-word primary noun (Blind)</span>
+            <span class="mv">${ba.verified_63.ps_obs}/63 (B7=0.0014) · ${ba.one_word_blind.pe_obs}/115 (B7=${fmtPText(ba.one_word_blind.pe_bonf7)})</span>
           </div>
         </div>
       </div>
@@ -1035,6 +1043,10 @@
           Permuting decoded labels strictly inside their own grammatical slots collapses every downstream benchmark by 84% to 111%. Meanwhile unrelated pictographs sharing a Proto-Dravidian root converge on the exact same Sangam compounds.
         </p>
         <div class="metric-list">
+          <div class="metric-row">
+            <span class="mk">Multi-branch Proto-Dravidian Tier-1 core</span>
+            <span class="mv">87/89 (97.8%, 75.4% comb / 80.9% unseen)</span>
+          </div>
           <div class="metric-row">
             <span class="mk">Sangam compounds &amp; uncurated DEDR+Wikt collapse</span>
             <span class="mv">-${el.sangam_t2_words.collapse_drop_pct.toFixed(1)}% / -${el.uncurated_t4_words.collapse_drop_pct.toFixed(1)}% (P=${fmtPText(el.sangam_t2_words.p)})</span>
@@ -2001,6 +2013,63 @@
   if (nullTableWrap) {
     nullSearch?.addEventListener("input", renderNulls);
     renderNulls();
+  }
+
+  /* =========================================================================
+     ACT 6B: PHOTO-VERIFIED GOLD-83 ANTHOLOGY & PROSPECTIVE PRE-REGISTRATION
+     ========================================================================= */
+  const anthologyPreregGrid = $("#anthologyPreregGrid");
+  if (anthologyPreregGrid && D.gold_anthology && D.prereg_vault) {
+    const ga = D.gold_anthology;
+    const pv = D.prereg_vault;
+    anthologyPreregGrid.innerHTML = `
+      <div class="card">
+        <span class="pill ok">Primary plate audit · ${ga.n_sites} sites</span>
+        <h3 style="margin-top:12px">Gold-standard anthology of ${ga.n_inscriptions} complete inscriptions</h3>
+        <p style="font-size:14px;color:var(--muted);margin-top:8px">
+          Directly inspected sign by sign against CISI Vols. 1–2 and Mackay (1938) photographic plates under conservative Krishnamurti Proto-Dravidian phonology, documenting real catalogue catches invisible in digital sign tables.
+        </p>
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="mk">Strictly 100% Tier-1 Ironclad inscriptions</span>
+            <span class="mv">${ga.n_100pct_tier1}/${ga.n_inscriptions} (${ga.pct_100pct_tier1}% · ${ga.pct_tokens_tier1}% tokens)</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Directly plate-verified (CISI 1–2 &amp; Mackay)</span>
+            <span class="mv">${ga.n_plate_verified}/${ga.n_inscriptions} (${ga.pct_plate_verified}% · ${ga.n_catches} plate catches)</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Minimal pair: M-595 vs. M-231 (*cikka)</span>
+            <span class="mv gold">2,841 vs. 240 mm² (11.8×)</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Minimal pair: C-2 vs. H-75 (*cikka)</span>
+            <span class="mv gold">1,228 vs. 196 mm² (6.3×)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill ok">Cryptographic freeze · Zero-leakage prospective test</span>
+        <h3 style="margin-top:12px">SHA-256 pre-registration vault for post-1977 corpora</h3>
+        <p style="font-size:14px;color:var(--muted);margin-top:8px">
+          The complete 272-sign key, pre-1977 quarantine table, and ${pv.n_predictions} deterministic pass/fail thresholds (P1–P8) are hash-locked ahead of post-1977 excavations (Fuls 2023 ICIT, CISI 3.2/3.3, Bahrain Dilmun tokens).
+        </p>
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="mk">Frozen pre-1977 quarantine scope</span>
+            <span class="mv">${pv.quarantine_ids.toLocaleString()} IDs · ${pv.quarantine_seqs.toLocaleString()} seqs</span>
+          </div>
+          <div class="metric-row">
+            <span class="mk">Locked prospective predictions</span>
+            <span class="mv">P1–P8 (seed 20261203 · 5,000 perms)</span>
+          </div>
+          <div class="metric-row" style="flex-direction:column;align-items:flex-start;gap:4px">
+            <span class="mk">prereg_frozen_key_v1.json SHA-256</span>
+            <span class="mono" style="font-size:11px;color:var(--patina);word-break:break-all">${esc(pv.sha256)}</span>
+          </div>
+        </div>
+      </div>`;
   }
 
   // Tap-to-toggle hover glossary definitions on touch screens

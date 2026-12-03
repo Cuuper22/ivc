@@ -1,0 +1,563 @@
+{
+  "integrity": {
+    "evaluator_hash_verified": true,
+    "evaluator_sha256_actual": "42455acbc79de8b04c6f8f382ca67b4ce0f49f4ccfaa0c719461c844bcc2766b",
+    "evaluator_sha256_expected": "42455acbc79de8b04c6f8f382ca67b4ce0f49f4ccfaa0c719461c844bcc2766b",
+    "key_hash_verified": true,
+    "key_path": "work_data/knives/prereg_frozen_key_v1.json",
+    "key_sha256_actual": "65200e6c9a2d61a32b69ddd33b06a944c3ef5f3b23b560abe5d15b15c730f807",
+    "key_sha256_expected": "65200e6c9a2d61a32b69ddd33b06a944c3ef5f3b23b560abe5d15b15c730f807",
+    "manifest_path": "work_data/knives/prereg_manifest_sha256.txt",
+    "status": "VERIFIED"
+  },
+  "meta": {
+    "corpus_name": "Validation_DryRun_M77_Unseen_563",
+    "evaluation_mode": "VALIDATION_DRY_RUN_M77_HOLDOUT_NOT_PROSPECTIVE",
+    "freeze_date_utc": "2026-12-03",
+    "input_path": "work_data/reader_v3/corpus_soundfree_readings.csv",
+    "input_sha256": "666ca8bdd9184f9967d3e4bb9d627d67bd0fcbc90fe2229b6c38a3e3409ddb9f",
+    "is_prospective_post1977": false,
+    "n_default_824_mapped_to_824a": 0,
+    "n_permutations": 5000,
+    "protocol_version": "1.0.0",
+    "rng_seed": 20261203
+  },
+  "quarantine": {
+    "quarantine_applied": false,
+    "quarantined_by_id": 0,
+    "quarantined_by_site_signs_fwd": 0,
+    "quarantined_by_site_signs_rev": 0,
+    "quarantined_total": 0,
+    "reason": "VALIDATION_DRY_RUN_M77_HOLDOUT_NOT_PROSPECTIVE",
+    "strictly_new_damaged_or_empty_faces": 0,
+    "strictly_new_intact_faces": 563,
+    "strictly_new_total": 563,
+    "total_ingested": 563
+  },
+  "scorecard": {
+    "P1_coverage": {
+      "full_272_100pct_faces": 504,
+      "full_272_100pct_faces_pct": 89.52,
+      "full_272_100pct_faces_strict_raw": 432,
+      "full_272_100pct_faces_strict_raw_pct": 76.73,
+      "full_272_raw_all_token_pct": 91.7,
+      "full_272_token_pct": 96.44,
+      "full_272_tokens": 1923,
+      "n_intact_faces": 563,
+      "thresholds": {
+        "full_272_token_pct_min": 90.0,
+        "full_272_whole_face_100pct_min": 75.0,
+        "tier1_89_token_pct_min": 70.0,
+        "tier1_plus_2_190_token_pct_min": 85.0
+      },
+      "tier1_100pct_faces": 308,
+      "tier1_89_token_pct": 81.95,
+      "tier1_89_tokens": 1634,
+      "tier1_plus_2_100pct_faces": 469,
+      "tier1_plus_2_190_token_pct": 94.23,
+      "tier1_plus_2_190_tokens": 1879,
+      "total_raw_tokens_incl_unmapped": 2097,
+      "total_wells_tokens": 1994,
+      "verdict": "PASS"
+    },
+    "P2_sov_syntax": {
+      "closing_role_finality": {
+        "binom_p": 4.529766263010768e-40,
+        "edge_total": 205,
+        "final": 190,
+        "final_edge_pct": 92.68,
+        "initial": 15,
+        "medial": 97,
+        "passed": true
+      },
+      "head_before_060": {
+        "binom_p": 1.9073486328125e-06,
+        "fwd": 19,
+        "fwd_pct": 100.0,
+        "passed": true,
+        "rev": 0,
+        "total": 19
+      },
+      "modifier_before_head": {
+        "binom_p": 5.749302338826592e-30,
+        "by_pair": {
+          "255_mutal+435_totti": {
+            "binom_p": 0.0078125,
+            "fwd": 7,
+            "fwd_pct": 100.0,
+            "rev": 0,
+            "total": 7
+          },
+          "415_kavar+100_talai": {
+            "binom_p": 0.125,
+            "fwd": 3,
+            "fwd_pct": 100.0,
+            "rev": 0,
+            "total": 3
+          },
+          "468_parai+806_kampu": {
+            "binom_p": 0.125,
+            "fwd": 3,
+            "fwd_pct": 100.0,
+            "rev": 0,
+            "total": 3
+          },
+          "503_malai+460_kanni": {
+            "binom_p": 0.25,
+            "fwd": 2,
+            "fwd_pct": 100.0,
+            "rev": 0,
+            "total": 2
+          },
+          "550_natu+527_gate": {
+            "binom_p": 0.125,
+            "fwd": 3,
+            "fwd_pct": 100.0,
+            "rev": 0,
+            "total": 3
+          },
+          "585_palli+095_al": {
+            "binom_p": 1.0,
+            "fwd": 0,
+            "fwd_pct": 0.0,
+            "rev": 0,
+            "total": 0
+          },
+          "590_mutai+390_cloth": {
+            "binom_p": 0.0001220703125,
+            "fwd": 13,
+            "fwd_pct": 100.0,
+            "rev": 0,
+            "total": 13
+          },
+          "HOUSE_MOD+740_kuti": {
+            "binom_p": 1.86283720924902e-18,
+            "fwd": 72,
+            "fwd_pct": 96.0,
+            "rev": 3,
+            "total": 75
+          },
+          "MOD+220_star": {
+            "binom_p": 0.0003643035888671875,
+            "fwd": 17,
+            "fwd_pct": 89.47,
+            "rev": 2,
+            "total": 19
+          }
+        },
+        "fwd": 120,
+        "fwd_pct": 96.0,
+        "passed": true,
+        "rev": 5,
+        "total": 125
+      },
+      "thresholds": {
+        "closing_role_finality_p_max": 0.01,
+        "closing_role_finality_pct_min": 85.0,
+        "head_before_060_p_max": 0.01,
+        "head_before_060_pct_min": 85.0,
+        "mod_before_head_p_max": 0.01,
+        "mod_before_head_pct_min": 88.0
+      },
+      "verdict": "PASS"
+    },
+    "P3_kalam_metrology": {
+      "base12_divisor_pct": 100.0,
+      "distribution_all_strokes": {
+        "1": 0,
+        "2": 1,
+        "3": 3,
+        "4": 3,
+        "5": 0,
+        "6": 0
+      },
+      "distribution_short_001_006_only": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "exact_binomial_p_vs_uniform_1_to_6": 0.2790816472336535,
+      "five_cup_rate_pct": 0.0,
+      "min_n_for_p001_power": 26,
+      "n_cup_stroke_tokens": 7,
+      "n_five_cup": 0,
+      "n_in_base12_divisors_1_2_3_4_6": 7,
+      "thresholds": {
+        "base12_divisor_pct_min": 95.0,
+        "exact_binomial_p_max": 0.01,
+        "five_cup_rate_pct_max": 2.0,
+        "min_power_n_for_p001": 26
+      },
+      "verdict": "UNDERPOWERED_DIRECTIONAL_PASS"
+    },
+    "P4_seal_area_rank": {
+      "median_diff_mm2": null,
+      "median_elite_mm2": null,
+      "median_subordinate_mm2": null,
+      "mwu_p_one_sided": null,
+      "n_elite": 0,
+      "n_square_seals_with_area": 0,
+      "n_subordinate": 0,
+      "perm_p_one_sided": null,
+      "thresholds": {
+        "min_n_elite": 10,
+        "min_n_subordinate": 10,
+        "mwu_one_sided_p_max": 0.05
+      },
+      "verdict": "UNDERPOWERED_INSUFFICIENT_N"
+    },
+    "P5_multiface_double_entry": {
+      "diagnostic_all_2face_objects": {
+        "n_objects": 22,
+        "null_poolpair_mean": 6.77,
+        "null_repair_mean": 6.65,
+        "obs_both_meas": 2,
+        "obs_both_who": 16,
+        "obs_complementary": 4,
+        "obs_complementary_pct": 18.18,
+        "p_poolpair_5000": 0.992601,
+        "p_repair_5000": 0.993001
+      },
+      "primary_2face_tablets": {
+        "n_objects": 1,
+        "null_poolpair_mean": 1.0,
+        "null_repair_mean": 1.0,
+        "obs_both_meas": 0,
+        "obs_both_who": 0,
+        "obs_complementary": 1,
+        "obs_complementary_pct": 100.0,
+        "p_poolpair_5000": 1.0,
+        "p_repair_5000": 1.0
+      },
+      "thresholds": {
+        "complementary_split_pct_min": 70.0,
+        "min_n_objects": 5,
+        "perm_p_max": 0.01
+      },
+      "verdict": "UNDERPOWERED_INSUFFICIENT_N"
+    },
+    "P6_sangam_generalization": {
+      "frozen_212_pure_dravidian": {
+        "null_mean_compounds": 9.69,
+        "null_mean_mass": 21.39,
+        "obs_distinct_compounds": 35,
+        "obs_token_mass": 87,
+        "p_compounds_5000": 0.0002,
+        "p_mass_5000": 0.0012,
+        "z_compounds": 6.304,
+        "z_mass": 4.847
+      },
+      "frozen_30_prakrit_controls": {
+        "matched_controls": [],
+        "obs_distinct_hits": 0,
+        "obs_token_mass": 0
+      },
+      "frozen_50_pure_dravidian": {
+        "matched_compounds": [
+          "aṭikkuṭi",
+          "irukalam",
+          "irukuṭi",
+          "irukāl",
+          "irumīṉ",
+          "irutiṅkaḷ",
+          "iruviṇai",
+          "iṟaikkuṭi",
+          "kavartalai",
+          "kaṭṭukkuṭi",
+          "kaṭṭumūṭai",
+          "koṭikkaṭṭu",
+          "kuṭimaccu",
+          "kuṭiyaṟai",
+          "kuṭiyāḷ",
+          "kōkkuṭi",
+          "kūṭṭukkuṭi",
+          "mummīṉ",
+          "muppāl",
+          "mutaṟkuṭi",
+          "muttiṅkaḷ",
+          "mālaikkaṇṇi",
+          "mūṭaikkuṭi",
+          "nāṭṭukkuṭi",
+          "nāṭṭumeṭṭu",
+          "paḷḷikkuṭi",
+          "tiṅkaḷmutal",
+          "toṭṭikkaṭṭu",
+          "vēḷir",
+          "īraṭi"
+        ],
+        "null_mean_compounds": 3.05,
+        "null_mean_mass": 6.92,
+        "obs_distinct_compounds": 30,
+        "obs_token_mass": 83,
+        "p_compounds_5000": 0.0002,
+        "p_mass_5000": 0.0004,
+        "z_compounds": 12.573,
+        "z_mass": 10.144
+      },
+      "n_distinct_family_bigrams": 395,
+      "thresholds": {
+        "n_permutations": 5000,
+        "perm_p_max": 0.01,
+        "prakrit_control_hits_max": 0
+      },
+      "total_bigram_tokens": 855,
+      "verdict": "PASS"
+    },
+    "P7_hardware_alignment": {
+      "anchors": [
+        {
+          "a_both": 1,
+          "b_trig_only": 10,
+          "c_targ_only": 22,
+          "d_neither": 473,
+          "directional_gt1": true,
+          "fisher_p_greater": 0.40367571084838255,
+          "id": "A1_copper_impl_tablets",
+          "label": "Copper hardware & citadel-shrine (909/911/913/480/585 -> copper implements/tablets)",
+          "log_or_haldane": 1.1007,
+          "n_eligible": 506,
+          "odds_ratio": 2.15,
+          "status": "ACTIVE"
+        },
+        {
+          "a_both": 14,
+          "b_trig_only": 73,
+          "c_targ_only": 6,
+          "d_neither": 413,
+          "directional_gt1": true,
+          "fisher_p_greater": 1.2387006426862586e-07,
+          "id": "A2_copper_tablet_ledger",
+          "label": "Copper tablet tax/plot ledger (845/615/585/384 -> copper tablets)",
+          "log_or_haldane": 2.5297,
+          "n_eligible": 506,
+          "odds_ratio": 13.201,
+          "status": "ACTIVE"
+        },
+        {
+          "a_both": 11,
+          "b_trig_only": 58,
+          "c_targ_only": 86,
+          "d_neither": 351,
+          "directional_gt1": false,
+          "fisher_p_greater": 0.8140030359969321,
+          "id": "A3_cloth_bale_tags",
+          "label": "Cloth/bale/voyage tags (390/405/590 or 705-500 -> clay tags/sealings)",
+          "log_or_haldane": -0.2246,
+          "n_eligible": 506,
+          "odds_ratio": 0.774,
+          "status": "ACTIVE"
+        },
+        {
+          "a_both": 12,
+          "b_trig_only": 13,
+          "c_targ_only": 85,
+          "d_neither": 396,
+          "directional_gt1": true,
+          "fisher_p_greater": 0.0007521484327925814,
+          "id": "A4_sale_voyage_tags",
+          "label": "Sale & sea-voyage sealings (892/500 or 705-500 -> clay tags/sealings)",
+          "log_or_haldane": 1.4572,
+          "n_eligible": 506,
+          "odds_ratio": 4.3,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "A5_w_stand_405",
+          "label": "Unicorn W-stand cloth seal (405 -> W-stand unicorn seals)",
+          "status": "SKIPPED_NO_METADATA"
+        },
+        {
+          "a_both": 4,
+          "b_trig_only": 12,
+          "c_targ_only": 46,
+          "d_neither": 444,
+          "directional_gt1": true,
+          "fisher_p_greater": 0.06291544453111766,
+          "id": "A6_cup_vallam_tablets",
+          "label": "Cup & Vallam ration units (700/711 -> ration tablets)",
+          "log_or_haldane": 1.2358,
+          "n_eligible": 506,
+          "odds_ratio": 3.217,
+          "status": "ACTIVE"
+        },
+        {
+          "a_both": 5,
+          "b_trig_only": 22,
+          "c_targ_only": 40,
+          "d_neither": 439,
+          "directional_gt1": true,
+          "fisher_p_greater": 0.08089266277553407,
+          "id": "A7_vessel_pots",
+          "label": "Pottery vessel signs (440/540/480 -> pottery vessels)",
+          "log_or_haldane": 0.9756,
+          "n_eligible": 506,
+          "odds_ratio": 2.494,
+          "status": "ACTIVE"
+        },
+        {
+          "a_both": 5,
+          "b_trig_only": 43,
+          "c_targ_only": 90,
+          "d_neither": 368,
+          "directional_gt1": false,
+          "fisher_p_greater": 0.9676398685229284,
+          "id": "A8_vessel_measure_tablets_pots",
+          "label": "Vessel/kalam measure series (700/705/711 -> tablets & pottery)",
+          "log_or_haldane": -0.6639,
+          "n_eligible": 506,
+          "odds_ratio": 0.475,
+          "status": "ACTIVE"
+        },
+        {
+          "a_both": 1,
+          "b_trig_only": 6,
+          "c_targ_only": 49,
+          "d_neither": 450,
+          "directional_gt1": true,
+          "fisher_p_greater": 0.5194861379862152,
+          "id": "A9_coastal_maritime",
+          "label": "Maritime sail & port signs (500/501/416 or 705-500 -> coastal/Gulf sites)",
+          "log_or_haldane": 0.742,
+          "n_eligible": 506,
+          "odds_ratio": 1.531,
+          "status": "ACTIVE"
+        }
+      ],
+      "directional_share": 0.75,
+      "n_active_anchors": 8,
+      "n_dedup_objects": 506,
+      "n_directional_positive": 6,
+      "null_mean_sum_log_or": 0.7345,
+      "null_std_sum_log_or": 1.885,
+      "obs_sum_log_or": 7.1526,
+      "perm_p_5000": 0.0002,
+      "thresholds": {
+        "min_directional_share": 0.5,
+        "n_permutations": 5000,
+        "perm_p_max": 0.01,
+        "sum_log_or_min": 0.0
+      },
+      "verdict": "PASS",
+      "z_sum_log_or": 3.405
+    },
+    "P8_anti_gloss_elasticity": {
+      "coarse_3slot": {
+        "E1_sangam_frozen212_mass": {
+          "collapse_drop_pct": 84.29,
+          "obs": 87.0,
+          "p_5000": 0.0004,
+          "shuffle_mean": 13.669,
+          "shuffle_std": 11.916,
+          "z": 6.154
+        },
+        "E1_sangam_frozen50_mass": {
+          "collapse_drop_pct": 94.1,
+          "obs": 83.0,
+          "p_5000": 0.0002,
+          "shuffle_mean": 4.9,
+          "shuffle_std": 7.795,
+          "z": 10.019
+        },
+        "E2_object_alignment_sum_log_or": {
+          "collapse_drop_pct": 115.71,
+          "obs": 7.189,
+          "p_5000": 0.013197,
+          "shuffle_mean": -1.129,
+          "shuffle_std": 3.517,
+          "z": 2.365
+        },
+        "E3_combined_z_sum": {
+          "collapse_drop_pct": 100.0,
+          "obs": 12.384,
+          "p_5000": 0.0002,
+          "shuffle_mean": -0.0,
+          "shuffle_std": 1.414,
+          "z": 8.758
+        },
+        "mode": "COARSE_3SLOT_WITHIN_SLOT",
+        "n_active_obj_anchors": 8,
+        "n_shuffles": 5000,
+        "slot_sizes": {
+          "FINAL_CLOSER": 21,
+          "INITIAL_OPENER": 40,
+          "MEDIAL_NAME": 68
+        }
+      },
+      "fine_8role": {
+        "E1_sangam_frozen212_mass": {
+          "collapse_drop_pct": 84.52,
+          "obs": 87.0,
+          "p_5000": 0.0002,
+          "shuffle_mean": 13.468,
+          "shuffle_std": 10.878,
+          "z": 6.76
+        },
+        "E1_sangam_frozen50_mass": {
+          "collapse_drop_pct": 94.13,
+          "obs": 83.0,
+          "p_5000": 0.0002,
+          "shuffle_mean": 4.869,
+          "shuffle_std": 6.997,
+          "z": 11.166
+        },
+        "E2_object_alignment_sum_log_or": {
+          "collapse_drop_pct": 103.28,
+          "obs": 7.189,
+          "p_5000": 0.011398,
+          "shuffle_mean": -0.236,
+          "shuffle_std": 3.113,
+          "z": 2.385
+        },
+        "E3_combined_z_sum": {
+          "collapse_drop_pct": 100.0,
+          "obs": 13.551,
+          "p_5000": 0.0002,
+          "shuffle_mean": -0.0,
+          "shuffle_std": 1.4,
+          "z": 9.682
+        },
+        "mode": "FINE_8ROLE_WITHIN_SLOT",
+        "n_active_obj_anchors": 8,
+        "n_shuffles": 5000,
+        "slot_sizes": {
+          "R1_NUM": 15,
+          "R2_MEAS_ACCT": 26,
+          "R3_TITLE": 18,
+          "R4_HOUSE_CIVIC": 15,
+          "R5_STAR": 7,
+          "R6_TRADE_CRAFT": 27,
+          "R7_TAX_GUILD_KIN": 11,
+          "R8_MOD_GRAM": 10
+        }
+      },
+      "thresholds": {
+        "combined_collapse_p_max": 0.01,
+        "n_permutations": 5000,
+        "object_collapse_p_max": 0.01,
+        "sangam_collapse_p_max": 0.01
+      },
+      "verdict": "PARTIAL_PASS_COMBINED_ONLY"
+    }
+  },
+  "summary": {
+    "n_fail": 0,
+    "n_partial_pass": 1,
+    "n_pass": 4,
+    "n_powered_tests": 5,
+    "n_total_tests": 8,
+    "n_underpowered": 3,
+    "verdicts_by_test": {
+      "P1_coverage": "PASS",
+      "P2_sov_syntax": "PASS",
+      "P3_kalam_metrology": "UNDERPOWERED_DIRECTIONAL_PASS",
+      "P4_seal_area_rank": "UNDERPOWERED_INSUFFICIENT_N",
+      "P5_multiface_double_entry": "UNDERPOWERED_INSUFFICIENT_N",
+      "P6_sangam_generalization": "PASS",
+      "P7_hardware_alignment": "PASS",
+      "P8_anti_gloss_elasticity": "PARTIAL_PASS_COMBINED_ONLY"
+    }
+  }
+}
